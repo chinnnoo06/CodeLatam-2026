@@ -1,0 +1,41 @@
+{
+  "metadata": {
+    "title": "CODE LATAM - Plataforma para Programadores en Latinoamérica",
+    "description": "El inicio de tu vida profesional."
+  },
+  "candidateHeader": {
+    "home": "Inicio",
+    "social": "Social",
+    "findJobs": "Buscar Empleos",
+    "myJobs": "Mis Empleos",
+    "messages": "Mensajes"
+  },
+  "companyHeader": {
+    "home": "Inicio",
+    "social": "Social",
+    "myVacancies": "Mis Vacantes",
+    "messages": "Mensajes"
+  },
+  "mobileHeaderBase": {
+    "myAccount": "Mi cuenta",
+    "notifications": "Notificaciones"
+  },
+  "footer": {
+    "explore": "Explorar",
+    "findJobs": "Buscar Empleos",
+    "faq": "Preguntas Frecuentes",
+    "privacy": "Política de Privacidad",
+    "terms": "Términos y Condiciones",
+    "cookies": "Política de Cookies",
+    "logout": "Cerrar sesión",
+    "language": "Idioma",
+    "secure": "Sitio web seguro"
+  },
+  "home": {
+    "title": "Bienvenido",
+    "subtitle": "Encuentra oportunidades"
+  },
+  "profile": {
+    "edit": "Editar perfil"
+  }
+}
