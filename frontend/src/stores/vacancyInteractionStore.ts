@@ -1,4 +1,4 @@
-import { ApplicationStatus } from '@/schemas/enums/status.schema'
+import { ApplicationStatus } from '@/schemas/enums.schema'
 import { create } from 'zustand'
 
 type VacancyInteractionState = {
@@ -50,7 +50,7 @@ export const useVacancyInteractionStore =
                     [publicId]: {
                         ...state.VacancyInteractions[publicId],
                         isFavorite: value,
-                    },
+                    } as VacancyInteractionState,
                 },
             })),
 
@@ -61,7 +61,7 @@ export const useVacancyInteractionStore =
                     [publicId]: {
                         ...state.VacancyInteractions[publicId],
                         applicationStatus: "applied",
-                    },
+                    } as VacancyInteractionState,
                 },
             })),
 
@@ -72,7 +72,7 @@ export const useVacancyInteractionStore =
                     [publicId]: {
                         ...state.VacancyInteractions[publicId],
                         applicationStatus: null,
-                    },
+                    } as VacancyInteractionState,
                 },
             })),
 

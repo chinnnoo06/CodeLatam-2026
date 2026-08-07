@@ -1,4 +1,4 @@
-import Admin from "../models/Admin"
+import Admin from "../models/user/Admin"
 import { CreationAttributes, Transaction } from "sequelize"
 
 export const adminRepository = {

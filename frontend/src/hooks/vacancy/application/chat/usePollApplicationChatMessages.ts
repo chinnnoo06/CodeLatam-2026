@@ -32,7 +32,8 @@ export const usePollApplicationChatMessages = ({ vacancyPublicId, applicationId,
         refetchInterval: 5000,
         refetchIntervalInBackground: false,
         enabled: enabled && pollReady,
-        staleTime: 0
+        staleTime: 0,
+        gcTime: 0
     })
 
     const latest = query.data
@@ -88,6 +89,8 @@ export const usePollApplicationChatMessages = ({ vacancyPublicId, applicationId,
                 if (!changed && newMessages.length === 0) return old
 
                 const [firstPage, ...restPages] = reconciledPages
+                if (!firstPage) return old
+
                 const mergedFirstPage: ApplicationChatMessagesResponse = {
                     ...firstPage,
                     messages: [...newMessages, ...firstPage.messages] // keep newest-first ordering

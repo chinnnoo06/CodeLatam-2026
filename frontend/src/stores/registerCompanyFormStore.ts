@@ -8,7 +8,7 @@ type RegisterCompanyFormStore = {
     draftCompany: Partial<DraftCompany>
     errorsCompany: Errors
 
-    setFieldCompany: (name: keyof DraftCompany, value: any) => void
+    setFieldCompany: <K extends keyof DraftCompany>(name: K,  value: DraftCompany[K] | undefined) => void
     setErrorsCompany: (errorsCompany: Errors) => void
     clearErrorsCompany: () => void
 

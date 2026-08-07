@@ -46,7 +46,7 @@ export const ForgotPasswordForm = () => {
             </form>
 
             <div className="text-center mt-8">
-                <p className="text-sm lg:text-base text-[#262626]">¿Ya tienes una cuenta? <span className="font-medium hover:text-[#F2A922] transition"><Link href="/">Inicia Sesión</Link></span></p>
+                <p className="text-sm lg:text-base text-[#262626]">¿Ya tienes una cuenta? <span className="font-medium hover:text-[#F2A922] transition"><Link href="/login">Inicia Sesión</Link></span></p>
             </div>
         </div>
     )

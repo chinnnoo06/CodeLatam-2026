@@ -1,6 +1,7 @@
-import { ApplicationStatusSchema } from "@/schemas/enums/status.schema";
+import { ApplicationStatusSchema } from "@/schemas/enums.schema";
 import { z } from "zod";
 import { ApplicationChatPreviewSchema } from "./chat/applicationChat.schema";
+import { CandidateUserSchema } from "@/schemas/user/user.schema";
 
 export const VacancyApplicationPreviewSchema = z.object({
     id: z.number().nonnegative(),
@@ -12,15 +13,8 @@ export const VacancyApplicationSchema = VacancyApplicationPreviewSchema.extend({
     id: z.number().nonnegative(),
     createdAt: z.string().datetime({ offset: true }),
     candidate: z.object({
-        id: z.number().nonnegative(),
         name: z.string(),
-        user: z.object({
-            id: z.number().nonnegative(),
-            publicId: z.uuid(),
-            userName: z.string(),
-            profilePhoto: z.string(),
-            role: z.literal("candidate"),
-        }),
+        user: CandidateUserSchema.omit({ email: true }),
     }),
 })
 

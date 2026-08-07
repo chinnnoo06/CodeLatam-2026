@@ -6,7 +6,7 @@ import { CandidateProfile, CompanyProfile } from "@/schemas/profile/profile.sche
 import { resetAllStores } from "@/stores/resetStores";
 import { modalOptionsButton } from "@/utils/styles/button";
 import { useQueryClient } from "@tanstack/react-query";
-import Link from "next/link";
+import { Link } from "@/lib/I18n/navigation";
 import { toast } from "react-toastify";
 
 type ProfileOptionsModalProps = {
@@ -34,10 +34,10 @@ export const ProfileOptionsModal = ({ isOpen, onClose, profileUser, isOwner }: P
     }
 
     return (
-        <div className={`fixed inset-0 z-50 flex items-center justify-center px-4 backdrop-blur-sm transition-opacity duration-300 bg-black/40 
+        <div className={`fixed inset-0 z-50 flex items-center justify-center px-5 backdrop-blur-sm transition-opacity duration-300 bg-black/40 
                        ${isOpen ? 'opacity-100' : 'opacity-0'}`} onClick={onClose}>
 
-            <div className={`relative max-w-lg w-full bg-white rounded-lg shadow-lg flex flex-col transition-all duration-300 ease-out origin-center
+            <div className={`relative max-w-lg w-full bg-white rounded-lg shadow-2xl flex flex-col transition-all duration-300 ease-out origin-center
                             ${isOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 translate-y-2 pointer-events-none"}`}
                 onClick={(e) => e.stopPropagation()}
             >

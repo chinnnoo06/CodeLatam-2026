@@ -6,12 +6,12 @@ import { useEffect } from 'react'
 import { toast } from 'react-toastify'
 import { primaryButton } from '@/utils/styles/button'
 import { usePublicationForm } from '@/hooks/publication/usePublicationForm'
-import { PublicationForm as TPublicationForm} from '@/schemas/publication/publicacion.form.schema'
+import { PublicationForm as TPublicationForm} from '@/schemas/publication/publication.form.schema'
 import { PublicationForm } from '../PublicationForm'
 import { PublicationImages } from '../details/PublicationImages'
 
 export const EditPublication = ({ publication, onCloseModal, isModal }: PublicationProps) => {
-    const { editPublication } = usePublication({ publicId: publication.user.publicId })
+    const { updatePublication } = usePublication({ publicId: publication.user.publicId })
     const { form } = usePublicationForm({
         defaultValues: {
             content: publication.content,
@@ -21,21 +21,21 @@ export const EditPublication = ({ publication, onCloseModal, isModal }: Publicat
     })
 
     useEffect(() => {
-        if (editPublication.error) toast.error(editPublication.error)
-    }, [editPublication.error])
+        if (updatePublication.error) toast.error(updatePublication.error)
+    }, [updatePublication.error])
 
     useEffect(() => {
-        if (editPublication.success) {
-            toast.success(editPublication.success, { className: "toast-success" })
+        if (updatePublication.success) {
+            toast.success(updatePublication.success, { className: "toast-success" })
 
             if (onCloseModal) {
                 onCloseModal()
             }
         }
-    }, [editPublication.success])
+    }, [updatePublication.success])
 
     const onSubmit = async (data: TPublicationForm) => {
-        await editPublication.handleEditPublication(publication.publicId, data)
+        await updatePublication.handleUpdatePublication(publication.publicId, data)
     }
 
     return (
@@ -43,7 +43,7 @@ export const EditPublication = ({ publication, onCloseModal, isModal }: Publicat
 
             {/* HEADER */}
             {isModal && (
-                <div className="hidden lg:flex items-center justify-center py-2 rounded-t-lg border-b border-[#262626]/15 shrink-0">
+                <div className="hidden lg:flex items-center justify-center py-2 bg-[#f4f1f1] rounded-t-lg border-b border-[#262626]/15 shrink-0">
                     <h3 className="text-base lg:text-lg font-semibold">
                         Editar Publicación
                     </h3>
@@ -58,13 +58,13 @@ export const EditPublication = ({ publication, onCloseModal, isModal }: Publicat
                     <PublicationImages imagesPublication={publication.imagesPublication.map(img => img.image)} useBackendUrl={true} />
                 </div>
 
-                <div className='flex flex-col flex-1 min-h-0 p-4'>
+                <div className='flex flex-col flex-1 min-h-0 p-5'>
                     <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-5 w-full h-full">
 
                         <PublicationForm register={form.register} errors={form.errors} />
 
-                        <button className={`${primaryButton} justify-center w-full mt-auto`} type="submit" disabled={editPublication.loading}>
-                            {editPublication.loading ? 'Cargando...' : 'Actualizar'}
+                        <button className={`${primaryButton} justify-center w-full mt-auto`} type="submit" disabled={updatePublication.loading}>
+                            {updatePublication.loading ? 'Cargando...' : 'Actualizar'}
                         </button>
 
                     </form>

@@ -1,4 +1,4 @@
-import { CursorPaginationQuery } from "../common/common.dto"
+import { CursorPaginationQueryParams, OffsetPaginationQueryParams } from "../common/common.dto"
 import { SimpleStatus } from "../enums/commom.enum"
 
 export type VacancyDto = {
@@ -20,6 +20,13 @@ export type UpdateVacancyLimitDateDto = {
     limitDate: string,
 }
 
-export type getCompanyProfileVacanciesQuery = CursorPaginationQuery & {
+export type SearchVacanciesQueryParams = {
+    workingMethodId?: string
+    workdayTypeId?: string
+    stateId?: string
+    technologiesRequired?: string | string[]
+} & OffsetPaginationQueryParams
+
+export type GetCompanyProfileVacanciesQueryParams = CursorPaginationQueryParams & {
     status?: SimpleStatus,
 }

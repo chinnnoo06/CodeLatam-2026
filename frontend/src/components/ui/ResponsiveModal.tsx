@@ -16,7 +16,7 @@ type ResponsiveModalProps = {
 }
 
 export const ResponsiveModal = ({ children, title, isModal = false, isOpen, onClose }: ResponsiveModalProps) => {
-  useLockBodyScroll()
+  useLockBodyScroll(isOpen)
   const { y, controls, handleDrag, handleDragEnd } = useDraggableModal(onClose)
   const isDesktop = useIsDesktop()
 
@@ -25,7 +25,7 @@ export const ResponsiveModal = ({ children, title, isModal = false, isOpen, onCl
   if (isDesktop === null) return null
 
   const modalContent = (
-    <div className={`fixed inset-0 z-100 ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} onClick={onClose}>
+    <div className={`fixed inset-0 z-50 ${isOpen ? 'pointer-events-auto' : 'pointer-events-none'}`} onClick={onClose}>
 
       <div className={`absolute inset-0 backdrop-blur-sm transition-opacity duration-300 ${isModal ? 'bg-black/20' : 'bg-black/40'} 
       ${isOpen ? 'opacity-100' : 'opacity-0'}`} />
@@ -33,25 +33,25 @@ export const ResponsiveModal = ({ children, title, isModal = false, isOpen, onCl
       <div className="flex lg:items-center lg:justify-center w-full h-full">
 
         {isDesktop ? (
-          <div className={`relative max-w-2xl w-full rounded-lg shadow-lg bg-white transition-all duration-300 ease-out origin-center
+          <div className={`relative max-w-3xl w-full rounded-lg shadow-2xl bg-white transition-all duration-300 ease-out origin-center
                 ${isOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 translate-y-2 pointer-events-none"}`}
 
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between px-4 py-4 border-b border-[#262626]/25 rounded-t-xl">
-              <h3 className="text-base lg:text-lg font-semibold">
+            <div className="flex items-center justify-between px-5 py-5 border-b border-[#262626]/25 rounded-t-xl">
+              <h3 className="text-lg font-medium text-center">
                 {title}
               </h3>
 
               <button
                 onClick={onClose}
-                className="hover:text-[#F2A922] transition-colors duration-200 cursor-pointer"
+                className="hover:text-[#F2A922] transition-colors duration-300 cursor-pointer"
               >
-                <XMarkIcon className="w-5 h-5 lg:w-6 lg:h-6" />
+                <XMarkIcon className="w-5 h-5 lg:w-6 lg:h-6 stroke-2" />
               </button>
             </div>
 
-            <div className="h-[50vh] flex flex-col">
+            <div className="h-140 flex flex-col">
               {children}
             </div>
           </div>
@@ -76,15 +76,8 @@ export const ResponsiveModal = ({ children, title, isModal = false, isOpen, onCl
               <div className="w-10 h-1 bg-[#262626]/50 rounded-full" />
             </div>
 
-            <div className="relative flex items-center justify-center px-4 py-4 border-b border-[#262626]/25 rounded-t-xl">
-              <button
-                onClick={onClose}
-                className="absolute left-4 hover:text-[#F2A922] transition-colors duration-200 cursor-pointer"
-              >
-                <ArrowLeftIcon className="w-5 h-5 lg:w-6 lg:h-6" />
-              </button>
-
-              <h3 className="text-base lg:text-lg font-semibold">
+            <div className="relative flex items-center justify-center px-5 py-5 border-b border-[#262626]/25 rounded-t-xl">
+              <h3 className="text-base font-medium text-center">
                 {title}
               </h3>
             </div>
@@ -94,7 +87,6 @@ export const ResponsiveModal = ({ children, title, isModal = false, isOpen, onCl
             </div>
           </motion.div>
         )}
-
       </div>
     </div>
   )

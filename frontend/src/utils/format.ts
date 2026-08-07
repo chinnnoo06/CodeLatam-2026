@@ -6,7 +6,7 @@ export const formatSecondsDuration = (seconds: number) => {
 
 export const formatDate = (date: string) => {
     if (!date) return ""
-    return date.split("T")[0]
+    return date.split("T")[0] ?? ""
 }
 
 export const formatDateText = (date: string) => {
@@ -86,6 +86,31 @@ export const formatDayLabel = (createdAt: string) => {
 }
 
 export const isSameDay = (a: string, b: string) => new Date(a).toDateString() === new Date(b).toDateString()
+
+// WhatsApp-style timestamp for chat list rows:
+//  - today        -> "10:30"
+//  - yesterday    -> "Ayer"
+//  - this week    -> weekday ("lun", "mar"...)
+//  - older        -> "23/06/2026"
+export const formatChatTimestamp = (date: string) => {
+  if (!date) return ""
+
+  const parsed = new Date(date)
+  const now = new Date()
+
+  if (isSameDay(date, now.toISOString())) {
+    return formatTimeHHMM(date)
+  }
+
+  const yesterday = new Date(now)
+  yesterday.setDate(now.getDate() - 1)
+  if (parsed.toDateString() === yesterday.toDateString()) return "Ayer"
+
+  const days = Math.floor((now.getTime() - parsed.getTime()) / (1000 * 60 * 60 * 24))
+  if (days < 7) return parsed.toLocaleDateString("es-MX", { weekday: "short" })
+
+  return parsed.toLocaleDateString("es-MX", { day: "2-digit", month: "2-digit", year: "numeric" })
+}
 
 export const slugify = (text: string) => {
     return text

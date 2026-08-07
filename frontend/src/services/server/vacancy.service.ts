@@ -1,5 +1,5 @@
-import { ApplicationStatus, SimpleStatus } from "@/schemas/enums/status.schema"
-import { VacanciesListResponseSchema } from "@/schemas/vacancy/vacancy.response.schema"
+import { ApplicationStatus, SimpleStatus } from "@/schemas/enums.schema"
+import { VacanciesResponseSchema } from "@/schemas/vacancy/vacancy.response.schema"
 import { getToken } from "./auth/token"
 
 export const getCompanyVacanciesFirstLoadService = async (publicId: string, status?: SimpleStatus) => {
@@ -11,7 +11,7 @@ export const getCompanyVacanciesFirstLoadService = async (publicId: string, stat
         queryParams.set("status", status)
     }
 
-    const url = `${process.env.API_URL}/vacancy/by-company/${publicId}?${queryParams.toString()}`
+    const url = `${process.env.API_URL}/vacancies/by-company/${publicId}?${queryParams.toString()}`
 
     const token = await getToken()
 
@@ -25,7 +25,7 @@ export const getCompanyVacanciesFirstLoadService = async (publicId: string, stat
 
     const json = await req.json()
     
-    const result = VacanciesListResponseSchema.safeParse(json);
+    const result = VacanciesResponseSchema.safeParse(json);
 
     if (!result.success) throw new Error("Invalid response")
 
@@ -41,7 +41,7 @@ export const getAppliedVacanciesFirstLoadService = async (status?: ApplicationSt
         queryParams.set("status", status)
     }
 
-    const url = `${process.env.API_URL}/vacancy/applied?${queryParams.toString()}`
+    const url = `${process.env.API_URL}/vacancies/applied?${queryParams.toString()}`
 
     const token = await getToken()
 
@@ -55,7 +55,7 @@ export const getAppliedVacanciesFirstLoadService = async (status?: ApplicationSt
 
     const json = await req.json()
 
-    const result = VacanciesListResponseSchema.safeParse(json);
+    const result = VacanciesResponseSchema.safeParse(json);
 
     if (!result.success) throw new Error("Invalid response")
 
@@ -67,7 +67,7 @@ export const getFavoriteVacanciesFirstLoadService = async () => {
 
     queryParams.set("page", "1")
 
-    const url = `${process.env.API_URL}/vacancy/favorites?${queryParams.toString()}`
+    const url = `${process.env.API_URL}/vacancies/favorites?${queryParams.toString()}`
 
     const token = await getToken()
 
@@ -81,7 +81,7 @@ export const getFavoriteVacanciesFirstLoadService = async () => {
 
     const json = await req.json()
 
-    const result = VacanciesListResponseSchema.safeParse(json);
+    const result = VacanciesResponseSchema.safeParse(json);
 
     if (!result.success) throw new Error("Invalid response")
 

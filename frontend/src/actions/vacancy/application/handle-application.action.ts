@@ -2,7 +2,7 @@
 
 import { ErrorResponseSchema, SuccessResponseSchema } from "@/schemas/common/common.response.schema"
 import { ActionState } from "@/schemas/common/common.schema"
-import { ApplicationStatus, ApplicationStatusSchema } from "@/schemas/enums/status.schema"
+import { ApplicationStatus, ApplicationStatusSchema } from "@/schemas/enums.schema"
 import { VacancyApplication } from "@/schemas/vacancy/application/application.schema"
 import { Vacancy } from "@/schemas/vacancy/vacancy.schema"
 import { getToken } from "@/services/server/auth/token"
@@ -32,7 +32,7 @@ export const handleApplication = async (vacancyPublicId: Vacancy['publicId'], ap
         }
     }
 
-    const url = `${process.env.API_URL}/vacancy/${vacancyPublicId}/applications/${applicationId}/status`
+    const url = `${process.env.API_URL}/vacancies/${vacancyPublicId}/applications/${applicationId}/status`
 
     const token = await getToken()
 

@@ -2,12 +2,13 @@ import db from "../config/db";
 
 import { AuthEmail } from "../emails/AuthEmail";
 
-import User from "../models/User";
+import User from "../models/user/User";
 
 import { adminRepository } from "../repositories/Admin.repository";
-import { candidateRepository } from "../repositories/Candidate.repository";
-import { companyRepository } from "../repositories/Company.repository";
-import { userRepository } from "../repositories/User.repository";
+import { candidateRepository } from "../repositories/user/candidate/Candidate.repository";
+import { companyRepository } from "../repositories/user/Company.repository";
+import { notificationRepository } from "../repositories/social/Notification.repository";
+import { userRepository } from "../repositories/user/User.repository";
 
 import { LoginDto, RegisterAdminDto, RegisterCandidateDto, RegisterCompanyDto, SaveNewPasswordDto } from "../types/auth/auth.dto";
 
@@ -25,7 +26,7 @@ import { generateUniqueToken, hashToken } from "../utils/token";
 
 export class AuthService {
 
-    static createAdminAccountService = async (data: RegisterAdminDto, files: MulterFiles | undefined) => {
+    static createAdminAccount = async (data: RegisterAdminDto, files: MulterFiles | undefined) => {
         const t = await db.transaction()
 
         try {
@@ -77,7 +78,7 @@ export class AuthService {
         }
     }
 
-    static createCandidateAccountService = async (data: RegisterCandidateDto, files: MulterFiles | undefined) => {
+    static createCandidateAccount = async (data: RegisterCandidateDto, files: MulterFiles | undefined) => {
         const t = await db.transaction()
         let emailVerificationData: EmailTokenData
 
@@ -143,6 +144,8 @@ export class AuthService {
 
             await candidateRepository.addTechnologiesSkills(candidate.id, data.technologiesSkills, t)
 
+            await notificationRepository.createCandidateNotificationPreference(candidate.id, t)
+
             await t.commit()
 
             emailVerificationData = {
@@ -163,7 +166,7 @@ export class AuthService {
         }
     }
 
-    static createCompanyAccountService = async (data: RegisterCompanyDto, files: MulterFiles) => {
+    static createCompanyAccount = async (data: RegisterCompanyDto, files: MulterFiles) => {
         const t = await db.transaction()
         let emailVerificationData: EmailTokenData
 
@@ -223,6 +226,8 @@ export class AuthService {
                 companySizeId: data.companySizeId
             }, t)
 
+            await notificationRepository.createCompanyNotificationPreference(company.id, t)
+
             await t.commit()
 
             emailVerificationData = {
@@ -243,7 +248,7 @@ export class AuthService {
         }
     }
 
-    static confirmAccountService = async (token: User['verificationToken']) => {
+    static confirmAccount = async (token: User['verificationToken']) => {
         if (!token) {
             throw new HttpError(400, "Token inválido")
         }
@@ -267,7 +272,7 @@ export class AuthService {
         await user.save()
     }
 
-    static forwardVerificationEmailService = async (email: User['email']) => {
+    static forwardVerificationEmail = async (email: User['email']) => {
 
         let emailVerificationData: EmailTokenData
 
@@ -327,7 +332,7 @@ export class AuthService {
         }
     }
 
-    static loginService = async (data: LoginDto) => {
+    static login = async (data: LoginDto) => {
         const user = await userRepository.findByEmail(data.email)
 
         if (!user) {
@@ -357,7 +362,7 @@ export class AuthService {
         }
 
         if (!user.isVerified) {
-            await this.forwardVerificationEmailService(user.email)
+            await this.forwardVerificationEmail(user.email)
 
             throw new HttpError(400, "Cuenta no verificada. Nuevo código enviado al correo.")
         }
@@ -379,7 +384,7 @@ export class AuthService {
         }
     }
 
-    static sendRecoverPasswordEmailService = async (email: User['email']) => {
+    static sendRecoverPasswordEmail = async (email: User['email']) => {
         let emailRecoverPasswordData: EmailTokenData
 
         const user = await userRepository.findByEmail(email)
@@ -434,7 +439,7 @@ export class AuthService {
         }
     }
 
-    static verifyRecoverPasswordTokenService = async (token: User['resetPasswordToken']) => {
+    static verifyRecoverPasswordToken = async (token: User['resetPasswordToken']) => {
         if (!token) {
             throw new HttpError(400, "Token inválido")
         }
@@ -452,8 +457,8 @@ export class AuthService {
         return user
     }
 
-    static saveNewPasswordService = async (data: SaveNewPasswordDto) => {
-        const user = await this.verifyRecoverPasswordTokenService(data.token)
+    static saveNewPassword = async (data: SaveNewPasswordDto) => {
+        const user = await this.verifyRecoverPasswordToken(data.token)
 
         const verifyPwd = await checkPassword(data.newPassword, user.password)
 
@@ -469,4 +474,4 @@ export class AuthService {
 
         await user.save()
     }
-}
+}

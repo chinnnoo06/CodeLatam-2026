@@ -5,24 +5,38 @@ import { PublicationImages } from './details/PublicationImages'
 import { PublicationHeader } from './details/PublicationHeader'
 import { PublicationContent } from './details/PublicationContent'
 import { PublicationActions } from './details/PublicationActions'
-import { useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { PublicationComents } from './details/comment/PublicationComents'
 import { CommentsModal } from './details/comment/CommentsModal'
 import { useModalPresence } from '@/hooks/ui/useModalPresence'
-import { useCommentsInteraction } from '@/hooks/publication/comments/useCommentsInteraction'
+import { useComments } from '@/hooks/publication/comments/useComments'
+import { usePublicationInteractionStore } from '@/stores/publicationInteractionStore'
 
-export const PublicationCard = ({ publication, isModal = false, onCloseModal }: PublicationProps) => {
+export const PublicationCard = ({ publication, onCloseModal }: PublicationProps) => {
   const scrollToTopRef = useRef<() => void>(() => { })
 
-  const { commentsCount, replyTo, setReplyTo } = useCommentsInteraction({
+  const initializePublicationInteraction = usePublicationInteractionStore(state => state.initializePublicationInteraction)
+  const { commentsCount, setReplyTo } = useComments({
     publicationPublicId: publication.publicId
   })
 
   const { isOpen: isCommentsOpen, isRendered: isCommentsRendered, openModal: openComments, closeModal: closeComments } = useModalPresence()
 
+  useEffect(() => {
+    initializePublicationInteraction(
+      publication.publicId,
+      {
+        isLiked: publication.isLiked,
+        reactionsCount: publication.reactionsCount ?? 0,
+        isFavorite: publication.isFavorite,
+        commentsCount: publication.commentsCount ?? 0,
+      }
+    )
+  }, [publication.publicId])
+
   return (
     <>
-      <div className='flex flex-col w-full'>
+      <div className='flex flex-col w-full h-full'>
         <PublicationHeader
           publication={{
             isAuthor: publication.isAuthor,
@@ -32,26 +46,23 @@ export const PublicationCard = ({ publication, isModal = false, onCloseModal }: 
           onCloseModal={onCloseModal}
         />
 
-        <div className="relative overflow-hidden bg-black w-full aspect-4/5">
-          <PublicationImages imagesPublication={publication.imagesPublication.map(img => img.image)} useBackendUrl={true} />
-        </div>
-        <div className='pt-2'>
-          <PublicationActions
-            publication={{
-              isAuthor: publication.isAuthor,
-              publicId: publication.publicId,
-              commentsCount: commentsCount,
-              hideLikes: publication.hideLikes,
-              hideComments: publication.hideComments,
-              isFavorite: publication.isFavorite,
-              isLiked: publication.isLiked,
-              user: publication.user
-            }}
-            onOpenComments={openComments}
-            onCloseModal={onCloseModal}
-          />
-        </div>
-        <div className={`max-h-50 overflow-y-auto px-4 ${isModal && 'pb-4'}`}>
+        <PublicationImages imagesPublication={publication.imagesPublication.map(img => img.image)} useBackendUrl={true} />
+
+        <PublicationActions
+          publication={{
+            isAuthor: publication.isAuthor,
+            publicId: publication.publicId,
+            commentsCount: commentsCount,
+            hideLikes: publication.hideLikes,
+            hideComments: publication.hideComments,
+            isFavorite: publication.isFavorite,
+            isLiked: publication.isLiked,
+            user: publication.user
+          }}
+          onOpenComments={openComments}
+          onCloseModal={onCloseModal}
+        />
+        <div className="max-h-50 overflow-y-auto px-5 pb-5">
           <PublicationContent publication={{
             isAuthor: publication.isAuthor,
             user: publication.user,
@@ -67,8 +78,6 @@ export const PublicationCard = ({ publication, isModal = false, onCloseModal }: 
           publicationPublicId={publication.publicId}
           isOpen={isCommentsOpen}
           onClose={closeComments}
-          replyTo={replyTo}
-          clearReply={() => setReplyTo(null)}
           scrollToTopRef={scrollToTopRef}
         >
           <PublicationComents

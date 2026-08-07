@@ -1,65 +1,65 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { addComment } from '@/actions/publication/add-comment.action'
+import { addComment } from "@/actions/publication/add-comment.action";
 import { deleteComment } from "@/actions/publication/delete-comment.action";
 import { useFormStatus } from "../../form/useFormStatus";
-import { usePublicationInteractionStore } from "@/stores/publicationInteractionStore";
+import { useCommentCounts } from "./useCommentCounts";
+import { useCommentReplyStore } from "@/stores/commentReplyStore";
 import { PublicationCommentForm } from "@/schemas/publication/comments/comment.form.schema";
-import { PublicationReplyComment, ReplyTo } from "@/schemas/publication/comments/comment.schema";
+import { PublicationParentComment, PublicationReplyComment, ReplyTo } from "@/schemas/publication/comments/comment.schema";
 import { Publication } from "@/schemas/publication/publication.schema";
 
 type useCommentsParams = {
-    publicationPublicId: Publication['publicId'],
-    replyTo?: ReplyTo,
-    clearReply?: () => void
+    publicationPublicId: Publication['publicId']
 }
 
-export const useComments = ({ publicationPublicId, replyTo, clearReply }: useCommentsParams) => {
-    const setCommentsCount = usePublicationInteractionStore(store => store.setCommentsCount)
-    const commentsCount = usePublicationInteractionStore(store => store.publicationInteractions[publicationPublicId]?.commentsCount) ?? 0
-
-    const { loading: loadingAdd, startLoading: startLoadingAdd, stopLoading: stopLoadingAdd } = useFormStatus()
-
-    const [errorAdd, setErrorAdd] = useState<string | null>(null)
-
-    const { loading: loadingDelete, startLoading: startLoadingDelete, stopLoading: stopLoadingDelete } = useFormStatus()
-    const [errorDelete, setErrorDelete] = useState<string | null>(null)
-
+export const useComments = ({ publicationPublicId }: useCommentsParams) => {
     const queryClient = useQueryClient()
 
+    const { commentsCount, registerAddedComment, registerDeletedComment } = useCommentCounts({ publicationPublicId })
+
+    const replyTo = useCommentReplyStore(store => store.replies[publicationPublicId]) ?? null
+    const setReplyToStore = useCommentReplyStore(store => store.setReplyTo)
+    const clearReplyStore = useCommentReplyStore(store => store.clearReply)
+
+    const setReplyTo = (value: ReplyTo) => setReplyToStore(publicationPublicId, value)
+    const clearReply = () => clearReplyStore(publicationPublicId)
+
+    const addStatus = useFormStatus()
+    const deleteStatus = useFormStatus()
+
+    const [errorAdd, setErrorAdd] = useState<string | null>(null)
+    const [errorDelete, setErrorDelete] = useState<string | null>(null)
+
+    const resolveParentId = (): number | undefined => {
+        if (!replyTo) return undefined
+
+        return replyTo.replyToId && replyTo.parentId && replyTo.replyToId !== replyTo.parentId
+            ? replyTo.replyToId
+            : replyTo.parentId
+    }
+
     const handleAddComment = async (data: PublicationCommentForm, scrollToTopRef: React.MutableRefObject<() => void>) => {
-        startLoadingAdd()
+        if (addStatus.loading) return
 
-        let finalParentId: number | undefined = undefined
+        setErrorAdd(null)
 
-        if (replyTo && replyTo !== null) {
-            finalParentId = replyTo.replyToId && replyTo.parentId && replyTo.replyToId !== replyTo.parentId
-                ? replyTo.replyToId
-                : replyTo.parentId
-        }
+        addStatus.startLoading()
 
         const payload: PublicationCommentForm = {
             content: data.content,
-            parentId: finalParentId
+            parentId: resolveParentId()
         }
 
         const res = await addComment(publicationPublicId, payload)
 
-        stopLoadingAdd()
+        addStatus.stopLoading()
 
-        if (res.error) {
-            setErrorAdd(res.error)
-            return
-        }
-
-        setErrorAdd(null)
+        if (res.error) return setErrorAdd(res.error)
 
         if (replyTo?.parentId) {
             await queryClient.invalidateQueries({
-                queryKey: ['publicationParentComments', publicationPublicId]
-            })
-            await queryClient.invalidateQueries({
-                queryKey: ['publicationAnswerComments', publicationPublicId, replyTo.parentId]
+                queryKey: ['publicationReplyComments', publicationPublicId, replyTo.parentId]
             })
         } else {
             await queryClient.invalidateQueries({
@@ -68,54 +68,60 @@ export const useComments = ({ publicationPublicId, replyTo, clearReply }: useCom
             scrollToTopRef.current()
         }
 
-        setCommentsCount(publicationPublicId, commentsCount + 1)
+        registerAddedComment(replyTo?.parentId)
 
-        if(clearReply) clearReply
+        clearReply()
     }
 
-    const handleDeleteComment = async (commentId: number, parentId?: PublicationReplyComment['parentId'], repliesCount?: number) => {
-        startLoadingDelete()
+    const handleDeleteComment = async (
+        commentId: PublicationParentComment['id'] | PublicationReplyComment['id'],
+        parentId?: PublicationReplyComment['parentId'],
+        repliesCount?: PublicationParentComment['repliesCount']
+    ) => {
+        if (deleteStatus.loading) return
+
+        setErrorDelete(null)
+
+        deleteStatus.startLoading()
 
         const res = await deleteComment(publicationPublicId, commentId)
 
         if (res.error) {
-            setErrorDelete(res.error)
-            stopLoadingDelete()
-            return
+            deleteStatus.stopLoading()
+            return setErrorDelete(res.error)
         }
-
-        setErrorDelete(null)
 
         if (parentId) {
             await queryClient.invalidateQueries({
-                queryKey: ['publicationParentComments', publicationPublicId]
-            })
-            await queryClient.invalidateQueries({
                 queryKey: ['publicationReplyComments', publicationPublicId, parentId]
             })
-            setCommentsCount(publicationPublicId, commentsCount - 1)
         } else {
             await queryClient.invalidateQueries({
                 queryKey: ['publicationParentComments', publicationPublicId]
             })
-            const totalToRemove = 1 + (repliesCount ?? 0)
-            setCommentsCount(publicationPublicId, commentsCount - totalToRemove)
         }
 
-        stopLoadingDelete()
+        registerDeletedComment(parentId, repliesCount)
+
+        deleteStatus.stopLoading()
     }
 
     return {
         commentsCount,
+
         replyTo,
+        setReplyTo,
+        clearReply,
+
         addComment: {
             handleAddComment,
-            loading: loadingAdd,
+            loading: addStatus.loading,
             error: errorAdd
         },
+
         deleteComment: {
             handleDeleteComment,
-            loading: loadingDelete,
+            loading: deleteStatus.loading,
             error: errorDelete
         }
     }

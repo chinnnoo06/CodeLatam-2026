@@ -4,7 +4,7 @@ import { InfiniteData, useQueryClient } from "@tanstack/react-query"
 import { useFormStatus } from "../form/useFormStatus"
 import { usePublicationInteractionStore } from "@/stores/publicationInteractionStore"
 import { PublicationInList } from "@/schemas/publication/publication.schema"
-import { PublicationsListResponse } from "@/schemas/publication/publicacion.response.schema"
+import { PublicationsResponse } from "@/schemas/publication/publication.response.schema"
 
 export const useFavoritePublication = ({ publicId }: { publicId: string }) => {
     const setIsFavorite = usePublicationInteractionStore(store => store.setIsFavorite)
@@ -15,7 +15,7 @@ export const useFavoritePublication = ({ publicId }: { publicId: string }) => {
     const queryClient = useQueryClient()
 
     const updateCache = (updater: (publications: PublicationInList[]) => PublicationInList[]) => {
-        queryClient.setQueryData<InfiniteData<PublicationsListResponse>>(
+        queryClient.setQueryData<InfiniteData<PublicationsResponse>>(
             ["favoritePublications"],
             oldData => {
                 if (!oldData) return oldData
@@ -31,9 +31,11 @@ export const useFavoritePublication = ({ publicId }: { publicId: string }) => {
         )
     }
     const handleClick = async () => {
-        startLoading()
-
+        if (loading) return
+        
         setError(null)
+
+        startLoading()
 
         const nextState = !isFavorite
 

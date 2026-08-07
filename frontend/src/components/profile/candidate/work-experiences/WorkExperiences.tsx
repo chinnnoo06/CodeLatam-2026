@@ -3,9 +3,10 @@
 import { useState } from "react"
 import { PlusIcon, ChevronDownIcon } from '@heroicons/react/24/outline'
 import { WorkExperienceCard } from "./WorkExperienceCard"
-import { AddWorkExperience } from "./AddWorkExpense"
+import { AddWorkExperience } from "./AddWorkExperience"
 import { UpdateWorkExperience } from "./UpdateWorkExperience"
-import { WorkExperience } from "@/schemas/candidate/workExperience/workExperience.schema"
+import { WorkExperience } from "@/schemas/user/candidate/workExperience/workExperience.schema"
+import { surface } from "@/utils/styles/surface"
 
 type WorkExperiencesProps = {
   isOwner?: boolean
@@ -25,9 +26,9 @@ export const WorkExperiences = ({ isOwner = false, workExperiences }: WorkExperi
   const hasMoreExperiences = workExperiences?.length > visibleExperiences
 
   return (
-    <div className="flex flex-col h-full w-full">
+    <div className={`flex flex-col h-full w-full p-5 ${surface}`}>
 
-      <div className="flex items-center gap-2 mb-6 pb-2 border-b border-[#262626]/25">
+      <div className="flex items-center gap-2 mb-5 pb-2 border-b border-[#262626]/25">
         <div className="w-1 h-5 bg-[#262626]/75 rounded-full"></div>
         <h3 className="text-[#262626] font-semibold text-base lg:text-lg uppercase tracking-wider">
           Experiencia Laboral

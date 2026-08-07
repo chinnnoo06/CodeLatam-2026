@@ -2,7 +2,7 @@
 
 import { ErrorResponseSchema, SuccessResponseSchema } from "@/schemas/common/common.response.schema"
 import { ActionState } from "@/schemas/common/common.schema"
-import { PublicationForm, PublicationFormSchema } from "@/schemas/publication/publicacion.form.schema"
+import { PublicationForm, PublicationFormSchema } from "@/schemas/publication/publication.form.schema"
 import { Publication } from "@/schemas/publication/publication.schema"
 import { getToken } from "@/services/server/auth/token"
 
@@ -16,7 +16,7 @@ export const updatePublication = async (publicId: Publication['publicId'], data:
         }
     }
 
-    const url = `${process.env.API_URL}/publication/${publicId}`
+    const url = `${process.env.API_URL}/publications/${publicId}`
 
     const token = await getToken()
 

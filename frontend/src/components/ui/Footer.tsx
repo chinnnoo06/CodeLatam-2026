@@ -1,43 +1,30 @@
 "use client"
 
 import { logout } from "@/actions/auth/logout.action"
-import { Link } from "@/lib/I18n/navigation"
-import { useAuthStore } from "@/stores/authStore"
+import { Link, useRouter, usePathname } from "@/lib/I18n/navigation"
 import { resetAllStores } from "@/stores/resetStores"
 import { ShieldCheckIcon } from "@heroicons/react/24/outline"
 import { useQueryClient } from "@tanstack/react-query"
-import { useTranslations } from "next-intl"
-import { useRouter, usePathname } from "next/navigation"
+import { useLocale, useTranslations } from "next-intl"
 
-export const Footer = () => {
+export const Footer = ({ isAuth }: { isAuth: boolean }) => {
     const t = useTranslations("footer")
-    const candidate = useAuthStore(store => store.candidate)
-    const company = useAuthStore(store => store.company)
-
     const queryClient = useQueryClient()
 
     const router = useRouter()
     const pathname = usePathname()
 
-    const isAuth = candidate !== null || company !== null
+    const currentLocale = useLocale()
 
     const handleLocaleChange = (newLocale: string) => {
-        const segments = pathname.split("/").filter(Boolean)
-
-        segments.shift()
-
-        const newPath = `/${newLocale}/${segments.join("/")}`
-
-        router.push(newPath)
+        router.push(pathname, { locale: newLocale })
     }
 
-    const currentLocale = pathname.split("/")[1] || "es"
-
     return (
-        <div className="bg-white font-poppins">
-            <footer className="max-w-6xl mx-auto px-4 pb-5 lg:pb-10">
+        <div className="font-poppins">
+            <footer className="max-w-6xl mx-auto px-5 p-5">
 
-                <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-xs lg:text-sm text-[#262626]/75">
+                <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs lg:text-sm text-[#262626]/75">
                     <Link href='/explore' className="hover:underline">{t("explore")}</Link>
                     {isAuth && <Link href='/jobs' className="hover:underline">{t("findJobs")}</Link>}
                     <a href="#" className="hover:underline">{t("faq")}</a>
@@ -59,7 +46,7 @@ export const Footer = () => {
                     )}
                 </div>
 
-                <div className="flex flex-col justify-center gap-4 items-center mt-6 text-center text-xs lg:text-sm text-[#262626]/75">
+                <div className="flex flex-col justify-center gap-5 items-center mt-5 text-center text-xs lg:text-sm text-[#262626]/75">
                     <p className="flex items-center gap-1">
                         <select
                             className="bg-transparent outline-none cursor-pointer"

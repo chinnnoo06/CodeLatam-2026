@@ -1,7 +1,7 @@
 import { NextFunction, Request, Response } from "express";
 import jwt from 'jsonwebtoken'
 import { SECRET_KEY } from "../config/env";
-import User from "../models/User";
+import User from "../models/user/User";
 import { HttpError } from "../utils/error";
 import { UserPayload, UserRole } from "../types/user/user.type";
 

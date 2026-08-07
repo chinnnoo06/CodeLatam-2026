@@ -2,10 +2,10 @@
 
 import { Square2StackIcon } from '@heroicons/react/24/outline'
 import { Spinner } from '../ui/Spinner'
-import Link from 'next/link'
 import { useWindowInfiniteScroll } from '@/hooks/ui/useWindowInfiniteScroll'
 import { PublicationInList } from '@/schemas/publication/publication.schema'
 import { PublicationImages } from './details/PublicationImages'
+import { Link } from '@/lib/I18n/navigation'
 
 type PublicationsGridProps = {
     publications: PublicationInList[]
@@ -15,10 +15,10 @@ type PublicationsGridProps = {
 }
 
 export const PublicationsGrid = ({ publications, fetchNextPage, hasNextPage, isFetchingNextPage }: PublicationsGridProps) => {
-    useWindowInfiniteScroll({ fetchNextPage, hasNextPage, isFetchingNextPage })
+    useWindowInfiniteScroll({ fetchNextPage, hasNextPage, isFetchingNextPage, itemsLength: publications.length })
 
     return (
-        <div className='flex flex-col items-center justify-center min-h-[30vh]'>
+        <div className={`flex flex-col min-h-[30vh] ${publications.length === 0 && 'justify-center'}`}>
             {publications.length === 0 ? (
                 <div className="text-center py-20 text-[#262626]/75 text-sm lg:text-base">
                     No hay publicaciones todavía
@@ -28,9 +28,9 @@ export const PublicationsGrid = ({ publications, fetchNextPage, hasNextPage, isF
                     <div className='grid grid-cols-3 lg:grid-cols-4 gap-px w-full'>
                         {publications.map((publication) => (
                             <Link href={`/publication/${publication.publicId}`}
+                                scroll={false}
                                 key={publication.id}
-                                className='relative w-full h-full overflow-hidden cursor-pointer group'
-                                style={{ aspectRatio: '4 / 5' }}
+                                className='relative w-full h-full overflow-hidden cursor-pointer group aspect-4/5'
                             >
                                 {publication.imagesPublication[0] && (
                                     <>
@@ -44,9 +44,7 @@ export const PublicationsGrid = ({ publications, fetchNextPage, hasNextPage, isF
                                     </>
                                 )}
                             </Link>
-                        )
-                        )
-                        }
+                        ))}
                     </div>
 
                     {isFetchingNextPage && (

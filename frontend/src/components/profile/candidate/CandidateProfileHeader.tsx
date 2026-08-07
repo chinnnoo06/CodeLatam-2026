@@ -3,7 +3,7 @@ import { CandidateProfileProps } from './types/candidate.type'
 import { getCvUrl, getProfilePhotoUrl } from "@/utils/media"
 import { ProfileHeaderBase } from "../user/ProfileHeaderBase"
 import { ProfileStasts } from "@/schemas/profile/profile.schema"
-import { FollowStatus } from "@/schemas/follow/follow.schema"
+import { FollowStatus } from "@/schemas/social/follow/follow.schema"
 
 type CandidateProfileHeaderProps = CandidateProfileProps & {
   stats: ProfileStasts,

@@ -4,7 +4,8 @@ import { forwardVerificationEmail } from "@/actions/auth/forward-verification-em
 import { useResendTimer } from "@/hooks/common/useResendTimer";
 import { formatSecondsDuration } from "@/utils/format";
 import { primaryButton } from "@/utils/styles/button";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "@/lib/I18n/navigation";
+import { useSearchParams } from "next/navigation";
 import { useEffect } from "react";
 import { toast } from "react-toastify";
 

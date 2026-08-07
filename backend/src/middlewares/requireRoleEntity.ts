@@ -1,9 +1,9 @@
 import { NextFunction, Request, Response } from "express";
 import { HttpError } from "../utils/error";
-import { candidateRepository } from "../repositories/Candidate.repository";
-import { companyRepository } from "../repositories/Company.repository";
-import Candidate from "../models/Candidate";
-import Company from "../models/Company";
+import { candidateRepository } from "../repositories/user/candidate/Candidate.repository";
+import { companyRepository } from "../repositories/user/Company.repository";
+import Candidate from "../models/user/candidate/Candidate";
+import Company from "../models/user/Company";
 import { UserRole } from "../types/user/user.type";
 
 declare global {

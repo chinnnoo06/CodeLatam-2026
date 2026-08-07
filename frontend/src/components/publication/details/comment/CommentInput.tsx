@@ -1,6 +1,5 @@
 import { useComments } from '@/hooks/publication/comments/useComments'
 import { PublicationCommentForm, PublicationCommentFormSchema } from '@/schemas/publication/comments/comment.form.schema'
-import { ReplyTo } from '@/schemas/publication/comments/comment.schema'
 import { Publication } from '@/schemas/publication/publication.schema'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { useEffect, useRef } from 'react'
@@ -9,13 +8,11 @@ import { toast } from 'react-toastify'
 
 type CommentInputProps = {
     publicationPublicId: Publication['publicId']
-    replyTo: ReplyTo,
-    clearReply: () => void
     scrollToTopRef: React.MutableRefObject<() => void>
 }
 
-export const CommentInput = ({ replyTo, clearReply, publicationPublicId, scrollToTopRef }: CommentInputProps) => {
-    const { addComment } = useComments({ publicationPublicId, replyTo, clearReply })
+export const CommentInput = ({ publicationPublicId, scrollToTopRef }: CommentInputProps) => {
+    const { replyTo, clearReply, addComment } = useComments({ publicationPublicId })
 
     const { register, handleSubmit, watch, reset, formState: { errors } } = useForm({
         resolver: zodResolver(PublicationCommentFormSchema)
@@ -47,7 +44,7 @@ export const CommentInput = ({ replyTo, clearReply, publicationPublicId, scrollT
         <div className="border-t border-[#262626]/25">
 
             {replyTo?.username && (
-                <div className="flex items-center justify-between px-4 py-2 bg-[#262626]/5 border-b border-[#262626]/10 text-xs lg:text-sm">
+                <div className="flex items-center justify-between px-5 py-2 bg-[#262626]/5 border-b border-[#262626]/10 text-xs lg:text-sm">
                     <span className=" text-[#262626]/75">
                         Respondiendo a <span className='font-medium'>@{replyTo?.username}</span>
                     </span>
@@ -71,7 +68,7 @@ export const CommentInput = ({ replyTo, clearReply, publicationPublicId, scrollT
                     autoComplete="off"
                     rows={1}
                     placeholder="Agrega un comentario..."
-                    className="w-full pr-24 px-4 py-2 placeholder-gray-400 text-xs lg:text-sm resize-none max-h-28 overflow-y-auto focus:outline-none"
+                    className="w-full pr-24 px-5 py-2 placeholder-gray-400 text-xs lg:text-sm resize-none max-h-28 overflow-y-auto focus:outline-none"
                     onInput={(e) => {
                         const el = e.currentTarget
                         el.style.height = "auto"

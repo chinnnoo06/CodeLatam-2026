@@ -1,13 +1,6 @@
 "use client"
 
-import {
-    CheckCircleIcon,
-    CheckIcon,
-    ChevronDownIcon,
-    ChevronUpIcon,
-    MagnifyingGlassIcon,
-    XMarkIcon
-} from "@heroicons/react/24/outline"
+import { CheckCircleIcon, CheckIcon, ChevronDownIcon, ChevronUpIcon, MagnifyingGlassIcon, XMarkIcon } from "@heroicons/react/24/outline"
 import { useState } from "react"
 import { inputSearchBar } from "@/utils/styles/form"
 import { Technology } from "@/schemas/catalog/catalog.schema"
@@ -68,20 +61,21 @@ export const TechnologiesSelector = ({
                     className={inputSearchBar}
                 />
 
-                <MagnifyingGlassIcon className="absolute left-3 top-3.5 w-4 h-4 lg:w-5 lg:h-5 text-[#262626]/75" />
+                <MagnifyingGlassIcon className="absolute left-3 top-3 w-4 h-4 lg:w-4.5 lg:h-4.5 text-[#262626]/75 stroke-2" />
 
                 {searchTerm && (
                     <button
+                        type="button"
                         onClick={() => setSearchTerm("")}
-                        className="absolute right-3 top-3.5 text-[#262626]/75 hover:text-[#262626]"
+                        className="absolute right-3 top-3 text-[#262626]/75 hover:text-[#262626]"
                     >
-                        <XMarkIcon className="w-4 h-4 lg:w-5 lg:h-5" />
+                         <XMarkIcon className="w-4 h-4 lg:w-4.5 lg:h-4.5 stroke-2" />
                     </button>
                 )}
             </div>
 
             {selectedIds.length > 0 && (
-                <div className="bg-[#F2A922]/10 p-4 rounded-lg">
+                <div className="bg-[#F2A922]/10 p-5 rounded-lg">
                     <div className="flex items-center gap-2 mb-2">
                         <h3 className="text-sm lg:text-base font-medium">
                             Tecnologías seleccionadas:
@@ -101,10 +95,11 @@ export const TechnologiesSelector = ({
                                     </span>
 
                                     <button
+                                        type="button"
                                         onClick={() => onRemove(tech.id)}
                                         className="group-hover:text-[#F2A922]"
                                     >
-                                        <XMarkIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+                                        <XMarkIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4 stroke-2" />
                                     </button>
                                 </div>
                             ))}
@@ -127,7 +122,7 @@ export const TechnologiesSelector = ({
             )}
 
             {trimmedSearch && (
-                <div className="space-y-4">
+                <div className="space-y-5">
                     {categories.map(category => {
                         const categoryTechs = filteredTechnologies.filter(
                             tech => tech.category === category
@@ -153,7 +148,7 @@ export const TechnologiesSelector = ({
                                 {/* HEADER */}
                                 <div
                                     onClick={() => toggleCategory(category)}
-                                    className="w-full px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 sm:gap-0"
+                                    className="w-full px-6 py-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 sm:gap-0"
                                 >
                                     <div className="flex items-center justify-between gap-3">
                                         <h3 className="font-medium text-sm lg:text-base">
@@ -165,8 +160,9 @@ export const TechnologiesSelector = ({
                                         </span>
                                     </div>
 
-                                    <div className="flex items-center gap-4">
+                                    <div className="flex items-center gap-5">
                                         <button
+                                            type="button"
                                             onClick={(e) => {
                                                 e.stopPropagation()
                                                 onSelectAll(category)
@@ -175,21 +171,21 @@ export const TechnologiesSelector = ({
                                         >
                                             {allSelected ? (
                                                 <>
-                                                    <CheckCircleIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+                                                    <CheckCircleIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4 stroke-2" />
                                                     <span>Deseleccionar todas</span>
                                                 </>
                                             ) : (
                                                 <>
-                                                    <CheckIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+                                                    <CheckIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4 stroke-2" />
                                                     <span>Seleccionar todas</span>
                                                 </>
                                             )}
                                         </button>
 
                                         {isExpanded ? (
-                                            <ChevronUpIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4 hover:text-[#F2A922] cursor-pointer" />
+                                            <ChevronUpIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4 hover:text-[#F2A922] cursor-pointer stroke-2" />
                                         ) : (
-                                            <ChevronDownIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4 hover:text-[#F2A922] cursor-pointer" />
+                                            <ChevronDownIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4 hover:text-[#F2A922] cursor-pointer stroke-2" />
                                         )}
                                     </div>
                                 </div>
@@ -204,6 +200,7 @@ export const TechnologiesSelector = ({
 
                                                 return (
                                                     <button
+                                                        type="button"
                                                         key={tech.id}
                                                         onClick={() => onToggle(tech)}
                                                         className={`
@@ -219,7 +216,7 @@ export const TechnologiesSelector = ({
                                                         </span>
 
                                                         {selected && (
-                                                            <CheckIcon className="w-4 h-4 lg:w-5 lg:h-5 text-[#F2A922] ml-2" />
+                                                            <CheckIcon className="w-4 h-4 lg:w-5 lg:h-5 text-[#F2A922] ml-2 stroke-2" />
                                                         )}
                                                     </button>
                                                 )

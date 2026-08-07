@@ -1,6 +1,6 @@
 "use client"
 
-import { ApplicationStatus } from "@/schemas/enums/status.schema"
+import { ApplicationStatus } from "@/schemas/enums.schema"
 import { applicationStatusTabLabels } from "@/utils/applicationStatus"
 import { CheckCircleIcon, DocumentArrowUpIcon, EyeIcon, Squares2X2Icon, XCircleIcon } from "@heroicons/react/24/outline"
 
@@ -48,10 +48,10 @@ export const ApplicationStatusTabs = ({ activeStatus, onStatusChange }: Applicat
                         <button
                             key={status.key}
                             onClick={() => onStatusChange(status.key)}
-                            className={`group relative flex cursor-pointer items-center gap-2 px-6 py-4 text-xs lg:text-sm transition
+                            className={`group relative flex cursor-pointer items-center gap-2 px-6 py-5 text-xs lg:text-sm transition
                                     ${isActive
                                     ? "font-medium text-[#262626] border-b-2 border-[#262626]"
-                                    : "text-[#262626]/60 hover:text-[#262626] transition-colors duration-200"
+                                    : "text-[#262626]/60 hover:text-[#262626] transition-colors duration-300"
                                 }
                             `}
                         >

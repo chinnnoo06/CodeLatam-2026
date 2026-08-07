@@ -75,7 +75,7 @@ export const ConfirmAccountForm = () => {
                     border-2 border-[#262626]/20
                     focus:outline-none focus:ring-2 focus:ring-[#0B1C26]/30
                     focus:border-[#262626]
-                    transition-all duration-200
+                    transition-all duration-300
                     text-xs sm:text-sm lg:text-base
                     font-medium
                     hover:border-[#262626]/50

@@ -3,13 +3,13 @@ import { auth } from "../middlewares/auth";
 import { handleInputErrors } from "../middlewares/reqValidation";
 import { body, param, query } from "express-validator";
 import { requireRoleEntity } from "../middlewares/requireRoleEntity";
-import { validateFavoriteVacancyExists, validateHasAccessToVacancy, validateIfVacancyIsActive, validateVacancyExists, validateVacancyInput } from "../middlewares/vacancy";
-import { VacancyController } from "../controllers/Vacancy.controller";
-import { validateCatalogVacancy } from "../middlewares/validateCatalog";
-import { VacancyApplicationController } from "../controllers/VacancyApplication.controller";
-import { attachApplicationIfExists, validateApplicationBelongsToVacancy, validateApplicationExists } from "../middlewares/vacancyApplication";
-import { validateApplicationChatBelongsToApplication, validateApplicationChatExists, validateApplicationChatIsActive, validateApplicationMessageBelongsToApplicationChat, validateApplicationMessageExists, validateHasAccessToApplicationChat, validateHasAccessToApplicationMessage } from "../middlewares/applicationChat";
-import { ApplicationChatController } from "../controllers/ApplicationChat.controller";
+import { validateFavoriteVacancyExists, validateHasAccessToVacancy, validateIfVacancyIsActive, validateSearchVacanciesInput, validateVacancyExists, validateVacancyInput } from "../middlewares/vacancy/vacancy";
+import { VacancyController } from "../controllers/vacancy/Vacancy.controller";
+import { validateCatalogSearchVacancy, validateCatalogVacancy } from "../middlewares/validateCatalog";
+import { VacancyApplicationController } from "../controllers/vacancy/VacancyApplication.controller";
+import { attachApplicationIfExists, validateApplicationBelongsToVacancy, validateApplicationExists } from "../middlewares/vacancy/vacancyApplication";
+import { validateApplicationChatBelongsToApplication, validateApplicationChatExists, validateApplicationChatIsActive, validateApplicationMessageBelongsToApplicationChat, validateApplicationMessageExists, validateHasAccessToApplicationChat, validateHasAccessToApplicationMessage } from "../middlewares/vacancy/applicationChat";
+import { ApplicationChatController } from "../controllers/vacancy/ApplicationChat.controller";
 
 const router = Router()
 
@@ -25,6 +25,25 @@ router.post("/",
 )
 
 // LISTADOS (SIEMPRE ARRIBA)
+
+// recomendaciones basadas en el perfil del candidato
+router.get("/recommendations",
+    auth(['candidate']),
+    requireRoleEntity(['candidate']),
+    query('page').optional().isInt({ min: 1 }).withMessage('Número de página no válido'),
+    handleInputErrors,
+    VacancyController.getRecommendedVacancies
+)
+
+router.get("/search",
+    auth(['candidate']),
+    requireRoleEntity(['candidate']),
+    query('page').optional().isInt({ min: 1 }).withMessage('Número de página no válido'),
+    validateSearchVacanciesInput,
+    handleInputErrors,
+    validateCatalogSearchVacancy,
+    VacancyController.searchVacancies
+)
 
 // favoritos
 router.get("/favorites",
@@ -165,7 +184,7 @@ router.get("/:vacancyPublicId/applications/:vacancyApplicationId/chat/:applicati
     param('vacancyPublicId').isUUID().withMessage('ID no válido'),
     param('vacancyApplicationId').isInt({ min: 1 }).withMessage('ID no válido'),
     param('applicationChatId').isInt({ min: 1 }).withMessage('ID no válido'),
-    query('page').optional().isInt({ min: 1 }).withMessage('Número de página no válido'),
+    query('cursor').optional().isInt({ min: 1 }).withMessage('Número de cursor no válido'),
     handleInputErrors,
     validateVacancyExists,
     validateApplicationExists,
@@ -173,7 +192,7 @@ router.get("/:vacancyPublicId/applications/:vacancyApplicationId/chat/:applicati
     validateApplicationChatExists,
     validateApplicationChatBelongsToApplication,
     validateHasAccessToApplicationChat,
-    ApplicationChatController.getApplicationChatMessages
+    ApplicationChatController.getChatMessages
 )
 
 router.post("/:vacancyPublicId/applications/:vacancyApplicationId/chat/:applicationChatId/messages",

@@ -1,13 +1,12 @@
 import { primaryButton, secondaryButton } from '@/utils/styles/button'
-import { useFormStatus } from '@/hooks/form/useFormStatus'
-import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 import { useForm } from 'react-hook-form'
 import { toast } from 'react-toastify'
 import { zodResolver } from '@hookform/resolvers/zod'
-import { addExperienceProject } from '@/actions/candidate/add-experience-project.action'
 import { ExperienceProjectForm } from './ExperienceProjectForm'
-import { WorkExperience } from '@/schemas/candidate/workExperience/workExperience.schema'
-import { ExperienceProjectForm as TExperienceProjectForm, ExperienceProjectFormSchema } from '@/schemas/candidate/workExperience/workExperience.form.schema'
+import { WorkExperience } from '@/schemas/user/candidate/workExperience/workExperience.schema'
+import { ExperienceProjectFormSchema } from '@/schemas/user/candidate/workExperience/workExperience.form.schema'
+import { useExperienceProject } from '@/hooks/user/candidate/useExperienceProject'
 
 type AddExperienceProjectProps = {
   onClose: () => void,
@@ -15,42 +14,36 @@ type AddExperienceProjectProps = {
 }
 
 export const AddExperienceProject = ({ onClose, workExperienceId }: AddExperienceProjectProps) => {
-  const router = useRouter()
 
   const { register, handleSubmit, formState: { errors } } = useForm({
     resolver: zodResolver(ExperienceProjectFormSchema),
     shouldUnregister: true
   })
 
-  const { loading, startLoading, stopLoading } = useFormStatus()
+  const { addExperienceProject } = useExperienceProject()
 
-  const addExperienceProjectWithWorkExperienceId = addExperienceProject.bind(null, workExperienceId)
+  useEffect(() => {
+    if (addExperienceProject.error) toast.error(addExperienceProject.error)
+  }, [addExperienceProject.error])
 
-  const onSubmit = async (data: TExperienceProjectForm) => {
-    startLoading()
-    const res = await addExperienceProjectWithWorkExperienceId(data)
-    stopLoading()
-
-    if (res.error) toast.error(res.error)
-
-    if (res.success) {
-      toast.success(res.success, { className: "toast-success" })
-      router.refresh()
+  useEffect(() => {
+    if (addExperienceProject.success) {
+      toast.success(addExperienceProject.success, { className: "toast-success" })
       onClose()
     }
-  }
+  }, [addExperienceProject.success, onClose])
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+    <form onSubmit={handleSubmit((data) => addExperienceProject.handleAddExperienceProject(workExperienceId, data))} className="space-y-5">
 
       <ExperienceProjectForm register={register} errors={errors} />
 
       <div className="flex flex-col smallMedium:flex-row gap-2 justify-center smallMedium:max-w-lg smallMedium:mx-auto">
-        <button className={`${secondaryButton} justify-center smallMedium:w-1/2`} type="button" disabled={loading} onClick={onClose}>
+        <button className={`${secondaryButton} justify-center smallMedium:w-1/2`} type="button" disabled={addExperienceProject.loading} onClick={onClose}>
           Cancelar
         </button>
-        <button className={`${primaryButton} justify-center smallMedium:w-1/2`} type="submit" disabled={loading}>
-          {loading ? 'Cargando...' : 'Agregar Proyecto'}
+        <button className={`${primaryButton} justify-center smallMedium:w-1/2`} type="submit" disabled={addExperienceProject.loading}>
+          {addExperienceProject.loading ? 'Cargando...' : 'Agregar Proyecto'}
         </button>
       </div>
 

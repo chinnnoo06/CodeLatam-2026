@@ -1,4 +1,4 @@
-import { WorkExperienceForm as TWorkExperienceForm } from "@/schemas/candidate/workExperience/workExperience.form.schema"
+import { WorkExperienceForm as TWorkExperienceForm } from "@/schemas/user/candidate/workExperience/workExperience.form.schema"
 import { input, label } from "@/utils/styles/form"
 import { FieldErrors, UseFormRegister } from 'react-hook-form'
 

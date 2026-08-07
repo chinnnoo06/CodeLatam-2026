@@ -28,7 +28,7 @@ export const CommentOptionsModal = ({ publicationPublicId, isPublicationAuthor, 
 
     return (
         <div
-            className={`fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm px-4 transition-all duration-200 
+            className={`fixed inset-0 z-50 flex items-center justify-center backdrop-blur-sm px-5 transition-all duration-300 
                 ${isModal ? 'bg-black/10' : 'bg-black/40'} ${isOpen ? 'opacity-100' : 'opacity-0'}`}
             onClick={onClose}
         >

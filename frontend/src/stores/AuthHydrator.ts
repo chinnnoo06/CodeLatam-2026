@@ -2,21 +2,14 @@
 
 import { useEffect } from "react"
 import { useAuthStore } from "./authStore"
-import { Candidate } from "@/schemas/candidate/candidate.schema"
-import { Company } from "@/schemas/company/company.schema"
-import { UserRole } from "@/schemas/enums/role.schema"
+import { AuthUser } from "@/schemas/user/user.schema"
 
-type AuthHydratorProps = {
-    user: Candidate | Company
-    role: UserRole
-}
+export const AuthHydrator = ({ id, publicId, role }: AuthUser) => {
+  const setUser = useAuthStore((s) => s.setUser)
 
-export const AuthHydrator = ({ user, role }: AuthHydratorProps) => {
-    const setSession = useAuthStore(state => state.setSession)
+  useEffect(() => {
+    setUser({ id, publicId, role })
+  }, [id, publicId, role, setUser])
 
-    useEffect(() => {
-        setSession({ user, role })
-    }, [user, role, setSession])
-
-    return null
+  return null
 }

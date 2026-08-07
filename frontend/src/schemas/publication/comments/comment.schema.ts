@@ -1,3 +1,4 @@
+import { UserSchema } from "@/schemas/user/user.schema";
 import z from "zod";
 
 export const PublicationParentCommentSchema = z.object({
@@ -6,13 +7,7 @@ export const PublicationParentCommentSchema = z.object({
     repliesCount: z.number(),
     reactionsCount: z.number(),
     createdAt: z.string().datetime({ offset: true }),
-    user: z.object({
-        id: z.number().nonnegative(),
-        publicId: z.uuid(),
-        userName: z.string(),
-        profilePhoto: z.string(),
-        role: z.union([z.literal("candidate"), z.literal("company")]),
-    }),
+    user: UserSchema.omit({ name: true }),
     isAuthor: z.boolean(),
     isLiked: z.boolean(),
 })
@@ -21,11 +16,7 @@ export const PublicationReplyCommentSchema = PublicationParentCommentSchema.omit
     parentId: z.number().nonnegative(),
     replyTo: z.object({
         id: z.number().nonnegative(),
-        user: z.object({
-            id: z.number().nonnegative(),
-            publicId: z.uuid(),
-            userName: z.string()
-        }),
+        user: UserSchema.pick({ id: true, publicId: true, userName: true }),
     })
 })
 

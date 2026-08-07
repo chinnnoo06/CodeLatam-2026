@@ -1,5 +1,5 @@
 
-import { SimpleStatus } from "@/schemas/enums/status.schema"
+import { SimpleStatus } from "@/schemas/enums.schema"
 import { VacancyInList } from "@/schemas/vacancy/vacancy.schema"
 import { getCompanyVacanciesService } from "@/services/client/vacancy.service"
 import { useInfiniteQuery } from "@tanstack/react-query"

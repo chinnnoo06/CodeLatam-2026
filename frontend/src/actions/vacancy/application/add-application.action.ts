@@ -7,7 +7,7 @@ import { getToken } from "@/services/server/auth/token"
 
 
 export const addApplication = async (publicId: Vacancy['publicId']): Promise<ActionState> => {
-    const url = `${process.env.API_URL}/vacancy/${publicId}/applications`
+    const url = `${process.env.API_URL}/vacancies/${publicId}/applications`
 
     const token = await getToken()
 

@@ -18,39 +18,37 @@ export default async function MyProfilePage() {
   }
 
   return (
-    <div className="my-5 lg:my-10 px-4 ">
+    <div className="my-5 px-5 ">
       {profileInfo.type === "candidate" && (
-        <>
-          <CandidateProfileHeader
-            profile={profileInfo.candidate}
-            isOwner={true}
-            stats={profileInfo.stats}
-            followStatus={profileInfo.followStatus}
-          />
-
-          <CandidateProfileContent
-            profile={profileInfo.candidate}
-            isOwner={true}
-            workExperiences={profileInfo.workExperiences}
-            technologiesSkills={profileInfo.technologiesSkills}
-          />
-        </>
+        <CandidateProfileContent
+          profile={profileInfo.candidate}
+          isOwner={true}
+          workExperiences={profileInfo.workExperiences}
+          technologiesSkills={profileInfo.technologiesSkills}
+          header={
+            <CandidateProfileHeader
+              profile={profileInfo.candidate}
+              isOwner={true}
+              stats={profileInfo.stats}
+              followStatus={profileInfo.followStatus}
+            />
+          }
+        />
       )}
 
       {profileInfo.type === "company" && (
-        <>
-          <CompanyProfileHeader
-            profile={profileInfo.company}
-            isOwner={true}
-            stats={profileInfo.stats}
-            followStatus={profileInfo.followStatus}
-          />
-
-          <CompanyProfileContent
-            profile={profileInfo.company}
-            isOwner={true}
-          />
-        </>
+        <CompanyProfileContent
+          profile={profileInfo.company}
+          isOwner={true}
+          header={
+            <CompanyProfileHeader
+              profile={profileInfo.company}
+              isOwner={true}
+              stats={profileInfo.stats}
+              followStatus={profileInfo.followStatus}
+            />
+          }
+        />
       )}
     </div>
   )

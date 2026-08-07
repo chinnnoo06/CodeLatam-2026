@@ -7,16 +7,13 @@ export const useLockBodyScroll = (locked: boolean = true) => {
         if (!locked) return;
 
         lockCount++;
-
-        const originalOverflow = document.body.style.overflow;
-
-        document.body.style.overflow = "hidden";
+        const html = document.documentElement;
+        html.style.overflow = "hidden";   // <html> es el scroller real (body/html tienen overflow-x: clip)
 
         return () => {
-            lockCount--;
-
+            lockCount = Math.max(0, lockCount - 1);
             if (lockCount === 0) {
-                document.body.style.overflow = originalOverflow || "auto";
+                html.style.overflow = "";   // limpia el inline style; vuelve a aplicar el overflow-x: clip del CSS
             }
         };
     }, [locked]);

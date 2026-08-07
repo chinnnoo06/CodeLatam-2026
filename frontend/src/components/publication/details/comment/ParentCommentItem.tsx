@@ -8,11 +8,12 @@ import { CommentReactionButton } from "./CommentReactionButton"
 import { CommentOptionsModal } from "./CommentOptionsModal"
 import { formatTimeAgo } from "@/utils/format"
 import { getProfilePhotoUrl } from "@/utils/media"
-import { useCommentInteractionStore } from "@/stores/commentInteractionStore"
 import { ReplyCommentItem } from "./ReplyCommentItem"
 import { useGetReplyComments } from "@/hooks/publication/comments/useGetReplyComments"
+import { useCommentInteraction } from "@/hooks/publication/comments/useCommentInteraction"
 import { PublicationParentComment, PublicationReplyComment } from "@/schemas/publication/comments/comment.schema"
 import { Publication } from "@/schemas/publication/publication.schema"
+import { useCommentInteractionStore } from "@/stores/commentInteractionStore"
 
 type ParentCommentItemProps = {
     publicationPublicId: Publication['publicId']
@@ -33,6 +34,8 @@ export const ParentCommentItem = ({ publicationPublicId, parentComment, isPublic
 
     const { replyComments, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } = useGetReplyComments({ publicationPublicId, parentId: parentComment.id, enabled: isOpen })
 
+    const { repliesCount } = useCommentInteraction({ publicationPublicId, commentId: parentComment.id })
+
     const initializeCommentInteraction = useCommentInteractionStore(state => state.initializeCommentInteraction)
 
     useEffect(() => {
@@ -40,10 +43,12 @@ export const ParentCommentItem = ({ publicationPublicId, parentComment, isPublic
             parentComment.id,
             {
                 isLiked: parentComment.isLiked,
-                reactionsCount: parentComment.reactionsCount ?? 0
+                reactionsCount: parentComment.reactionsCount ?? 0,
+                repliesCount: parentComment.repliesCount ?? 0
             }
         )
     }, [parentComment])
+
 
     useEffect(() => {
         if (isOpen && !isLoading && replyComments.length === 0) {
@@ -71,8 +76,8 @@ export const ParentCommentItem = ({ publicationPublicId, parentComment, isPublic
     }
 
     return (
-        <div className="flex flex-col gap-4">
-            <div className="flex justify-between items-start gap-4">
+        <div className="flex flex-col gap-5">
+            <div className="flex justify-between items-start gap-5">
                 <div className="flex items-start gap-2 min-w-0 " >
                     <Image
                         width={100}
@@ -121,7 +126,7 @@ export const ParentCommentItem = ({ publicationPublicId, parentComment, isPublic
                             <ModalTrigger
                                 renderTrigger={(onOpen) => (
                                     <button
-                                        className="text-[#262626]/75 hover:text-[#F2A922] transition-colors duration-200 cursor-pointer"
+                                        className="text-[#262626]/75 hover:text-[#F2A922] transition-colors duration-300 cursor-pointer"
                                         onClick={onOpen}
                                     >
                                         <EllipsisHorizontalIcon className="w-4 h-4 lg:w-4.5 lg:h-4.5 " />
@@ -134,7 +139,7 @@ export const ParentCommentItem = ({ publicationPublicId, parentComment, isPublic
                                         isPublicationAuthor={isPublicationAuthor}
                                         isAuthor={parentComment.isAuthor}
                                         commentId={parentComment.id}
-                                        repliesCount={parentComment.repliesCount}
+                                        repliesCount={repliesCount}
                                         isModal={isModal}
                                         isOpen={isOpen}
                                         onClose={onClose}
@@ -142,12 +147,12 @@ export const ParentCommentItem = ({ publicationPublicId, parentComment, isPublic
                                 )}
                             </ModalTrigger>
                         </div>
-                        {parentComment.repliesCount > 0 && !isOpen && (
+                        {repliesCount > 0 && !isOpen && (
                             <button
                                 onClick={() => setIsOpen(true)}
                                 className="text-[10px] lg:text-xs text-[#262626]/75 font-medium hover:underline w-fit"
                             >
-                                Ver respuestas ({parentComment.repliesCount})
+                                Ver respuestas ({repliesCount})
                             </button>
                         )}
                     </div>

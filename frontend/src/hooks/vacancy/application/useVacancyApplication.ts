@@ -3,7 +3,7 @@ import { useFormStatus } from "../../form/useFormStatus"
 import { useVacancyInteractionStore } from "@/stores/vacancyInteractionStore"
 import { Vacancy } from "@/schemas/vacancy/vacancy.schema"
 import { VacancyApplication } from "@/schemas/vacancy/application/application.schema"
-import { ApplicationStatus } from "@/schemas/enums/status.schema"
+import { ApplicationStatus } from "@/schemas/enums.schema"
 import { useState } from "react"
 import { handleApplication } from "@/actions/vacancy/application/handle-application.action"
 import { useQueryClient } from "@tanstack/react-query"
@@ -29,6 +29,8 @@ export const useVacancyApplication = ({ publicId, onSuccess, onError }: useVacan
     const applicationStatus = useVacancyInteractionStore(store => store.VacancyInteractions[publicId]?.applicationStatus) ?? null
 
     const handleAddApplication = async () => {
+        if (addLoadingState.loading) return
+
         addLoadingState.startLoading()
 
         applyToVacancy(publicId)
@@ -51,6 +53,8 @@ export const useVacancyApplication = ({ publicId, onSuccess, onError }: useVacan
     }
 
     const handleApplicationStatus = async (applicationId: VacancyApplication['id'], currentStatus: ApplicationStatus, nextStatus: ApplicationStatus) => {
+        if (handleApplicationLoadingState.loading) return
+
         setErrorHandleApplication(null)
         setSuccessHandleApplication(null)
 

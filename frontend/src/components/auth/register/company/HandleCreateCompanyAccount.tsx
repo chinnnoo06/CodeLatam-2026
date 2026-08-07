@@ -4,6 +4,7 @@ import { primaryButton, secondaryButton } from '@/utils/styles/button'
 import { useEffect } from 'react'
 import { StepOneForm } from './StepOneForm'
 import { StepTwoForm } from './StepTwoForm'
+import { RegisterSteps } from '../RegisterSteps'
 import { toast } from 'react-toastify'
 import { createCompanyAccount } from '@/actions/auth/create-company-account.action'
 import { useFormStatus } from '@/hooks/form/useFormStatus'
@@ -99,14 +100,13 @@ export const HandleCreateComapanyAccount = ({ catalogForm }: { catalogForm: Cata
     }
 
     return (
-        <div className='rounded-lg border border-[#262626]/25'>
-            <div className='p-4'>
-                {stepFormCompany === 1 && <StepOneForm sectors={catalogForm.sectors} companySizes={catalogForm.companySizes} />}
-                {stepFormCompany === 2 && <StepTwoForm />}
+        <>
+            <RegisterSteps currentStep={stepFormCompany} steps={["Datos", "Fiscales"]} />
 
-            </div>
+            {stepFormCompany === 1 && <StepOneForm sectors={catalogForm.sectors} companySizes={catalogForm.companySizes} />}
+            {stepFormCompany === 2 && <StepTwoForm />}
 
-            <div className="flex justify-between p-4 border-t border-[#262626]/25">
+            <div className="flex justify-between pt-5">
                 {stepFormCompany > 1 && (
                     <button className={primaryButton} onClick={previousStepCompany}>
                         Anterior
@@ -116,6 +116,6 @@ export const HandleCreateComapanyAccount = ({ catalogForm }: { catalogForm: Cata
                     {loading ? 'Cargando...' : stepFormCompany === 2 ? 'Enviar' : 'Siguiente'}
                 </button>
             </div>
-        </div>
+        </>
     )
 }

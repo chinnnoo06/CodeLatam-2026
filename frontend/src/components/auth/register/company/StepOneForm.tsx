@@ -84,7 +84,7 @@ export const StepOneForm = ({ sectors, companySizes }: StepOneFormProps) => {
         <label htmlFor="sectorId" className={label}>Sector <span className="font-light text-red-500 text-xs lg:text-sm">*</span></label>
         <div className="relative">
 
-          <select name="sectorId" id="sectorId" value={draftCompany.sectorId ?? ""} className={select} onChange={(e) => { setFieldCompany("sectorId", e.target.value) }}>
+          <select name="sectorId" id="sectorId" value={draftCompany.sectorId ?? ""} className={select} onChange={(e) => { setFieldCompany("sectorId", Number(e.target.value)) }}>
             <option value="">Seleccione</option>
 
             {sectors.map((sector) => (
@@ -106,7 +106,7 @@ export const StepOneForm = ({ sectors, companySizes }: StepOneFormProps) => {
         <label htmlFor="companySizeId" className={label}>Tamaño de empresa <span className="font-light text-red-500 text-xs lg:text-sm">*</span></label>
         <div className="relative">
 
-          <select name="companySizeId" id="companySizeId" value={draftCompany.companySizeId ?? ""} className={select} onChange={(e) => { setFieldCompany("companySizeId", e.target.value) }}>
+          <select name="companySizeId" id="companySizeId" value={draftCompany.companySizeId ?? ""} className={select} onChange={(e) => { setFieldCompany("companySizeId", Number(e.target.value)) }}>
             <option value="">Seleccione</option>
 
             {companySizes.map((companySize) => (
@@ -133,7 +133,7 @@ export const StepOneForm = ({ sectors, companySizes }: StepOneFormProps) => {
         <label htmlFor="profilePhoto" className={label}>Foto de perfil</label>
         <input name="profilePhoto" type="file" id="profilePhoto" accept=".jpg, .jpeg, .webp"
           onChange={e => {
-            const file = e.target.files?.[0] ?? null
+            const file = e.target.files?.[0]
             setFieldCompany("profilePhoto", file)
           }}
           className={input}

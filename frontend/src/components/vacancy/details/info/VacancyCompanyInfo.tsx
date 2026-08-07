@@ -28,7 +28,7 @@ export const VacancyCompanyInfo = ({ company, isAuthor = false, onCloseModal }: 
     }
 
     return (
-        <div className="flex items-center gap-4 min-w-0 cursor-pointer" onClick={handleGoProfile}>
+        <div className="flex items-center gap-5 min-w-0 cursor-pointer" onClick={handleGoProfile}>
             <Image
                 width={100}
                 height={100}

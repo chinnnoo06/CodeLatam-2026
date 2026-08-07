@@ -1,4 +1,4 @@
-import { ApplicationStatus } from "@/schemas/enums/status.schema"
+import { ApplicationStatus } from "@/schemas/enums.schema"
 
 export const applicationStatusStyles: Record<ApplicationStatus, string> = {
     applied: "bg-blue-100 text-blue-600",

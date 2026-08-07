@@ -30,8 +30,8 @@ export const PublicationEditPageWrapper = ({ publication, variant = "modal" }: P
     }
 
     return (
-        <div className="flex flex-col rounded-lg my-5 lg:my-10 px-4">
-            <div className="flex flex-col gap-2 mb-6">
+        <div className="flex flex-col rounded-lg my-5 px-5">
+            <div className="flex flex-col gap-2 mb-5">
                 <h2 className="text-[#262626] font-bold leading-tight text-3xl lg:text-4xl relative inline-block">
                     Editar Publicación
                 </h2>

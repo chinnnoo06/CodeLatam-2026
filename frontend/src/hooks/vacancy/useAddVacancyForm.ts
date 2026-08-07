@@ -3,15 +3,13 @@ import { useAddVacancyFormStore } from "@/stores/addVacancyFormStore";
 import { useState } from "react";
 
 export const useAddVacancyForm = () => {
-    const {
-        stepFormVacancy,
-        nextStepVacancy,
-        previousStepVacancy,
-        draftVacancy,
-        setErrorsVacancy,
-        clearErrorsVacancy,
-        clearRegisterVacancy
-    } = useAddVacancyFormStore()
+    const stepFormVacancy = useAddVacancyFormStore(store => store.stepFormVacancy)
+    const nextStepVacancy = useAddVacancyFormStore(store => store.nextStepVacancy)
+    const previousStepVacancy = useAddVacancyFormStore(store => store.previousStepVacancy)
+    const draftVacancy = useAddVacancyFormStore(store => store.draftVacancy)
+    const setErrorsVacancy = useAddVacancyFormStore(store => store.setErrorsVacancy)
+    const clearErrorsVacancy = useAddVacancyFormStore(store => store.clearErrorsVacancy)
+    const clearRegisterVacancy = useAddVacancyFormStore(store => store.clearRegisterVacancy)
 
     const [showConfirmModal, setShowConfirmModal] = useState(false)
 

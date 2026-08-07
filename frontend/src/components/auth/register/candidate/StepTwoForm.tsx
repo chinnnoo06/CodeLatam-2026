@@ -72,7 +72,7 @@ export const StepTwoForm = ({ universities, workingMethods, workdayTypes }: Step
         <label htmlFor="workingMethodId" className={label}>Modalidad de trabajo preferida <span className="font-light text-red-500 text-xs lg:text-sm">*</span></label>
         <div className="relative">
 
-          <select name="workingMethodId" id="workingMethodId" value={draftCandidate.workingMethodId ?? ""} className={select} onChange={(e) => { setFieldCandidate("workingMethodId", e.target.value) }}>
+          <select name="workingMethodId" id="workingMethodId" value={draftCandidate.workingMethodId ?? ""} className={select} onChange={(e) => { setFieldCandidate("workingMethodId", Number(e.target.value)) }}>
             <option value="">Seleccione</option>
 
             {workingMethods.map((workingMethod) => (
@@ -94,7 +94,7 @@ export const StepTwoForm = ({ universities, workingMethods, workdayTypes }: Step
         <label htmlFor="workdayTypeId" className={label}>Tipo de jornada laboral preferida <span className="font-light text-red-500 text-xs lg:text-sm">*</span></label>
         <div className="relative">
 
-          <select name="workdayTypeId" id="workdayTypeId" value={draftCandidate.workdayTypeId ?? ""} className={select} onChange={(e) => { setFieldCandidate("workdayTypeId", e.target.value) }}>
+          <select name="workdayTypeId" id="workdayTypeId" value={draftCandidate.workdayTypeId ?? ""} className={select} onChange={(e) => { setFieldCandidate("workdayTypeId", Number(e.target.value)) }}>
             <option value="">Seleccione</option>
 
             {workdayTypes.map((workdayType) => (

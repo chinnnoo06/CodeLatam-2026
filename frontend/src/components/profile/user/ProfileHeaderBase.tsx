@@ -13,7 +13,7 @@ import { Following } from './follow/Following'
 import { Link } from '@/lib/I18n/navigation'
 import { useProfileStatsStore } from '@/stores/profileStatsStore'
 import { CandidateProfile, CompanyProfile, ProfileStasts } from '@/schemas/profile/profile.schema'
-import { FollowStatus } from '@/schemas/follow/follow.schema'
+import { FollowStatus } from '@/schemas/social/follow/follow.schema'
 
 type ProfileHeaderBaseProps = {
     profileUser: CandidateProfile['user'] | CompanyProfile['user'],
@@ -50,12 +50,12 @@ export const ProfileHeaderBase = ({
     }, [profileUser.publicId])
 
     return (
-        <div className="relative">
+        <div className="relative p-5">
 
             <ModalTrigger
                 renderTrigger={(onOpen) => (
                     <button
-                        className="absolute top-0 -right-1 text-[#262626]/75 hover:text-[#F2A922] transition-colors duration-200 cursor-pointer"
+                        className="absolute top-5 right-5 text-[#262626]/75 hover:text-[#F2A922] transition-colors duration-300 cursor-pointer"
                         onClick={onOpen}
                     >
                         <EllipsisHorizontalIcon className="w-5 h-5 lg:w-6 lg:h-6" />
@@ -74,7 +74,7 @@ export const ProfileHeaderBase = ({
 
             <div className="flex flex-col">
 
-                <div className="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div className="flex flex-col sm:flex-row sm:items-center gap-5">
 
                     <div className="flex justify-center sm:justify-start">
                         <Image
@@ -100,7 +100,7 @@ export const ProfileHeaderBase = ({
                             {children}
                         </div>
 
-                        <div className="flex justify-center sm:justify-start gap-4 mt-4">
+                        <div className="flex justify-center sm:justify-start gap-5 mt-5">
                             <Link href={'?show=publications'} className="flex flex-col smallMedium:flex-row gap-0 smallMedium:gap-1 sm:gap-2 text-sm lg:text-base text-center">
                                 <span className="font-semibold text-[#262626]">
                                     {profileStats.publicationsCount}
@@ -145,7 +145,7 @@ export const ProfileHeaderBase = ({
                     </div>
                 </div>
 
-                <div className="flex flex-col mt-4 gap-4">
+                <div className="flex flex-col mt-5 gap-5">
 
                     {description && (
                         <div className="text-[#262626]/75 text-sm lg:text-base leading-relaxed text-center sm:text-justify">
@@ -153,33 +153,33 @@ export const ProfileHeaderBase = ({
                         </div>
                     )}
 
-                    <div className="flex flex-col sm:flex-row justify-between items-center gap-4">
+                    <div className="flex flex-col sm:flex-row justify-between items-center gap-5">
 
                         <div className="order-2 sm:order-1 w-full sm:max-w-100">
                             {isOwner ? (
                                 <Link
-                                    href={`/my-profile/edit`}
+                                    href={`/settings/profile`}
                                     className={`${primaryButton} w-full sm:w-50 justify-center`}
                                 >
                                     Editar Perfil
                                 </Link>
                             ) : (
-                                <div className="flex gap-4 w-full">
+                                <div className="flex gap-5 w-full">
                                     <FollowButton
                                         publicId={profileUser.publicId}
                                         followStatus={followStatus}
                                         changeFollowers={true}
                                         userName={profileUser.userName}
                                     />
-                                    <button className={`${primaryButton} flex-1 justify-center`}>
+                                    <Link href={`/messages/${profileUser.publicId}`} className={`${primaryButton} flex-1 justify-center`}>
                                         Mensaje
-                                    </button>
+                                    </Link>
                                 </div>
                             )}
                         </div>
 
                         {actionsRight && (
-                            <div className="order-1 sm:order-2 flex gap-4">
+                            <div className="order-1 sm:order-2 flex gap-5">
                                 {actionsRight}
                             </div>
                         )}

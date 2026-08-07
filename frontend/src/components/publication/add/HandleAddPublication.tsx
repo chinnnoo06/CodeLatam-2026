@@ -16,13 +16,13 @@ export const HandleAddPublication = ({ publicId, isModal = false, onCloseModal }
     const [step, setStep] = useState<"select" | "form">("select")
     
     return (
-        <div className={` mx-auto flex flex-col w-full bg-white rounded-lg h-dvh lg:h-[80vh]
-                ${step === "select" ? 'h-dvh lg:h-[80vh]' : ' h-full lg:h-[80vh]'}
-                ${isModal ? 'shadow-lg ' : 'border border-[#262626]/25'}
+        <div className={` mx-auto flex flex-col w-full bg-white rounded-lg
+                ${step === "select" ? `${isModal ? 'h-dvh lg:h-[80vh]' : 'h-dvh lg:h-150' }` : `${isModal ? 'h-full  lg:h-[80vh]' : 'h-full  lg:h-150'} `}
+                ${isModal ? 'shadow-lg ' : 'shadow-sm'}
             `}
         >
             {isModal && (
-                <div className="hidden lg:flex items-center justify-center py-2 rounded-t-lg border-b border-[#262626]/25 shrink-0">
+                <div className="hidden lg:flex items-center justify-center py-2 bg-[#f4f1f1] rounded-t-lg border-b border-[#262626]/25 shrink-0">
                     <h3 className="text-base lg:text-lg font-semibold">
                         Crear Publicación
                     </h3>

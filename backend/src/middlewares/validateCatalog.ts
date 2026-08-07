@@ -1,13 +1,14 @@
 import type { NextFunction, Request, Response } from "express"
-import Sex from "../models/Sex"
-import State from "../models/State"
-import WorkingMethod from "../models/WorkingMethod"
-import University from "../models/University"
+
 import { HttpError } from "../utils/error"
-import Sector from "../models/Sector"
-import CompanySize from "../models/CompanySize"
-import Technology from "../models/Technology"
-import WorkdayType from "../models/WorkdayType"
+
+import State from "../models/catalog/State"
+import WorkingMethod from "../models/catalog/WorkingMethod"
+import Sector from "../models/catalog/Sector"
+import CompanySize from "../models/catalog/CompanySize"
+import Technology from "../models/catalog/Technology"
+import WorkdayType from "../models/catalog/WorkdayType"
+import { catalogRepository } from "../repositories/Catalog.repository"
 
 type validateCatalogCandidateBody = {
     sexId?: number,
@@ -23,45 +24,43 @@ export const validateCatalogCandidate = async (req: Request<{}, {}, validateCata
 
     try {
         if (sexId !== undefined) {
-            if (!await Sex.findByPk(+sexId)) {
+            if (!await catalogRepository.findSexById(sexId)) {
                 throw new HttpError(404, "El sexo que intenta agregar no existe")
             }
         }
 
         if (stateId !== undefined) {
-            if (!await State.findByPk(+stateId)) {
+            if (!await catalogRepository.findStateById(stateId)) {
                 throw new HttpError(404, "El estado que intenta agregar no existe")
             }
         }
 
         if (workingMethodId !== undefined) {
-            if (!await WorkingMethod.findByPk(+workingMethodId)) {
+            if (!await catalogRepository.findWorkingMethodById(workingMethodId)) {
                 throw new HttpError(404, "El método de trabajo que intenta agregar no existe")
             }
         }
 
         if (workdayTypeId !== undefined) {
-            if (!await WorkdayType.findByPk(+workdayTypeId)) {
+            if (!await catalogRepository.findWorkdayTypeById(workdayTypeId)) {
                 throw new HttpError(404, "El tipo de jornada laboral que intenta agregar no existe")
             }
         }
 
         if (universityId !== undefined) {
-            if (!await University.findByPk(+universityId)) {
+            if (!await catalogRepository.findUniversityById(universityId)) {
                 throw new HttpError(404, "La universidad que intenta agregar no existe")
             }
         }
 
         if (Array.isArray(technologiesSkills) && technologiesSkills.length > 0) {
-            const existingTechnologies = await Technology.findAll({
-                where: { id: technologiesSkills }
-            });
+            const existingTechnologies = await catalogRepository.findTechnologiesByIds(technologiesSkills)
 
-            const existingIds = existingTechnologies.map(t => t.id);
-            const invalidIds = technologiesSkills.filter((id: number) => !existingIds.includes(id));
+            const existingIds = existingTechnologies.map(t => t.id)
+            const invalidIds = technologiesSkills.filter((id: number) => !existingIds.includes(id))
 
             if (invalidIds.length > 0) {
-                throw new HttpError(404, `Las siguientes tecnologías no existen: ${invalidIds.join(', ')}`);
+                throw new HttpError(404, `Las siguientes tecnologías no existen: ${invalidIds.join(', ')}`)
             }
         }
 
@@ -81,13 +80,13 @@ export const validateCatalogCompany = async (req: Request<{}, {}, validateCatalo
 
     try {
         if (sectorId !== undefined) {
-            if (!await Sector.findByPk(+sectorId)) {
+            if (!await catalogRepository.findSectorById(sectorId)) {
                 throw new HttpError(404, "El sector que intenta agregar no existe")
             }
         }
 
         if (companySizeId !== undefined) {
-            if (!await CompanySize.findByPk(+companySizeId)) {
+            if (!await catalogRepository.findCompanySizeById(companySizeId)) {
                 throw new HttpError(404, "El tamaño de empresa que intenta agregar no existe")
             }
         }
@@ -98,45 +97,89 @@ export const validateCatalogCompany = async (req: Request<{}, {}, validateCatalo
     }
 }
 
-type validateCatalogVacancyProps = {
+type validateCatalogVacancyBody = {
     stateId?: number,
     workingMethodId?: number,
     workdayTypeId?: number,
     technologiesRequired?: number[]
 }
 
-export const validateCatalogVacancy = async (req: Request<{}, {}, validateCatalogVacancyProps>, res: Response, next: NextFunction) => {
+export const validateCatalogVacancy = async (req: Request<{}, {}, validateCatalogVacancyBody>, res: Response, next: NextFunction) => {
     const { stateId, workingMethodId, workdayTypeId, technologiesRequired } = req.body
 
     try {
         if (stateId !== undefined) {
-            if (!await State.findByPk(+stateId)) {
+            if (!await catalogRepository.findStateById(stateId)) {
                 throw new HttpError(404, "El estado que intenta agregar no existe")
             }
         }
 
         if (workingMethodId !== undefined) {
-            if (!await WorkingMethod.findByPk(+workingMethodId)) {
+            if (!await catalogRepository.findWorkingMethodById(workingMethodId)) {
                 throw new HttpError(404, "El método de trabajo que intenta agregar no existe")
             }
         }
 
         if (workdayTypeId !== undefined) {
-            if (!await WorkdayType.findByPk(+workdayTypeId)) {
+            if (!await catalogRepository.findWorkdayTypeById(workdayTypeId)) {
                 throw new HttpError(404, "El tipo de jornada laboral que intenta agregar no existe")
             }
         }
 
         if (Array.isArray(technologiesRequired) && technologiesRequired.length > 0) {
-            const existingTechnologies = await Technology.findAll({
-                where: { id: technologiesRequired }
-            });
+            const existingTechnologies = await catalogRepository.findTechnologiesByIds(technologiesRequired)
 
-            const existingIds = existingTechnologies.map(t => t.id);
-            const invalidIds = technologiesRequired.filter((id: number) => !existingIds.includes(id));
+            const existingIds = existingTechnologies.map(t => t.id)
+            const invalidIds = technologiesRequired.filter((id: number) => !existingIds.includes(id))
 
             if (invalidIds.length > 0) {
-                throw new HttpError(404, `Las siguientes tecnologías no existen: ${invalidIds.join(', ')}`);
+                throw new HttpError(404, `Las siguientes tecnologías no existen: ${invalidIds.join(', ')}`)
+            }
+        }
+
+        next()
+    } catch (error) {
+        next(error)
+    }
+}
+
+type validateCatalogSearchVacancyQuery = {
+    stateId?: number,
+    workingMethodId?: number,
+    workdayTypeId?: number,
+    technologiesRequired?: number[]
+}
+
+export const validateCatalogSearchVacancy = async (req: Request<{}, {}, {}, validateCatalogSearchVacancyQuery>, res: Response, next: NextFunction) => {
+    const { stateId, workingMethodId, workdayTypeId, technologiesRequired } = req.query
+
+    try {
+        if (stateId !== undefined) {
+            if (!await catalogRepository.findStateById(stateId)) {
+                throw new HttpError(404, "El estado que intenta agregar no existe")
+            }
+        }
+
+        if (workingMethodId !== undefined) {
+            if (!await catalogRepository.findWorkingMethodById(workingMethodId)) {
+                throw new HttpError(404, "El método de trabajo que intenta agregar no existe")
+            }
+        }
+
+        if (workdayTypeId !== undefined) {
+            if (!await catalogRepository.findWorkdayTypeById(workdayTypeId)) {
+                throw new HttpError(404, "El tipo de jornada laboral que intenta agregar no existe")
+            }
+        }
+
+        if (Array.isArray(technologiesRequired) && technologiesRequired.length > 0) {
+            const existingTechnologies = await catalogRepository.findTechnologiesByIds(technologiesRequired)
+
+            const existingIds = existingTechnologies.map(t => t.id)
+            const invalidIds = technologiesRequired.filter((id: number) => !existingIds.includes(id))
+
+            if (invalidIds.length > 0) {
+                throw new HttpError(404, `Las siguientes tecnologías no existen: ${invalidIds.join(', ')}`)
             }
         }
 

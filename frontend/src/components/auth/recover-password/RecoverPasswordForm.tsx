@@ -41,43 +41,40 @@ export const RecoverPasswordForm = ({ token }: { token: string }) => {
 
     return (
         <form className='space-y-5' noValidate onSubmit={handleSubmit(onSubmit)}>
-            <div className="space-y-5">
-
-                <div className="form-group">
-                    <label htmlFor="newPassword" className={label}>
-                        Nueva Contraseña <span className="font-light text-red-500 text-xs lg:text-sm">*</span>
-                    </label>
+            <div className="form-group">
+                <label htmlFor="newPassword" className={label}>
+                    Nueva Contraseña <span className="font-light text-red-500 text-xs lg:text-sm">*</span>
+                </label>
+                <div className="relative">
                     <div className="relative">
-                        <div className="relative">
-                            <input type={inputTypePassword} id="newPassword" placeholder="Ingrese su nueva contraseña" maxLength={100} {...register("newPassword")} className={input} />
-                            <span className="absolute top-1/2 right-3 -translate-1/2 text-[#001F3F] hover:text-[#001F3F]/80" onClick={handlePasswordVisibility}>
-                                {showPassword ? (
-                                    <EyeSlashIcon className="w-4 h-4 lg:w-5 lg:h-5" />
-                                ) : (
-                                    <EyeIcon className="w-4 h-4 lg:w-5 lg:h-5" />
-                                )}
-                            </span>
-                            {errors.newPassword && <p className="text-red-500 text-xs lg:text-sm mt-1">{errors.newPassword.message}</p>}
-                        </div>
+                        <input type={inputTypePassword} id="newPassword" placeholder="Ingrese su nueva contraseña" maxLength={100} {...register("newPassword")} className={input} />
+                        <span className="absolute top-1/2 right-3 -translate-1/2 text-[#001F3F] hover:text-[#001F3F]/80" onClick={handlePasswordVisibility}>
+                            {showPassword ? (
+                                <EyeSlashIcon className="w-4 h-4 lg:w-5 lg:h-5" />
+                            ) : (
+                                <EyeIcon className="w-4 h-4 lg:w-5 lg:h-5" />
+                            )}
+                        </span>
+                        {errors.newPassword && <p className="text-red-500 text-xs lg:text-sm mt-1">{errors.newPassword.message}</p>}
                     </div>
                 </div>
+            </div>
 
-                <div className="form-group">
-                    <label htmlFor="confirmNewPassword" className={label}>
-                        Confirmar Nueva Contraseña <span className="font-light text-red-500 text-xs lg:text-sm">*</span>
-                    </label>
+            <div className="form-group">
+                <label htmlFor="confirmNewPassword" className={label}>
+                    Confirmar Nueva Contraseña <span className="font-light text-red-500 text-xs lg:text-sm">*</span>
+                </label>
+                <div className="relative">
                     <div className="relative">
-                        <div className="relative">
-                            <input type={inputTypeConfirmPassword} id="confirmNewPassword" placeholder="Confirme su nueva contraseña" maxLength={100} {...register("confirmNewPassword")} className={input} />
-                            <span className="absolute top-1/2 right-3 -translate-1/2 text-[#001F3F] hover:text-[#001F3F]/80" onClick={handleConfirmPasswordVisibility}>
-                                {showConfirmPassword ? (
-                                    <EyeSlashIcon className="w-4 h-4 lg:w-5 lg:h-5" />
-                                ) : (
-                                    <EyeIcon className="w-4 h-4 lg:w-5 lg:h-5" />
-                                )}
-                            </span>
-                            {errors.confirmNewPassword && <p className="text-red-500 text-xs lg:text-sm mt-1">{errors.confirmNewPassword.message}</p>}
-                        </div>
+                        <input type={inputTypeConfirmPassword} id="confirmNewPassword" placeholder="Confirme su nueva contraseña" maxLength={100} {...register("confirmNewPassword")} className={input} />
+                        <span className="absolute top-1/2 right-3 -translate-1/2 text-[#001F3F] hover:text-[#001F3F]/80" onClick={handleConfirmPasswordVisibility}>
+                            {showConfirmPassword ? (
+                                <EyeSlashIcon className="w-4 h-4 lg:w-5 lg:h-5" />
+                            ) : (
+                                <EyeIcon className="w-4 h-4 lg:w-5 lg:h-5" />
+                            )}
+                        </span>
+                        {errors.confirmNewPassword && <p className="text-red-500 text-xs lg:text-sm mt-1">{errors.confirmNewPassword.message}</p>}
                     </div>
                 </div>
             </div>

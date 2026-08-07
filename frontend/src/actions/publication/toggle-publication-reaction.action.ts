@@ -6,7 +6,7 @@ import { Publication } from "@/schemas/publication/publication.schema"
 import { getToken } from "@/services/server/auth/token"
 
 export const togglePublicationReaction = async (publicId: Publication['publicId'], action: boolean): Promise<ActionState> => {
-    const url = `${process.env.API_URL}/publication/${publicId}/reactions`
+    const url = `${process.env.API_URL}/publications/${publicId}/reactions`
 
     const token = await getToken()
 

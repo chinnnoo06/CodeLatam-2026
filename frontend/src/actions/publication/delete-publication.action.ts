@@ -6,7 +6,7 @@ import { Publication } from "@/schemas/publication/publication.schema"
 import { getToken } from "@/services/server/auth/token"
 
 export const deletePublication = async (publicId: Publication['publicId']): Promise<ActionState> => {
-    const url = `${process.env.API_URL}/publication/${publicId}`
+    const url = `${process.env.API_URL}/publications/${publicId}`
 
     const token = await getToken()
 

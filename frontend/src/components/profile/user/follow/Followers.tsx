@@ -4,17 +4,16 @@ import { CheckBadgeIcon } from "@heroicons/react/24/outline"
 import Image from "next/image"
 import { FollowButton } from "./FollowButton"
 import { primaryButton } from "@/utils/styles/button"
-import { useEffect, useRef, useState } from "react"
-import Link from "next/link"
+import { Link } from "@/lib/I18n/navigation"
 import { ModalTrigger } from "@/components/ui/ModalTrigger"
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal"
 import { SearchUsersBar } from "@/components/ui/SearchUsersBar"
-import { toast } from "react-toastify"
 import { useProfileStatsStore } from "@/stores/profileStatsStore"
-import { useGetFollowers } from "@/hooks/follow/useGetFollowers"
-import { useFollowers } from "@/hooks/follow/useFollowers"
+import { useGetFollowers } from "@/hooks/social/follow/useGetFollowers"
+import { useFollowers } from "@/hooks/social/follow/useFollowers"
 import { useGetCurrentUserId } from "@/hooks/common/useGetCurrentUserId"
 import { useContainerInfiniteScroll } from "@/hooks/ui/useContainerInfiniteScroll"
+import { useSearch } from "@/hooks/ui/useSearch.ts"
 
 type FollowersProps = {
     publicId: string,
@@ -24,31 +23,31 @@ type FollowersProps = {
 export const Followers = ({ publicId, isOwner = false }: FollowersProps) => {
     const currentUserId = useGetCurrentUserId()
 
-    const getIsFollowing = useProfileStatsStore(store => store.getIsFollowing)
+    const followingMap = useProfileStatsStore(store => store.followingMap)
 
-    const [searchTerm, setSearchTerm] = useState("")
+    const { searchTerm, setSearchTerm, debouncedSearch } = useSearch()
 
-    const { followers, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } = useGetFollowers({ publicId, searchTerm })
-    const { scrollContainerRef, handleScroll } = useContainerInfiniteScroll({ itemsLength: followers.length, hasNextPage, isFetchingNextPage, fetchNextPage, searchTerm })
+    const { followers, isLoading, fetchNextPage, hasNextPage, isFetchingNextPage } = useGetFollowers({ publicId, searchTerm: debouncedSearch })
+    const { scrollContainerRef, handleScroll } = useContainerInfiniteScroll({ itemsLength: followers.length, hasNextPage, isFetchingNextPage, fetchNextPage, searchTerm: debouncedSearch })
     const { followFromList, removeFollowFromList } = useFollowers({ publicId, searchTerm })
 
     return (
         <div className="flex flex-col h-full">
-            <div className="px-4 py-4 shrink-0">
+            <div className="px-5 py-5 shrink-0">
                 <SearchUsersBar searchTerm={searchTerm} setSearchTerm={setSearchTerm} />
             </div>
 
-            <div ref={scrollContainerRef} className="flex-1 overflow-y-auto px-4 pb-4 min-h-0" onScroll={handleScroll}>
+            <div ref={scrollContainerRef} className="flex-1 overflow-y-auto px-5 pb-5 min-h-0" onScroll={handleScroll}>
                 {isLoading ? <Spinner dotSize="w-2.5 h-2.5 lg:w-3 lg:h-3" /> : (
-                    <div className="flex flex-col gap-2 h-full">
+                    <div className="flex flex-col gap-5 h-full">
 
                         {followers.length ? (
                             <>
                                 {followers.map(follow => {
-                                    const isFollowing = getIsFollowing(follow.follower.publicId)
+                                    const isFollowing = followingMap[follow.follower.publicId]
 
                                     return (
-                                        <div className="flex justify-between items-center gap-4" key={follow.id}>
+                                        <div className="flex justify-between items-center gap-5" key={follow.id}>
                                             <Link href={`/${currentUserId === follow.followerId ? 'my-profile' : `profile/${follow.follower.userName}--${follow.follower.publicId}`}`} className="flex items-center gap-2 min-w-0">
                                                 <Image
                                                     width={100}
@@ -74,7 +73,7 @@ export const Followers = ({ publicId, isOwner = false }: FollowersProps) => {
 
                                                         {isOwner && !isFollowing && (
                                                             <>
-                                                                <span className="text-[#262626]/50 text-xs">-</span>
+                                                                <span className="text-[#262626]/75 text-[10px] lg:text-xs">-</span>
 
                                                                 <button
                                                                     disabled={followFromList.loading}
@@ -82,7 +81,7 @@ export const Followers = ({ publicId, isOwner = false }: FollowersProps) => {
                                                                     onClick={(e) => {
                                                                         e.preventDefault()
                                                                         e.stopPropagation()
-                                                                        followFromList.toggleFollowFromList(follow.follower.publicId)
+                                                                        followFromList.toggleFollowFromList(follow.follower.publicId, isFollowing)
                                                                     }}
                                                                 >
                                                                     Seguir
@@ -136,11 +135,11 @@ export const Followers = ({ publicId, isOwner = false }: FollowersProps) => {
                                     )
                                 })}
                                 {isFetchingNextPage && (
-                                    <Spinner dotSize="w-2 h-2" />
+                                    <Spinner dotSize="w-1.5 h-1.5 lg:w-2 lg:h-2" />
                                 )}
                             </>
                         ) : (
-                            <div className="h-full flex justify-center items-center text-[#262626]/75 text-xs lg:text-sm py-4">
+                            <div className="h-full flex justify-center items-center text-[#262626]/75 text-xs lg:text-sm py-5">
                                 No hay seguidores
                             </div>
                         )}

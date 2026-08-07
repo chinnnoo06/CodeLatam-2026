@@ -51,14 +51,14 @@ export const VacancyCompanyActions = ({ vacancy, isModal, showCandidates, onTogg
     }
 
     return (
-        <div className="px-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-[#262626]/25">
+        <div className="px-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 pt-5 border-t border-[#262626]/25">
 
             <div className="flex flex-col sm:flex-row gap-2">
-                <div className="flex items-center gap-2 px-4 h-8 rounded-lg border border-[#262626]/25 hover:border-[#F2A922]/80 cursor-pointer">
+                <div className="flex items-center gap-2 px-5 h-8 rounded-lg border border-[#262626]/25 hover:border-[#F2A922]/80 cursor-pointer">
                     <ModalTrigger
                         renderTrigger={(onOpen) => (
                             <button onClick={onOpen} aria-label={vacancy.isPaused ? 'Reanudar convocatoria' : 'Pausar convocatoria'}
-                                className={`relative shrink-0 w-10 h-5 rounded-full border transition-all duration-200 outline-none
+                                className={`relative shrink-0 w-10 h-5 rounded-full border transition-all duration-300 outline-none
                                 focus-visible:ring-2 focus-visible:ring-[#F2A922]/40 disabled:opacity-50 disabled:cursor-not-allowed
                                 ${vacancy.isPaused
                                         ? 'bg-[#262626]/10 border-[#262626]/20'
@@ -66,7 +66,7 @@ export const VacancyCompanyActions = ({ vacancy, isModal, showCandidates, onTogg
                                     }
                         `}
                             >
-                                <span className={`absolute top-0.5 w-3.5 h-3.5 rounded-full bg-white shadow-sm transition-all duration-200 ${vacancy.isPaused ? 'left-0.75' : 'left-4.75'}`} />
+                                <span className={`absolute top-0.5 w-3.5 h-3.5 rounded-full bg-white shadow-sm transition-all duration-300 ${vacancy.isPaused ? 'left-0.75' : 'left-4.75'}`} />
                             </button>
                         )}
                     >
@@ -94,7 +94,7 @@ export const VacancyCompanyActions = ({ vacancy, isModal, showCandidates, onTogg
                 <button
                     type="button"
                     onClick={onToggleCandidates}
-                    className='flex gap-1 items-center rounded-lg bg-white border border-[#262626]/25 text-[#262626]/75 transition-all duration-300 text-xs lg:text-sm hover:border-[#F2A922]/80 px-4 h-8 cursor-pointer'
+                    className='flex gap-1 items-center rounded-lg bg-white border border-[#262626]/25 text-[#262626]/75 transition-all duration-300 text-xs lg:text-sm hover:border-[#F2A922]/80 px-5 h-8 cursor-pointer'
                 >
                     <UsersIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4 stroke-2" />
                     <span>{showCandidates ? 'Ver Detalles Vacante' : `Ver Postulados (${vacancy.applicacionsCount})`}</span>
@@ -112,7 +112,7 @@ export const VacancyCompanyActions = ({ vacancy, isModal, showCandidates, onTogg
                         <input
                             type="date"
                             {...register('limitDate')}
-                            className='flex gap-1 items-center rounded-lg bg-white border border-[#262626]/25 text-[#262626]/75 transition-all duration-300 text-xs lg:text-sm hover:border-[#F2A922]/80 px-4 h-8 cursor-pointer'
+                            className='flex gap-1 items-center rounded-lg bg-white border border-[#262626]/25 text-[#262626]/75 transition-all duration-300 text-xs lg:text-sm hover:border-[#F2A922]/80 px-5 h-8 cursor-pointer'
                         />
                         <button type="submit" disabled={updateVacancyLimitDate.loading} className={primaryButton}>
                             {updateVacancyLimitDate.loading ? 'Guardando...' : 'Guardar'}

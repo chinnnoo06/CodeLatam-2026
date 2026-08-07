@@ -1,18 +1,5 @@
-import { SimpleStatus } from "../../enums/commom.enum"
 import { VacancyApplicationStatus } from "../../enums/vacancy.enum"
-
-export type ApplicationChatPreviewQuery = {
-    id: number,
-    status: SimpleStatus
-    vacancyApplicationId: number
-    hasUnreadMessages: boolean
-}
-
-export type ApplicationPreview = {
-    id: number
-    status: VacancyApplicationStatus
-    chatPreview: ApplicationChatPreviewQuery | null
-}
+import { ApplicationChatPreviewQuery } from "./applicationChat/applicationChat.type"
 
 export type VacancyApplicationQuery = {
     id: number
@@ -28,8 +15,14 @@ export type VacancyApplicationQuery = {
             id: number
             publicId: string
             userName: string
-            profilePhoto: string | null
+            profilePhoto: string
             role: string
         }
     }
+}
+
+export type ApplicationPreview = {
+    id: number
+    status: VacancyApplicationStatus
+    chatPreview: ApplicationChatPreviewQuery | null
 }

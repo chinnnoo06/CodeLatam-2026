@@ -1,4 +1,4 @@
-import { UserRole } from "@/schemas/enums/role.schema";
+import { UserRole } from "@/schemas/enums.schema";
 
 export const getProfilePhotoUrl = (profilePhoto: string | null, role: UserRole) => {
     const isDefault = !profilePhoto || profilePhoto === "defaultProfile.webp";

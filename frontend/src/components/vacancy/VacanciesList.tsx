@@ -11,18 +11,18 @@ type VacanciesGridProps = {
     isFetchingNextPage: boolean
 }
 
-export const VacanciesList = ({ vacancies, fetchNextPage, hasNextPage, isFetchingNextPage}: VacanciesGridProps) => {
-    useWindowInfiniteScroll({ fetchNextPage, hasNextPage, isFetchingNextPage })
+export const VacanciesList = ({ vacancies, fetchNextPage, hasNextPage, isFetchingNextPage }: VacanciesGridProps) => {
+    useWindowInfiniteScroll({ fetchNextPage, hasNextPage, isFetchingNextPage, itemsLength: vacancies.length, })
 
     return (
-        <div className='flex flex-col items-center justify-center min-h-[30vh]'>
+        <div className={`flex flex-col min-h-[30vh] ${vacancies.length === 0 && 'justify-center'}`}>
             {vacancies.length === 0 ? (
                 <div className="text-center py-20 text-[#262626]/75 text-sm lg:text-base">
                     No hay vacantes todavía
                 </div>
             ) : (
                 <>
-                    <div className='flex flex-col gap-4 w-full min-h-[30vh]'>
+                    <div className='flex flex-col gap-5 w-full min-h-[30vh]'>
                         {vacancies.map((vacancy) => (
                             <VacancyCard key={vacancy.id} vacancy={vacancy} />
                         ))

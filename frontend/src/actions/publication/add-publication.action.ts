@@ -2,7 +2,7 @@
 
 import { ErrorResponseSchema, SuccessResponseSchema } from "@/schemas/common/common.response.schema"
 import { ActionState } from "@/schemas/common/common.schema"
-import { BasePublicationForm, BasePublicationFormSchema, PublicationForm } from "@/schemas/publication/publicacion.form.schema"
+import { BasePublicationForm, BasePublicationFormSchema, PublicationForm } from "@/schemas/publication/publication.form.schema"
 import { getToken } from "@/services/server/auth/token"
 
 export const addPublication = async (data: PublicationForm, files: File[]): Promise<ActionState> => {
@@ -23,7 +23,7 @@ export const addPublication = async (data: PublicationForm, files: File[]): Prom
         }
     }
 
-    const url = `${process.env.API_URL}/publication`
+    const url = `${process.env.API_URL}/publications`
 
     const token = await getToken()
 

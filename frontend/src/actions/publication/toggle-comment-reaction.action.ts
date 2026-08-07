@@ -5,7 +5,7 @@ import { ActionState } from "@/schemas/common/common.schema"
 import { getToken } from "@/services/server/auth/token"
 
 export const toggleCommentReaction = async (publicationPublicId: string, commentId: number, action: boolean): Promise<ActionState> => {
-    const url = `${process.env.API_URL}/publication/${publicationPublicId}/comments/${commentId}/reactions`
+    const url = `${process.env.API_URL}/publications/${publicationPublicId}/comments/${commentId}/reactions`
 
     const token = await getToken()
 

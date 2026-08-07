@@ -1,10 +1,10 @@
 import { BuildingOfficeIcon, GlobeAltIcon } from "@heroicons/react/24/outline";
-import { CompanyProfileProps } from "./compant.type";
+import { CompanyProfileProps } from "./types/company.type";
 import { formatDateText } from "@/utils/format";
 import { getProfilePhotoUrl } from "@/utils/media";
 import { ProfileHeaderBase } from "../user/ProfileHeaderBase";
 import { ProfileStasts } from "@/schemas/profile/profile.schema";
-import { FollowStatus } from "@/schemas/follow/follow.schema";
+import { FollowStatus } from "@/schemas/social/follow/follow.schema";
 
 type CompanyProfileHeaderProps = CompanyProfileProps & {
     stats: ProfileStasts,

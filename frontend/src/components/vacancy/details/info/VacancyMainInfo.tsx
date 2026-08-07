@@ -20,12 +20,12 @@ type VacancyMainInfoProps = {
 
 export const VacancyMainInfo = ({ vacancy, isVacancyDetails = false }: VacancyMainInfoProps) => {
     return (
-        <div className="flex flex-col gap-4">
-            <h3 className="text-[#262626] text-sm lg:text-base font-semibold leading-tight line-clamp-3 group-hover:text-[#F2A922] transition-colors">
+        <div className="flex flex-col gap-5">
+            <h3 className="text-[#262626] text-sm lg:text-base font-semibold leading-tight line-clamp-3 transition-colors">
                 {vacancy.title}
             </h3>
 
-            <div className='flex flex-col sm:flex-row justify-between sm:items-center gap-4'>
+            <div className='flex flex-col sm:flex-row justify-between sm:items-center gap-5'>
                 <div className='flex flex-wrap gap-x-2 gap-y-1 text-xs lg:text-sm text-[#262626]/75'>
                     <span className="px-3 py-1 rounded-full bg-[#262626]/5 text-[#262626]/75 inline-flex items-center gap-2">
                         <MapPinIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />

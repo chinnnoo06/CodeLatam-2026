@@ -1,11 +1,12 @@
 import z from "zod";
-import { TimeToCompleteStudiesSchema } from "../enums/candidate.schema";
+import { TimeToCompleteStudiesSchema } from "../enums.schema";
 import { CompanySizeSchema, SectorSchema, SexSchema, StateSchema, UniversitySchema, WorkingMethodSchema } from "../catalog/catalog.schema";
+import { CandidateUserSchema, CompanyUserSchema } from "../user/user.schema";
 
 export const ProfileStastSchema = z.object({
-  followersCount: z.number().nonnegative(),
-  followingCount: z.number().nonnegative(),
-  publicationsCount: z.number().nonnegative()
+    followersCount: z.number().nonnegative(),
+    followingCount: z.number().nonnegative(),
+    publicationsCount: z.number().nonnegative()
 })
 
 export type ProfileStasts = z.infer<typeof ProfileStastSchema>;
@@ -19,13 +20,8 @@ export const CandidateProfileSchema = z.object({
     address: z.string().optional(),
     cv: z.string().nullable(),
     timeToCompleteStudies: TimeToCompleteStudiesSchema.nullable().optional(),
-    user: z.object({
-        id: z.number().nonnegative(),
+    user: CandidateUserSchema.extend({
         email: z.string().optional(),
-        userName: z.string(),
-        profilePhoto: z.string(),
-        publicId: z.uuid(),
-        role: z.literal("candidate"),
     }),
     sex: SexSchema.optional(),
     state: StateSchema.optional(),
@@ -36,19 +32,12 @@ export const CandidateProfileSchema = z.object({
     portfolioUrl: z.string().nullable(),
 })
 
-
 export const CompanyProfileSchema = z.object({
     id: z.number().nonnegative(),
     name: z.string(),
     description: z.string(),
     creationDate: z.string(),
-    user: z.object({
-        id: z.number().nonnegative(),
-        userName: z.string(),
-        profilePhoto: z.string(),
-        role: z.literal("company"),
-        publicId: z.uuid(),
-    }),
+    user: CompanyUserSchema.omit({ email: true }),
     sector: SectorSchema,
     companySize: CompanySizeSchema,
     webSiteUrl: z.string().nullable()

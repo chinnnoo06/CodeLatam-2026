@@ -25,11 +25,16 @@ type CandidateChatButtonProps = {
 
 export const CandidateChatButton = ({ companyOwner, vacancy, applicationId, chat, isModal, onCloseModal }: CandidateChatButtonProps) => {
     const [isChatOpen, setIsChatOpen] = useState(false)
-    const { unreadFromServer, chatStatusFromServer, refetch } = useGetApplicationChatPreview({ vacancyPublicId: vacancy.publicId, applicationId, isChatOpen, chatStatus: chat.status })
-
-    const hasUnreadMessages = unreadFromServer ?? chat.hasUnreadMessages
-    const currentChatStatus = chatStatusFromServer ?? chat.status
-
+    const { hasUnreadMessages, chatStatus, refetch } = useGetApplicationChatPreview({
+        vacancyPublicId: vacancy.publicId,
+        applicationId,
+        isChatOpen,
+        chatStatus: chat.status,
+        initialPreview: {
+            hasUnreadMessages: chat.hasUnreadMessages,
+            status: chat.status
+        }
+    })
     const handleOpenChat = () => setIsChatOpen(true)
 
     const handleCloseChat = () => {
@@ -69,7 +74,7 @@ export const CandidateChatButton = ({ companyOwner, vacancy, applicationId, chat
                     applicationId={applicationId}
                     chat={{
                         id: chat.id,
-                        status: currentChatStatus
+                        status: chatStatus
                     }}
                     isOpen={isOpen} onClose={() => { onClose(); handleCloseChat() }} isModal={isModal} onCloseModal={onCloseModal} />
             )}

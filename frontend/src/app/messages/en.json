@@ -3,21 +3,29 @@
     "title": "CODE LATAM - Platform for Developers in Latin America",
     "description": "The beginning of your professional career."
   },
+  "welcomeHeader": {
+    "about": "About",
+    "benefits": "Benefits",
+    "community": "Community",
+    "companies": "Companies",
+    "achievements": "Achievements"
+  },
   "candidateHeader": {
     "home": "Home",
-    "social": "Social",
+    "suggestions": "Suggestions",
     "findJobs": "Find Jobs",
     "myJobs": "My Jobs",
     "messages": "Messages"
   },
   "companyHeader": {
     "home": "Home",
-    "social": "Social",
+    "suggestions": "Suggestions",
     "myVacancies": "My Vacancies",
     "messages": "Messages"
   },
   "mobileHeaderBase": {
     "myAccount": "My Account",
+    "searchUsers": "Search Users",
     "notifications": "Notifications"
   },
   "footer": {

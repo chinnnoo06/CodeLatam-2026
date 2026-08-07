@@ -26,7 +26,7 @@ export const VacancyCandidateActions = ({ vacancy, isModal, onCloseModal }: Vaca
 
     return (
 
-        <div className="px-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 pt-4 border-t border-[#262626]/25">
+        <div className="px-5 flex flex-col md:flex-row items-start md:items-center justify-between gap-5 pt-5 border-t border-[#262626]/25">
             {(!vacancy.isExpired && !vacancy.isPaused) ? (
                 <>
                     <div className="flex flex-col gap-1">

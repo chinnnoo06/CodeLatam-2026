@@ -3,9 +3,10 @@
 import { ErrorResponseSchema, SuccessResponseSchema } from "@/schemas/common/common.response.schema"
 import { ActionState } from "@/schemas/common/common.schema"
 import { getToken } from "@/services/server/auth/token"
+import { revalidatePath } from "next/cache"
 
 export const deleteProfilePhoto = async (): Promise<ActionState> => {
-    const url = `${process.env.API_URL}/user/profile-photo`
+    const url = `${process.env.API_URL}/users/profile-photo`
 
     const token = await getToken()
 
@@ -29,6 +30,8 @@ export const deleteProfilePhoto = async (): Promise<ActionState> => {
     }
 
     const success = SuccessResponseSchema.parse(json)
+
+    revalidatePath("/settings/photo")
 
     return {
         error: '',

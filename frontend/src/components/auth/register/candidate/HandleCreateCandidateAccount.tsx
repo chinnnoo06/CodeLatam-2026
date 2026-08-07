@@ -3,6 +3,7 @@
 import { StepOneForm } from './StepOneForm'
 import { StepTwoForm } from './StepTwoForm'
 import { StepThreeForm } from './StepThreeForm'
+import { RegisterSteps } from '../RegisterSteps'
 import { primaryButton, secondaryButton } from '@/utils/styles/button'
 import { useEffect } from 'react'
 import { createCandidateAccount } from '@/actions/auth/create-candidate-account.action'
@@ -123,15 +124,14 @@ export const HandleCreateCandidateAccount = ({ catalogForm }: { catalogForm: Cat
     }
 
     return (
-        <div className='rounded-lg border border-[#262626]/25'>
-            <div className='p-4'>
-                {stepFormCandidate === 1 && <StepOneForm sexes={catalogForm.sexes} states={catalogForm.states} />}
-                {stepFormCandidate === 2 && <StepTwoForm universities={catalogForm.universities} workingMethods={catalogForm.workingMethods} workdayTypes={catalogForm.workdayTypes} />}
-                {stepFormCandidate === 3 && <StepThreeForm />}
+        <>
+            <RegisterSteps currentStep={stepFormCandidate} steps={["Datos", "Estudios", "Skills"]} />
 
-            </div>
+            {stepFormCandidate === 1 && <StepOneForm sexes={catalogForm.sexes} states={catalogForm.states} />}
+            {stepFormCandidate === 2 && <StepTwoForm universities={catalogForm.universities} workingMethods={catalogForm.workingMethods} workdayTypes={catalogForm.workdayTypes} />}
+            {stepFormCandidate === 3 && <StepThreeForm />}
 
-            <div className="flex justify-between p-4 border-t border-[#262626]/25">
+            <div className="flex justify-between pt-5">
                 {stepFormCandidate > 1 && (
                     <button className={primaryButton} onClick={previousStepCandidate}>
                         Anterior
@@ -141,6 +141,6 @@ export const HandleCreateCandidateAccount = ({ catalogForm }: { catalogForm: Cat
                     {loading ? 'Cargando...' : stepFormCandidate === 3 ? 'Enviar' : 'Siguiente'}
                 </button>
             </div>
-        </div>
+        </>
     )
 }

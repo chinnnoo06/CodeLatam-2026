@@ -58,7 +58,7 @@ export const usePublicationInteractionStore =
                     [publicId]: {
                         ...state.publicationInteractions[publicId],
                         isLiked: value,
-                    },
+                    } as PublicationInteractionState,
                 },
             })),
 
@@ -69,7 +69,7 @@ export const usePublicationInteractionStore =
                     [publicId]: {
                         ...state.publicationInteractions[publicId],
                         reactionsCount: value,
-                    },
+                    } as PublicationInteractionState,
                 },
             })),
 
@@ -80,8 +80,8 @@ export const usePublicationInteractionStore =
                     [publicId]: {
                         ...state.publicationInteractions[publicId],
                         isFavorite: value,
-                    },
-                },
+                    } as PublicationInteractionState,
+                }
             })),
 
         setCommentsCount: (publicId, value) =>
@@ -91,7 +91,7 @@ export const usePublicationInteractionStore =
                     [publicId]: {
                         ...state.publicationInteractions[publicId],
                         commentsCount: value,
-                    },
+                    } as PublicationInteractionState,
                 },
             })),
 

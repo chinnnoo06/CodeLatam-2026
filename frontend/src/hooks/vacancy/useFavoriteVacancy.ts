@@ -3,7 +3,7 @@ import { InfiniteData, useQueryClient } from "@tanstack/react-query"
 import { toggleFavoriteVacancy } from "@/actions/vacancy/toggle-favorite-vacancy.action"
 import { useFormStatus } from "../form/useFormStatus"
 import { useVacancyInteractionStore } from "@/stores/vacancyInteractionStore"
-import { VacanciesListResponse } from "@/schemas/vacancy/vacancy.response.schema"
+import { VacanciesResponse } from "@/schemas/vacancy/vacancy.response.schema"
 import { VacancyInList } from "@/schemas/vacancy/vacancy.schema"
 
 export const useFavoriteVavancy = ({ publicId }: { publicId: string }) => {
@@ -17,7 +17,7 @@ export const useFavoriteVavancy = ({ publicId }: { publicId: string }) => {
     const queryClient = useQueryClient()
 
     const updateCache = (updater: (vacancies: VacancyInList[]) => VacancyInList[]) => {
-        queryClient.setQueryData<InfiniteData<VacanciesListResponse>>(
+        queryClient.setQueryData<InfiniteData<VacanciesResponse>>(
             ["favoriteVacancies"],
             oldData => {
                 if (!oldData) return oldData
@@ -34,6 +34,8 @@ export const useFavoriteVavancy = ({ publicId }: { publicId: string }) => {
     }
 
     const handleClick = async () => {
+        if (loading) return
+        
         startLoading()
 
         setError(null)

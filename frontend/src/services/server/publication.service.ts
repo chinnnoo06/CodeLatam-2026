@@ -2,7 +2,7 @@ import { getToken } from "@/services/server/auth/token"
 import { PublicationSchema } from "@/schemas/publication/publication.schema"
 
 export const getPublicationService = async (publicId: string) => {
-  const url = `${process.env.API_URL}/publication/${publicId}`
+  const url = `${process.env.API_URL}/publications/${publicId}`
 
   const token = await getToken()
 

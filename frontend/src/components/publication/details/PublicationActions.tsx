@@ -10,6 +10,7 @@ import { usePublicationReaction } from '@/hooks/publication/usePublicationReacti
 import { useFavoritePublication } from '@/hooks/publication/useFavoritePublication'
 import { useAnimatedAction } from '@/hooks/ui/useAnimatedAction'
 import { Publication } from '@/schemas/publication/publication.schema'
+import { Link } from '@/lib/I18n/navigation'
 
 type PublicationActionsProps = {
     publication: {
@@ -23,12 +24,13 @@ type PublicationActionsProps = {
         user: Publication['user']
     }
     isDesktopDetails?: boolean,
+    isFeedCard?: boolean,
     isModal?: boolean
     onOpenComments?: () => void
     onCloseModal?: () => void
 }
 
-export const PublicationActions = ({ publication, isDesktopDetails = false, isModal = false, onOpenComments, onCloseModal }: PublicationActionsProps) => {
+export const PublicationActions = ({ publication, isDesktopDetails = false, isFeedCard = false, isModal = false, onOpenComments, onCloseModal }: PublicationActionsProps) => {
     const { isFavorite, loading: loadingFavorite, handleClick: handleFavorite, error: errorFavorite } = useFavoritePublication({ publicId: publication.publicId })
     const { isLiked, reactionsCount: numberReactions, loading: loadingReaction, handleClick: handleReaction, error: errorReaction } = usePublicationReaction({ publicId: publication.publicId })
     const { animate: animateLike, handleAnimatedAction: handleAnimatedLike } = useAnimatedAction({ action: handleReaction })
@@ -40,14 +42,14 @@ export const PublicationActions = ({ publication, isDesktopDetails = false, isMo
     }, [errorFavorite, errorReaction])
 
     return (
-        <div className="flex flex-col gap-1 px-4 py-2 lg:py-4">
-            <div className="flex justify-between items-start gap-4 ">
+        <div className={`flex flex-col gap-1 px-5 ${isDesktopDetails ? 'py-5' : 'pt-5 pb-2'}`}>
+            <div className="flex justify-between items-start gap-5 ">
                 <div className="flex gap-2">
-                    <div className="flex items-center  gap-1">
+                    <div className="flex items-center gap-1">
                         <button onClick={handleAnimatedLike} disabled={loadingReaction} className="cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                             <HeartIcon
-                                className={`w-5 h-5 lg:w-6 lg:h-6 transition-all duration-200
-                                    ${!loadingReaction? "hover:scale-105" : ""}
+                                className={`w-5 h-5 lg:w-6 lg:h-6 transition-all duration-300
+                                    ${!loadingReaction ? "hover:scale-105" : ""}
                                     ${isLiked ? "fill-red-500 text-red-500" : ""}
                                     ${animateLike ? "scale-150" : "scale-100"}`}
                             />
@@ -77,19 +79,34 @@ export const PublicationActions = ({ publication, isDesktopDetails = false, isMo
                     {!publication.hideComments && (
                         <>
                             {isDesktopDetails ? (
-                                <div className="flex items-center  gap-1">
+                                <div className="flex items-center gap-1">
                                     <ChatBubbleOvalLeftIcon className='w-5 h-5 lg:w-6 lg:h-6 cursor-pointer hover:scale-105' />
                                     <p className="text-sm lg:text-base font-medium text-[#262626]/75 cursor-pointer">
                                         {publication.commentsCount}
                                     </p>
                                 </div>
+                            ) : isFeedCard ? (
+                                <>
+                                    <Link href={`/publication/${publication.publicId}`} scroll={false} className="hidden lg:flex items-center gap-1" >
+                                        <ChatBubbleOvalLeftIcon className='w-5 h-5 lg:w-6 lg:h-6 cursor-pointer hover:scale-105' />
+                                        <p className="text-sm lg:text-base font-medium text-[#262626]/75 cursor-pointer">
+                                            {publication.commentsCount}
+                                        </p>
+                                    </Link>
+                                    <button className="flex items-center gap-1 lg:hidden" onClick={onOpenComments}>
+                                        <ChatBubbleOvalLeftIcon className='w-5 h-5 lg:w-6 lg:h-6 cursor-pointer hover:scale-105' />
+                                        <p className="text-sm lg:text-base font-medium text-[#262626]/75 cursor-pointer">
+                                            {publication.commentsCount}
+                                        </p>
+                                    </button>
+                                </>
                             ) : (
-                                <div className="flex items-center gap-1" onClick={onOpenComments}>
+                                <button className="flex items-center gap-1" onClick={onOpenComments}>
                                     <ChatBubbleOvalLeftIcon className='w-5 h-5 lg:w-6 lg:h-6 cursor-pointer hover:scale-105' />
                                     <p className="text-sm lg:text-base font-medium text-[#262626]/75 cursor-pointer">
                                         {publication.commentsCount}
                                     </p>
-                                </div>
+                                </button>
                             )}
                         </>
                     )}
@@ -98,7 +115,7 @@ export const PublicationActions = ({ publication, isDesktopDetails = false, isMo
 
                 <button onClick={handleAnimatedFavorite} disabled={loadingFavorite} className="cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                     <BookmarkIcon
-                        className={`w-5 h-5 lg:w-6 lg:h-6 transition-all duration-200
+                        className={`w-5 h-5 lg:w-6 lg:h-6 transition-all duration-300
                             ${!loadingFavorite ? "hover:scale-105" : ""}
                             ${isFavorite ? "fill-black" : ""}
                             ${animateFavorite ? "scale-125" : "scale-100"}`}

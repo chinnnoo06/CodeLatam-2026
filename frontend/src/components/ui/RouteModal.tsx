@@ -51,10 +51,10 @@ export const RouteModal = ({
                         ${isVisible ? 'translate-y-0 opacity-100' : 'translate-y-full opacity-0'}`}
                 >
 
-                    <div className="relative flex items-center justify-center px-4 py-4 border-b border-[#262626]/25 bg-white rounded-t-xl">
+                    <div className="relative flex items-center justify-center px-5 py-5 border-b border-[#262626]/25 bg-white rounded-t-xl">
                         <button
                             onClick={handleClose}
-                            className="absolute left-4 hover:text-[#F2A922] transition-colors duration-200 cursor-pointer"
+                            className="absolute left-4 hover:text-[#F2A922] transition-colors duration-300 cursor-pointer"
                         >
                             <ArrowLeftIcon className="w-5 h-5 lg:w-6 lg:h-6" />
                         </button>
@@ -69,7 +69,7 @@ export const RouteModal = ({
                     </div>
                 </div>
 
-                <div className={`hidden lg:block relative max-w-7xl w-full z-10 px-4 transition-all duration-300 ease-out ${isVisible
+                <div className={`hidden lg:block relative xl:max-w-[70vw] w-full z-10 px-5 transition-all duration-300 ease-out ${isVisible
                     ? 'opacity-100 scale-100 translate-y-0'
                     : 'opacity-0 scale-95 translate-y-4'
                     }`}

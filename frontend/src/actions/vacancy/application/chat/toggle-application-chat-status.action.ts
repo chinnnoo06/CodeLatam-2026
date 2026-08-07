@@ -2,7 +2,7 @@
 
 import { ErrorResponseSchema } from "@/schemas/common/common.response.schema"
 import { ActionState } from "@/schemas/common/common.schema"
-import { SimpleStatusSchema } from "@/schemas/enums/status.schema"
+import { SimpleStatusSchema } from "@/schemas/enums.schema"
 import { VacancyApplication } from "@/schemas/vacancy/application/application.schema"
 import { ApplicationChatPreview } from "@/schemas/vacancy/application/chat/applicationChat.schema"
 import { Vacancy } from "@/schemas/vacancy/vacancy.schema"
@@ -20,7 +20,7 @@ export const toggleApplicationChatStatus = async (vacancyPublicId: Vacancy['publ
         }
     }
 
-    const url = `${process.env.API_URL}/vacancy/${vacancyPublicId}/applications/${applicationId}/chat/${chatId}/status`
+    const url = `${process.env.API_URL}/vacancies/${vacancyPublicId}/applications/${applicationId}/chat/${chatId}/status`
 
     const token = await getToken()
 

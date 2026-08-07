@@ -13,7 +13,7 @@ export const updateEmail = async (data: EmailForm): Promise<ActionState> => {
         }
     }
 
-    const url = `${process.env.API_URL}/user/update-email`
+    const url = `${process.env.API_URL}/users/update-email`
 
     const token = await getToken()
     

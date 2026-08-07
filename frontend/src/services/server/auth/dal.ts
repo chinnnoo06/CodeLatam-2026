@@ -1,22 +1,21 @@
 import "server-only"
 import { cache } from "react"
 import { redirect } from "next/navigation"
-import { CandidateSchema } from "../../../schemas/candidate/candidate.schema"
+import { CandidateSchema } from "../../../schemas/user/candidate/candidate.schema"
 import { getToken } from "./token"
 import { AdminSchema } from "../../../schemas/admin/admin.schema"
-import { UserRole } from "@/schemas/enums/role.schema"
-import { CompanySchema } from "@/schemas/company/company.schema"
+import { UserRole } from "@/schemas/enums.schema"
+import { CompanySchema } from "@/schemas/user/company/company.schema"
 import { SessionAdmin, SessionCandidate, SessionCompany } from "@/schemas/auth/session.type"
 
 const _verifySession = cache(async (expectedRole?: UserRole) => {
-
     const token = await getToken()
 
     if (!token) {
         redirect("/")
     }
 
-    const url = `${process.env.API_URL}/user/active-profile`
+    const url = `${process.env.API_URL}/users/active-profile`
 
     const req = await fetch(url, {
         headers: {

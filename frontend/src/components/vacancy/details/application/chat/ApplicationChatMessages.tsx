@@ -33,10 +33,10 @@ export const ApplicationChatMessages = ({ vacancyPublicId, applicationId, chat }
   })
 
   return (
-    <div ref={scrollContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto min-h-0 h-full px-4 py-3">
+    <div ref={scrollContainerRef} onScroll={handleScroll} className="flex-1 overflow-y-auto min-h-0 h-full px-5 py-3">
       {isFetchingNextPage && (
         <div className="flex justify-center pb-3">
-          <Spinner dotSize="w-2 h-2" />
+          <Spinner dotSize="w-2.5 h-2.5 lg:w-3 lg:h-3" />
         </div>
       )}
 
@@ -52,7 +52,7 @@ export const ApplicationChatMessages = ({ vacancyPublicId, applicationId, chat }
                 return (
                   <div key={message.id}>
                     {showDayDivider && (
-                      <div className="flex items-center gap-3 my-4">
+                      <div className="flex items-center gap-3 my-5">
                         <div className="flex-1 h-px bg-[#262626]/25" />
                         <span className="text-[10px] lg:text-xs text-[#262626]/75 font-medium select-none">
                           {formatDayLabel(message.createdAt)}
@@ -61,13 +61,13 @@ export const ApplicationChatMessages = ({ vacancyPublicId, applicationId, chat }
                       </div>
                     )}
 
-                    <ApplicationChatMessageItem message={message} isGrouped={isGrouped} vacancyPublicId={vacancyPublicId} applicationId={applicationId} chat={chat}/>
+                    <ApplicationChatMessageItem message={message} isGrouped={isGrouped} vacancyPublicId={vacancyPublicId} applicationId={applicationId} chat={chat} />
                   </div>
                 )
               })}
             </div>
           ) : (
-            <div className="h-full flex justify-center items-center text-[#262626]/75 text-xs lg:text-sm py-4">
+            <div className="h-full flex justify-center items-center text-[#262626]/75 text-xs lg:text-sm py-5">
               No hay mensajes aún, se el primero en escribir!
             </div>
           )}

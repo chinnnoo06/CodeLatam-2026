@@ -8,20 +8,24 @@ import { PublicationActions } from "./details/PublicationActions"
 import { PublicationComents } from "./details/comment/PublicationComents"
 import { useRef } from "react"
 import { CommentInput } from "./details/comment/CommentInput"
-import { useCommentsInteraction } from "@/hooks/publication/comments/useCommentsInteraction"
+import { useComments } from "@/hooks/publication/comments/useComments"
 
 export const PublicationDetails = ({ publication, onCloseModal, isModal = false }: PublicationProps) => {
     const scrollToTopRef = useRef<() => void>(() => { })
 
-    const { commentsCount, replyTo, setReplyTo } = useCommentsInteraction({
+    const { commentsCount, setReplyTo } = useComments({
         publicationPublicId: publication.publicId,
     })
 
     return (
-        <div className={`flex w-full h-[80vh] rounded-lg overflow-y-auto ${isModal ? 'shadow-lg' : 'border border-[#262626]/25'}`}>
+        <div className={`flex w-full rounded-lg overflow-y-auto ${isModal ? 'shadow-2xl h-[80vh]' : 'h-150 bg-white shadow-sm'}`}>
 
-            <div className="relative rounded-l-lg overflow-hidden bg-black w-auto max-w-[55%] lg:max-w-[55%] aspect-4/5 shrink-0">
-                <PublicationImages imagesPublication={publication.imagesPublication.map(img => img.image)} useBackendUrl={true} />
+            <div className="relative rounded-l-lg overflow-hidden bg-black w-auto max-w-[55%] aspect-4/5 shrink-0 flex items-center">
+                <PublicationImages
+                    imagesPublication={publication.imagesPublication.map(img => img.image)}
+                    useBackendUrl={true}
+                    fillContainer={true}
+                />
             </div>
 
             <div className="flex flex-col flex-1 min-h-0 bg-white rounded-r-lg">
@@ -35,7 +39,7 @@ export const PublicationDetails = ({ publication, onCloseModal, isModal = false 
                     onCloseModal={onCloseModal}
                 />
 
-                <div className="shrink-0 max-h-40 overflow-y-auto px-4 py-2 lg:py-4 border-b border-[#262626]/25">
+                <div className="shrink-0 max-h-40 overflow-y-auto px-5 py-5 border-b border-[#262626]/25">
                     <PublicationContent publication={{
                         isAuthor: publication.isAuthor,
                         user: publication.user,
@@ -78,8 +82,6 @@ export const PublicationDetails = ({ publication, onCloseModal, isModal = false 
                     {!publication.hideComments && (
                         <CommentInput
                             publicationPublicId={publication.publicId}
-                            replyTo={replyTo}
-                            clearReply={() => setReplyTo(null)}
                             scrollToTopRef={scrollToTopRef}
                         />
                     )}

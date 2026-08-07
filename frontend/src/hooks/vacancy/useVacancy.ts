@@ -5,7 +5,7 @@ import { useFormStatus } from "../form/useFormStatus";
 import { addVacancy } from "@/actions/vacancy/add-vacancy.action";
 import { updateLimitDate } from "@/actions/vacancy/update-limitData.action";
 import { togglePausedVacancy } from "@/actions/vacancy/toggle-paused-vacancy.action";
-import { Company } from "@/schemas/company/company.schema";
+import { Company } from "@/schemas/user/company/company.schema";
 import { Vacancy } from "@/schemas/vacancy/vacancy.schema";
 import { DraftVacancy, UpdateVacancyLimitDate } from "@/schemas/vacancy/vacancy.form.schema";
 
@@ -42,6 +42,8 @@ export const useVacancy = ({ publicId }: { publicId: Company['user']['publicId']
     }
 
     const handleAddVacancy = async (draftVacancy: Partial<DraftVacancy>) => {
+        if (addStatus.loading) return
+
         setErrorAdd(null)
         setSuccessAdd(null)
 
@@ -66,6 +68,8 @@ export const useVacancy = ({ publicId }: { publicId: Company['user']['publicId']
     }
 
     const handleDeleteVacancy = async (vacancyPublicId: Vacancy['publicId']) => {
+        if (deleteStatus.loading) return
+
         setErrorDelete(null)
         setSuccessDelete(null)
 
@@ -89,6 +93,8 @@ export const useVacancy = ({ publicId }: { publicId: Company['user']['publicId']
 
 
     const handleUpdateLimitDate = async (data: UpdateVacancyLimitDate, vacancyPublicId: Vacancy['publicId']) => {
+        if (updateLimitDateStatus.loading) return
+
         setErrorUpdateLimitDate(null)
         setSuccessUpdateLimitDate(null)
 
@@ -107,9 +113,11 @@ export const useVacancy = ({ publicId }: { publicId: Company['user']['publicId']
     }
 
     const handlePausedStatusVacancy = async (isPaused: Vacancy['isPaused'], vacancyPublicId: Vacancy['publicId']) => {
+        if (togglePausedStatus.loading) return
+
         setErrorPaused(null)
         setSuccessPaused(null)
-        
+
         togglePausedStatus.startLoading()
 
         const nextState = !isPaused

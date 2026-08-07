@@ -1,16 +1,17 @@
 import { Router } from "express";
 import { auth } from "../middlewares/auth";
-import { PublicationController } from "../controllers/Publication.controller";
+import { PublicationController } from "../controllers/publication/Publication.controller";
 import { publicationUploads } from "../middlewares/uploads";
 import { converToWebP } from "../middlewares/convertToWebp";
 import { handleInputErrors, validatePublicationPhotosFormat } from "../middlewares/reqValidation";
-import { validateCommentsEnabled, validateFavoritePublicationExists, validateHasAccessToPublication, validateLikesEnabled, validatePublicationExists, validatePublicationInput } from "../middlewares/publication";
+import { validateCommentsEnabled, validateFavoritePublicationExists, validateHasAccessToPublication, validateLikesEnabled, validatePublicationExists, validatePublicationInput } from "../middlewares/publication/publication";
 import { body, param, query } from "express-validator";
-import { ReactionController } from "../controllers/Reaction.controller";
-import { validateCommentReactionExists, validatePublicationReactionExists } from "../middlewares/reaction";
-import { CommentController } from "../controllers/Comment.controller";
-import { validateCommentExists, validateHasAccessToComment, validateParentCommentExists } from "../middlewares/comment";
-import { CompositeCursorQuery } from "../types/common/common.dto";
+import { ReactionController } from "../controllers/publication/Reaction.controller";
+import { validateCommentReactionExists, validatePublicationReactionExists } from "../middlewares/publication/reaction";
+import { CommentController } from "../controllers/publication/Comment.controller";
+import { validateCommentExists, validateHasAccessToComment, validateParentCommentExists } from "../middlewares/publication/comment";
+import { CompositeCursorQueryParams } from "../types/common/common.dto";
+import { FeedCursorQueryParams } from "../types/publication/publication.dto";
 
 const router = Router()
 
@@ -29,6 +30,43 @@ router.post("/",
 )
 
 // LISTADOS (SIEMPRE ARRIBA)
+
+// feed de publicaciones
+router.get("/feed",
+    auth(['candidate', 'company']),
+
+    // cursor del tramo "seguidos"
+    query('followingCursorId').optional().isInt({ min: 1 }).withMessage('Número de followingCursorId no válido'),
+    query('followingCursorBucket').optional().isInt({ min: 0 }).withMessage('Número de followingCursorBucket no válido'),
+
+    // cursor del tramo "no seguidos"
+    query('notFollowingCursorId').optional().isInt({ min: 1 }).withMessage('Número de notFollowingCursorId no válido'),
+    query('notFollowingCursorBucket').optional().isInt({ min: 0 }).withMessage('Número de notFollowingCursorBucket no válido'),
+
+    query().custom((_, { req }) => {
+        const q = req.query as FeedCursorQueryParams
+
+        const followingPair = [q.followingCursorId, q.followingCursorBucket]
+        const followingBothPresent = followingPair.every(v => v !== undefined)
+        const followingBothMissing = followingPair.every(v => v === undefined)
+
+        if (!followingBothPresent && !followingBothMissing) {
+            throw new Error('followingCursorId y followingCursorBucket deben enviarse juntos')
+        }
+
+        const notFollowingPair = [q.notFollowingCursorId, q.notFollowingCursorBucket]
+        const notFollowingBothPresent = notFollowingPair.every(v => v !== undefined)
+        const notFollowingBothMissing = notFollowingPair.every(v => v === undefined)
+
+        if (!notFollowingBothPresent && !notFollowingBothMissing) {
+            throw new Error('notFollowingCursorId y notFollowingCursorBucket deben enviarse juntos')
+        }
+
+        return true
+    }),
+    handleInputErrors,
+    PublicationController.getFeedPublications
+)
 
 // favoritos
 router.get("/favorites",
@@ -74,23 +112,6 @@ router.get("/:publicationPublicId/reactions",
     auth(['candidate', 'company']),
     param('publicationPublicId').isUUID().withMessage('ID no válido'),
     query('cursor').optional().isInt({ min: 1 }).withMessage('Número de cursor no válido'),
-    query().custom((_, { req }) => {
-        const query = req.query as CompositeCursorQuery
-
-        const hasCursorId = query.cursorId !== undefined
-        const hasCursorScore = query.cursorScore !== undefined
-
-        const bothPresent = hasCursorId && hasCursorScore
-        const bothMissing = !hasCursorId && !hasCursorScore
-
-        if (!bothPresent && !bothMissing) {
-            throw new Error(
-                'cursorId y cursorScore deben enviarse juntos'
-            )
-        }
-
-        return true
-    }),
     handleInputErrors,
     validatePublicationExists,
     validateLikesEnabled,
@@ -134,6 +155,23 @@ router.get("/:publicationPublicId/comments",
     param('publicationPublicId').isUUID().withMessage('ID no válido'),
     query('cursorId').optional().isInt({ min: 1 }).withMessage('Número de cursorId no válido'),
     query('cursorScore').optional().isInt({ min: 0 }).withMessage('Número de cursorScore no válido'),
+    query().custom((_, { req }) => {
+        const query = req.query as CompositeCursorQueryParams
+
+        const hasCursorId = query.cursorId !== undefined
+        const hasCursorScore = query.cursorScore !== undefined
+
+        const bothPresent = hasCursorId && hasCursorScore
+        const bothMissing = !hasCursorId && !hasCursorScore
+
+        if (!bothPresent && !bothMissing) {
+            throw new Error(
+                'cursorId y cursorScore deben enviarse juntos'
+            )
+        }
+
+        return true
+    }),
     handleInputErrors,
     validatePublicationExists,
     validateCommentsEnabled,

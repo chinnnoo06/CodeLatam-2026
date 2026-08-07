@@ -2,13 +2,21 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant hero (@media (min-width: 1650px));
-@custom-variant largeMedium (@media (min-width: 1250px));
-@custom-variant small (@media (min-width: 350px));
-@custom-variant smallMedium (@media (min-width: 400px));
+@theme {
+  --breakpoint-small: 350px;
+  --breakpoint-smallMedium: 400px;
+   --breakpoint-smallLarge: 450px;
+  --breakpoint-largeMedium: 1250px;
+  --breakpoint-hero: 1650px;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
 
 .toast-success {
-  color: #F2A922!important;
+  color: #F2A922 !important;
 }
 
 .toast-success .Toastify__toast-icon svg {
@@ -26,9 +34,9 @@
 .split-char,
 .split-word,
 .split-line {
-    line-height: 1 !important;
-    margin: 0 !important;
-    padding: 0 !important;
+  line-height: 1 !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
 @theme inline {
@@ -74,20 +82,24 @@
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
+
   @keyframes marquee {
-  from {
-    transform: translateX(0);
+    from {
+      transform: translateX(0);
     }
-  to {
-    transform: translateX(calc(-100% - var(--gap)));
+
+    to {
+      transform: translateX(calc(-100% - var(--gap)));
     }
   }
+
   @keyframes marquee-vertical {
-  from {
-    transform: translateY(0);
+    from {
+      transform: translateY(0);
     }
-  to {
-    transform: translateY(calc(-100% - var(--gap)));
+
+    to {
+      transform: translateY(calc(-100% - var(--gap)));
     }
   }
 }
@@ -165,9 +177,11 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
+
   html {
     @apply font-sans;
   }

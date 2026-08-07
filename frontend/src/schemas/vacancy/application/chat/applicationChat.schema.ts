@@ -1,4 +1,4 @@
-import { SimpleStatusSchema } from "@/schemas/enums/status.schema";
+import { SimpleStatusSchema } from "@/schemas/enums.schema";
 import { z } from "zod";
 
 export const ApplicationChatPreviewSchema = z.object({

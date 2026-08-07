@@ -6,7 +6,7 @@ import { Vacancy } from "@/schemas/vacancy/vacancy.schema"
 import { getToken } from "@/services/server/auth/token"
 
 export const togglePausedVacancy = async (publicId: Vacancy['publicId'], action: boolean): Promise<ActionState> => {
-    const url = `${process.env.API_URL}/vacancy/${publicId}/status`
+    const url = `${process.env.API_URL}/vacancies/${publicId}/status`
 
     const token = await getToken()
 

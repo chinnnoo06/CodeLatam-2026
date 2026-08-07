@@ -5,11 +5,12 @@ import Image from 'next/image'
 import { CommentOptionsModal } from './CommentOptionsModal'
 import { CommentReactionButton } from './CommentReactionButton'
 import { formatTimeAgo } from '@/utils/format'
-import { useCommentInteractionStore } from '@/stores/commentInteractionStore'
-import { useEffect } from 'react'
 import { useGetCurrentUserId } from '@/hooks/common/useGetCurrentUserId'
+import { useCommentInteraction } from '@/hooks/publication/comments/useCommentInteraction'
 import { PublicationParentComment, PublicationReplyComment } from '@/schemas/publication/comments/comment.schema'
 import { Publication } from '@/schemas/publication/publication.schema'
+import { useCommentInteractionStore } from '@/stores/commentInteractionStore'
+import { useEffect } from 'react'
 
 type ReplyCommentItemProps = {
     publicationPublicId: Publication['publicId']
@@ -43,9 +44,9 @@ export const ReplyCommentItem = ({ publicationPublicId, replyComment, isPublicat
             }
         )
     }, [replyComment])
-
+    
     return (
-        <div className="flex justify-between items-start gap-4">
+        <div className="flex justify-between items-start gap-5">
 
             <div className="flex items-start gap-2 min-w-0">
                 <Image
@@ -101,7 +102,7 @@ export const ReplyCommentItem = ({ publicationPublicId, replyComment, isPublicat
                         <ModalTrigger
                             renderTrigger={(onOpen) => (
                                 <button
-                                    className="text-[#262626]/75 hover:text-[#F2A922] transition-colors duration-200 cursor-pointer"
+                                    className="text-[#262626]/75 hover:text-[#F2A922] transition-colors duration-300 cursor-pointer"
                                     onClick={onOpen}
                                 >
                                     <EllipsisHorizontalIcon className="w-4 h-4 lg:w-4.5 lg:h-4.5 " />

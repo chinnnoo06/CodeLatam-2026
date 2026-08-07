@@ -1,0 +1,46 @@
+"use server"
+
+import { ErrorResponseSchema } from "@/schemas/common/common.response.schema"
+import { ActionState, ChatMessageForm, ChatMessageFormSchema } from "@/schemas/common/common.schema"
+import { SocialChat } from "@/schemas/social/socialChat/socialChat.schema"
+import { getToken } from "@/services/server/auth/token"
+
+export const addSocialChatMessage = async (chatId: SocialChat['id'], data: ChatMessageForm): Promise<ActionState> => {
+
+    const parsed = ChatMessageFormSchema.safeParse(data)
+
+    if (!parsed.success) {
+        return {
+            error: "Datos inválidos",
+            success: ""
+        }
+    }
+
+    const url = `${process.env.API_URL}/social-chats/${chatId}/messages`
+
+    const token = await getToken()
+
+    const req = await fetch(url, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+            "Origin": process.env.NEXT_PUBLIC_DOMAIN as string
+        },
+        body: JSON.stringify(parsed.data)
+    })
+
+    const json = await req.json()
+
+    if (!req.ok) {
+        const { message } = ErrorResponseSchema.parse(json)
+
+        return {
+            error: message ?? "Error Desconocido",
+        }
+    }
+
+    return {
+        error: '',
+    }
+}

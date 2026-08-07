@@ -4,8 +4,9 @@ import { useVacancyInteractionStore } from '@/stores/vacancyInteractionStore'
 import { useVacancyApplication } from '@/hooks/vacancy/application/useVacancyApplication'
 import { ApplicationSpan } from './details/application/ApplicationSpan'
 import { VacancyInList } from '@/schemas/vacancy/vacancy.schema'
-import { VacancyCompanyInfo } from './details/info/VacancyCompanyInfo'
 import { VacancyMainInfo } from './details/info/VacancyMainInfo'
+import { UserInfo } from '../ui/UserInfo'
+import { surfaceInteractive } from '@/utils/styles/surface'
 
 export const VacancyCard = ({ vacancy }: { vacancy: VacancyInList }) => {
     const { applicationStatus } = useVacancyApplication({ publicId: vacancy.publicId })
@@ -20,16 +21,22 @@ export const VacancyCard = ({ vacancy }: { vacancy: VacancyInList }) => {
     )
 
     return (
-        <Link href={`/vacancy/${generateVacancySlug(vacancy.title, vacancy.publicId)}`} className='group relative w-full flex flex-col gap-4 cursor-pointer p-4 rounded-lg border border-[#262626]/10 hover:border-[#262626]/20 transition-all'>
+        <Link href={`/vacancy/${generateVacancySlug(vacancy.title, vacancy.publicId)}`} scroll={false} className={`group relative w-full flex flex-col gap-5 cursor-pointer p-5 ${surfaceInteractive}`}>
 
-            <div className='flex flex-col gap-4 '>
+            <div className='flex flex-col gap-5 '>
                 {applicationStatus && (
                     <div>
                         <ApplicationSpan applicationStatus={applicationStatus} />
                     </div>
                 )}
 
-                <VacancyCompanyInfo company={vacancy.company} />
+                <UserInfo user={{
+                    publicId: vacancy.company.user.publicId,
+                    userName: vacancy.company.user.userName,
+                    profilePhoto: vacancy.company.user.profilePhoto,
+                    name: vacancy.company.name,
+                    role: vacancy.company.user.role,
+                }} isOwner={false} />
             </div>
 
             <VacancyMainInfo vacancy={{

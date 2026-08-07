@@ -16,7 +16,7 @@ export class AuthController {
         const files = req.files as MulterFiles | undefined;
 
         try {
-            await AuthService.createAdminAccountService(data, files)
+            await AuthService.createAdminAccount(data, files)
 
             return res.status(201).json({ message: "Cuenta creada correctamente" });
         } catch (error) {
@@ -30,7 +30,7 @@ export class AuthController {
         const files = req.files as MulterFiles | undefined;
 
         try {
-            await AuthService.createCandidateAccountService(data, files)
+            await AuthService.createCandidateAccount(data, files)
 
             return res.status(201).json({ message: "Cuenta creada correctamente, revise su correo para verificarla" });
         } catch (error) {
@@ -44,7 +44,7 @@ export class AuthController {
         const files = req.files as MulterFiles;
 
         try {
-            await AuthService.createCompanyAccountService(data, files)
+            await AuthService.createCompanyAccount(data, files)
 
             return res.status(201).json({ message: "Cuenta creada correctamente, revise su correo para verificarla" });
         } catch (error) {
@@ -56,7 +56,7 @@ export class AuthController {
         const { token } = req.body
 
         try {
-            await AuthService.confirmAccountService(token)
+            await AuthService.confirmAccount(token)
 
             return res.status(200).json({ message: "Cuenta confirmada correctamente" });
         } catch (error) {
@@ -68,7 +68,7 @@ export class AuthController {
         const { email } = req.body
 
         try {
-            await AuthService.forwardVerificationEmailService(email)
+            await AuthService.forwardVerificationEmail(email)
 
             return res.status(200).json({ message: "Correo de verificación reenviado correctamente" });
         } catch (error) {
@@ -80,7 +80,7 @@ export class AuthController {
         const data = req.body
 
         try {
-            const sessionInfo = await AuthService.loginService(data)
+            const sessionInfo = await AuthService.login(data)
 
             return res.status(200).json({
                 message: "Sesión creada correctamente",
@@ -96,7 +96,7 @@ export class AuthController {
         const { email } = req.body
 
         try {
-            await AuthService.sendRecoverPasswordEmailService(email)
+            await AuthService.sendRecoverPasswordEmail(email)
 
             return res.status(200).json({ message: "Correo para restablecer contraseña enviado correctamente" });
         } catch (error) {
@@ -108,7 +108,7 @@ export class AuthController {
         const { token } = req.body
 
         try {
-            await AuthService.verifyRecoverPasswordTokenService(token)
+            await AuthService.verifyRecoverPasswordToken(token)
 
             return res.status(200).json({ message: "Token validado correctamente" });
         } catch (error) {
@@ -120,11 +120,11 @@ export class AuthController {
         const data = req.body
 
         try {
-            await AuthService.saveNewPasswordService(data)
+            await AuthService.saveNewPassword(data)
 
             return res.status(200).json({ message: "Contraseña restablecida correctamente" });
         } catch (error) {
             next(error)
         }
     }
-}
+}

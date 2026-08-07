@@ -4,6 +4,8 @@ import { PlusIcon } from '@heroicons/react/24/outline'
 import { useState } from 'react'
 import { Technology } from '@/schemas/catalog/catalog.schema'
 import { UpdateTechnologiesSkills } from './UpdateTechnologiesSkills'
+import { surface } from '@/utils/styles/surface'
+
 
 type TechonologiesSkillsProps = {
   isOwner?: boolean
@@ -14,8 +16,8 @@ export const TechnologiesSkills = ({ isOwner, technologiesSkills }: Techonologie
   const [updateTechnologies, setUpdateTechnologies] = useState(false)
 
   return (
-    <div className='flex flex-col h-full w-full'>
-      <div className="flex items-center gap-2 mb-6 pb-2 border-b border-[#262626]/25">
+    <div className={`flex flex-col h-full w-full p-5 ${surface}`}>
+      <div className="flex items-center gap-2 mb-5 pb-2 border-b border-[#262626]/25">
         <div className="w-1 h-5 bg-[#262626]/75 rounded-full"></div>
         <h3 className="text-[#262626] font-semibold text-base lg:text-lg uppercase tracking-wider">
           Tecnologías Dominadas
@@ -25,7 +27,7 @@ export const TechnologiesSkills = ({ isOwner, technologiesSkills }: Techonologie
       {!updateTechnologies ? (
         <div className='space-y-5'>
           {technologiesSkills.length > 0 ? (
-            <div className="flex gap-6 gap-y-5 rounded-lg p-4 border border-[#262626]/25 hover:border-[#262626]/30">
+            <div className="flex gap-6 gap-y-5">
               <div className="flex flex-wrap gap-2">
                 {technologiesSkills.map(tech => (
                   <div key={tech.id} className="px-3 py-1.5 rounded-lg border transition-all text-left border-[#F2A922] bg-[#F2A922]/10 hover:bg-[#F2A922]/20 cursor-pointer">

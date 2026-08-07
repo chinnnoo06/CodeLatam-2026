@@ -1,8 +1,8 @@
 import z from "zod";
-import { WorkExperienceSchema } from "../candidate/workExperience/workExperience.schema";
+import { WorkExperienceSchema } from "../user/candidate/workExperience/workExperience.schema";
 import { TechnologySchema } from "../catalog/catalog.schema";
 import { CandidateProfileSchema, CompanyProfileSchema, ProfileStastSchema } from "./profile.schema";
-import { FollowStatusSchema } from "../follow/follow.schema";
+import { FollowStatusSchema } from "../social/follow/follow.schema";
 
 export const ProfileResponseSchema = z.discriminatedUnion("type", [
   z.object({

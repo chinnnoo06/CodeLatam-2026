@@ -4,10 +4,10 @@ import { EmailTokenData } from "../types/email/email.type"
 export class AuthEmail {
     static sendConfirmationEmail = async (user: EmailTokenData) => {
         await transporter.sendMail({
-            from: 'CODEMX <adming@codemx.net>',
+            from: 'CODELATAM <adming@codelatam.net>',
             to: user.email,
-            subject: 'CODEMX - Confirma tu cuenta',
-            text: 'CODEMX - Confirma tu cuenta',
+            subject: 'CODELATAM - Confirma tu cuenta',
+            text: 'CODELATAM - Confirma tu cuenta',
             html: `
             <div style="
                 padding:40px;
@@ -44,7 +44,7 @@ export class AuthEmail {
                         </h2>
 
                         <p>
-                            Has creado tu cuenta en <b>CODEMX</b>, ya casi está todo listo.
+                            Has creado tu cuenta en <b>CODELATAM</b>, ya casi está todo listo.
                             Solo debes confirmar tu cuenta.
                         </p>
 
@@ -53,7 +53,7 @@ export class AuthEmail {
                         </p>
 
                         <div style="text-align:center; margin:30px 0;">
-                            <a href="${process.env.FRONTEND_URL}/auth/confirm-account"
+                            <a href="${process.env.FRONTEND_URL}/confirm-account"
                             style="
                                 background:#F2A922;
                                 color:#0B1C26;
@@ -116,10 +116,10 @@ export class AuthEmail {
 
     static sendPasswordResetTokenEmail = async (user: EmailTokenData) => {
         await transporter.sendMail({
-            from: 'CODEMX <adming@codemx.net>',
+            from: 'CODELATAM <adming@codelatam.net>',
             to: user.email,
-            subject: 'CODEMX - Restablece tu contraseña',
-            text: 'CODEMX - Restablece tu contraseña',
+            subject: 'CODELATAM - Restablece tu contraseña',
+            text: 'CODELATAM - Restablece tu contraseña',
             html: `
             <div style="
                 padding:40px;
@@ -156,7 +156,7 @@ export class AuthEmail {
                         </h2>
 
                         <p>
-                            Has solicitado restablecer tu contraseña en <b>CODEMX</b>.
+                            Has solicitado restablecer tu contraseña en <b>CODELATAM</b>.
                         </p>
 
                         <p>
@@ -164,7 +164,7 @@ export class AuthEmail {
                         </p>
 
                         <div style="text-align:center; margin:30px 0;">
-                            <a href="${process.env.FRONTEND_URL}/auth/new-password"
+                            <a href="${process.env.FRONTEND_URL}/new-password"
                             style="
                                 background:#F2A922;
                                 color:#0B1C26;
@@ -226,10 +226,10 @@ export class AuthEmail {
 
     static sendConfirmationNewEmailTokenEmail = async (user: EmailTokenData) => {
         await transporter.sendMail({
-            from: 'CODEMX <adming@codemx.net>',
+            from: 'CODELATAM <adming@codelatam.net>',
             to: user.email,
-            subject: 'CODEMX - Confirma tu nuevo correo',
-            text: 'CODEMX - Confirma tu nuevo correo',
+            subject: 'CODELATAM - Confirma tu nuevo correo',
+            text: 'CODELATAM - Confirma tu nuevo correo',
             html: `
             <div style="
                 padding:40px;
@@ -266,7 +266,7 @@ export class AuthEmail {
                         </h2>
 
                         <p>
-                            Has solicitado cambiar el correo de tu cuenta en <b>CODEMX</b>.
+                            Has solicitado cambiar el correo de tu cuenta en <b>CODELATAM</b>.
                         </p>
 
                         <p>

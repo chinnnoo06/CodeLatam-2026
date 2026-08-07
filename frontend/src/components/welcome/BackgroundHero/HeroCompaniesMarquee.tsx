@@ -14,7 +14,7 @@ import {
     SiGithub,
     SiCloudflare,
 } from "react-icons/si"
-import { slideInBottom } from "@/utils/motion"
+import { staggerItem } from "@/utils/motion"
 
 export const HeroCompaniesMarquee = () => {
 
@@ -70,26 +70,20 @@ export const HeroCompaniesMarquee = () => {
     ]
 
     return (
-        <motion.div {...slideInBottom} className="relative flex flex-col w-full overflow-hidden border-t border-white/10 pt-8 gap-5">
+        <motion.div variants={staggerItem} className="relative flex flex-col w-full overflow-hidden border-t border-white/25 pt-8 gap-5">
 
             <div className="flex items-center justify-center gap-3">
-                <div className="h-px w-10 bg-white/70" />
-
-                <span className="text-[10px] lg:text-xs uppercase tracking-widest font-semibold text-white/70">
+                <div className="h-px w-10 bg-white/75" />
+                <span className="text-[10px] lg:text-xs uppercase tracking-widest font-semibold text-white/75 text-center">
                     Empresas donde trabajan nuestros devs
                 </span>
-
-                <div className="h-px w-10 bg-white/70" />
+                <div className="h-px w-10 bg-white/75" />
             </div>
 
-            <Marquee pauseOnHover className="[--duration:35s] gap-4">
+            <Marquee pauseOnHover className="[--duration:35s] gap-5">
                 {companies.map((company) => (
-                    <CompanyMarqueeCard
-                        key={company.name}
-                        {...company}
-                    />
+                    <CompanyMarqueeCard key={company.name} {...company} />
                 ))}
-
             </Marquee>
         </motion.div>
     )

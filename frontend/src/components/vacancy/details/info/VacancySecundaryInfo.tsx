@@ -10,7 +10,7 @@ type VacancySecondaryInfoProps = {
 
 export const VacancySecondaryInfo = ({ vacancy }: VacancySecondaryInfoProps) => {
     return (
-        <div className='px-4 flex flex-col gap-4 flex-1 min-h-0 overflow-y-auto pt-4 border-t border-[#262626]/25'>
+        <div className='px-5 flex flex-col gap-5 flex-1 min-h-0 overflow-y-auto pt-5 border-t border-[#262626]/25'>
             <div className="flex flex-col gap-3">
                 <div className="flex items-center gap-2">
                     <p className="text-[#262626] text-sm lg:text-base font-medium leading-tight">

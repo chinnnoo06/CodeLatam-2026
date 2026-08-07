@@ -2,8 +2,8 @@
 
 import { ConfirmationModal } from "@/components/ui/ConfirmationModal"
 import { ModalTrigger } from "@/components/ui/ModalTrigger"
-import { useFollowUser } from "@/hooks/follow/useFollowUser"
-import { FollowStatus } from "@/schemas/follow/follow.schema"
+import { useFollowUser } from "@/hooks/social/follow/useFollowUser"
+import { FollowStatus } from "@/schemas/social/follow/follow.schema"
 import { primaryButton, secondaryButton } from "@/utils/styles/button"
 import { useEffect } from "react"
 import { toast } from "react-toastify"
@@ -15,11 +15,13 @@ type FollowButtonProps = {
   changeFollowers?: boolean
   fontSize?: string,
   isUserList?: boolean,
+  isUserCarrousel?: boolean,
+  isUserSideBar?: boolean
   userName: string,
   overModal?: boolean
 }
 
-export const FollowButton = ({ publicId, followStatus, changeFollowing, changeFollowers, fontSize, isUserList = false, userName, overModal = false }: FollowButtonProps) => {
+export const FollowButton = ({ publicId, followStatus, changeFollowing, changeFollowers, fontSize, isUserList = false, isUserCarrousel = false, isUserSideBar = false, userName, overModal = false }: FollowButtonProps) => {
   const { isFollowing, loading, handleClick, error } = useFollowUser({ publicId, isFollowingInitial: followStatus.isFollowing, changeFollowing, changeFollowers })
 
   useEffect(() => {
@@ -32,9 +34,13 @@ export const FollowButton = ({ publicId, followStatus, changeFollowing, changeFo
         <ModalTrigger
           renderTrigger={(onOpen) => (
             <button
-              onClick={onOpen}
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                onOpen()
+              }}
               disabled={loading}
-              className={`${primaryButton} flex-1 ${isUserList && 'w-24'}  justify-center ${fontSize && `${fontSize}`}`}
+              className={`${primaryButton} flex-1 ${isUserList && 'w-28 lg:w-32'} ${isUserCarrousel && 'w-full'} justify-center ${fontSize && `${fontSize}`}`}
             >
               Siguiendo
             </button>
@@ -55,11 +61,15 @@ export const FollowButton = ({ publicId, followStatus, changeFollowing, changeFo
         </ModalTrigger>
       ) : (
         <button
-          onClick={handleClick}
+          onClick={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            handleClick()
+          }}
           disabled={loading}
-          className={`${secondaryButton} flex-1 ${isUserList && 'w-24'} justify-center ${fontSize && `${fontSize}`}`}
+          className={`${secondaryButton} flex-1 ${isUserList && 'w-28 lg:w-32'} ${isUserCarrousel && 'w-full'} justify-center ${fontSize && `${fontSize}`}`}
         >
-          {isUserList ? ('Seguir'
+          {isUserList || isUserSideBar ? ('Seguir'
           ) : <>{followStatus.isFollowedBy ? 'Seguir También' : 'Seguir'}</>}
         </button>
       )}

@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { StateSchema, TechnologySchema, WorkingMethodSchema } from "../catalog/catalog.schema";
-import { ApplicationStatusSchema } from "../enums/status.schema";
+import { ApplicationStatusSchema } from "../enums.schema";
 import { VacancyApplicationPreviewSchema } from "./application/application.schema";
+import { CompanyUserSchema } from "../user/user.schema";
 
 export const VacancyInListSchema = z.object({
     id: z.number().nonnegative(),
@@ -11,15 +12,8 @@ export const VacancyInListSchema = z.object({
     isPaused: z.boolean(),
     createdAt: z.string().datetime({ offset: true }),
     company: z.object({
-        id: z.number().nonnegative(),
         name: z.string(),
-        user: z.object({
-            id: z.number().nonnegative(),
-            publicId: z.uuid(),
-            userName: z.string(),
-            profilePhoto: z.string(),
-            role: z.literal("company"),
-        }),
+        user: CompanyUserSchema.omit({ email: true }),
     }),
     state: StateSchema,
     workingMethod: WorkingMethodSchema,

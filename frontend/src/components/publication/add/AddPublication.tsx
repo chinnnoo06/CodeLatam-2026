@@ -8,7 +8,7 @@ import { PublicationImage } from './types/addPublication.type'
 import { usePublication } from '@/hooks/publication/usePublication'
 import { PublicationForm } from '../PublicationForm'
 import { usePublicationForm } from '@/hooks/publication/usePublicationForm'
-import { PublicationForm as TPublicationForm } from '@/schemas/publication/publicacion.form.schema'
+import { PublicationForm as TPublicationForm } from '@/schemas/publication/publication.form.schema'
 import { PublicationImages } from '../details/PublicationImages'
 
 
@@ -23,7 +23,7 @@ type AddPublicationFormProps = {
 
 export const AddPublication = ({ publicationImages, setPulicationImages, onClose, publicId, onCloseModal, isModal = false }: AddPublicationFormProps) => {
   const [currentIndex, setCurrentIndex] = useState(0)
-  const { addPublication } = usePublication({  publicId})
+  const { addPublication } = usePublication({ publicId })
   const { form } = usePublicationForm({
     defaultValues: {
       content: "",
@@ -56,8 +56,11 @@ export const AddPublication = ({ publicationImages, setPulicationImages, onClose
   const handleRemoveImage = (index: number) => {
     setPulicationImages(prev => {
       const copy = [...prev]
+      const removed = copy[index]
 
-      URL.revokeObjectURL(copy[index].preview)
+      if (!removed) return prev 
+
+      URL.revokeObjectURL(removed.preview)
       copy.splice(index, 1)
 
       if (copy.length === 0) {
@@ -76,7 +79,7 @@ export const AddPublication = ({ publicationImages, setPulicationImages, onClose
       {publicationImages.length > 0 && (
 
         <div className={`relative overflow-hidden bg-black w-auto max-w-full lg:max-w-[45%] aspect-4/5 lg:h-full shrink-0 ${isModal ? 'lg:rounded-bl-lg' : 'rounded-t-lg lg:rounded-t-none lg:rounded-l-lg'}`}>
-          <PublicationImages imagesPublication={publicationImages.map(img => img.preview)} />
+          <PublicationImages imagesPublication={publicationImages.map(img => img.preview)} fillContainer={true} />
 
           {/* Indicadores de puntos sobre la imagen (abajo) */}
           {publicationImages.length > 1 && (
@@ -86,7 +89,7 @@ export const AddPublication = ({ publicationImages, setPulicationImages, onClose
                   key={idx}
                   type="button"
                   onClick={() => setCurrentIndex(idx)}
-                  className={`transition-all duration-200 rounded-full cursor-pointer ${idx === currentIndex
+                  className={`transition-all duration-300 rounded-full cursor-pointer ${idx === currentIndex
                     ? 'w-2 h-2 bg-[#F2A922]'
                     : 'w-2 h-2 bg-white/50 hover:bg-[#F2A922]/70'
                     }`}
@@ -105,7 +108,7 @@ export const AddPublication = ({ publicationImages, setPulicationImages, onClose
         </div>
       )}
 
-      <div className='flex flex-col flex-1 min-h-0 h-full p-4'>
+      <div className='flex flex-col flex-1 min-h-0 h-full p-5'>
         <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-5 w-full h-full">
 
           <PublicationForm register={form.register} errors={form.errors} />

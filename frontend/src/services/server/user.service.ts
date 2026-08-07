@@ -2,7 +2,7 @@ import { ProfileResponseSchema } from "@/schemas/profile/profile.response.schema
 import { getToken } from "./auth/token"
 
 export const getProfileInfoService = async (publicId: string) => {
-  const url = `${process.env.API_URL}/user/profile/${publicId}`
+  const url = `${process.env.API_URL}/users/profile/${publicId}`
 
   const token = await getToken()
 

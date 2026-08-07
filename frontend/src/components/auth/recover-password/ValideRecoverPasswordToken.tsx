@@ -50,7 +50,7 @@ export const ValideRecoverPasswordToken = ({ setIsValidToken, token, setToken }:
   }
 
   return (
-    <div className=" flex items-center justify-center w-full px-2 sm:px-4">
+    <div className=" flex items-center justify-center w-full">
       <div className="w-full max-w-full sm:max-w-2xl md:max-w-3xl lg:max-w-4xl mx-auto">
         <div className="flex justify-center w-full overflow-x-auto">
           <PinInput
@@ -59,29 +59,14 @@ export const ValideRecoverPasswordToken = ({ setIsValidToken, token, setToken }:
             onChange={handleChange}
             onComplete={handleComplete}
           >
-            <div className="flex flex-nowrap justify-center gap-1 sm:gap-1.5 md:gap-2">
+            <div className="flex flex-nowrap justify-center gap-1 lg:gap-2">
               {Array.from({ length: 8 }).map((_, i) => (
                 <PinInputField
                   key={i}
-                  className="
-                    w-9 
-                    sm:w-10 
-                    md:w-11 
-                    lg:w-12.5
-                    aspect-square
-                    text-center
-                    rounded-lg
-                    bg-white
-                    border-2 border-[#262626]/20
-                    focus:outline-none focus:ring-2 focus:ring-[#0B1C26]/30
-                    focus:border-[#262626]
-                    transition-all duration-200
-                    text-xs sm:text-sm lg:text-base
-                    font-medium
-                    hover:border-[#262626]/50
-                    hover:scale-[1.02]
-                    shadow-sm
-                  "
+                  className="w-8 h-8 sm:w-10 sm:h-10 lg:w-11 lg:h-11 text-center rounded-lg
+                    bg-white border border-[#262626]/25 text-xs lg:text-sm hover:border-[#F2A922]/80
+                    focus:outline-none focus:border-[#F2A922] focus:bg-white
+                    transition-all duration-300 font-medium "
                 />
               ))}
             </div>

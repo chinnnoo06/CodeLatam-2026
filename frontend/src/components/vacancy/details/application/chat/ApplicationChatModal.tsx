@@ -5,7 +5,7 @@ import { motion } from "framer-motion"
 import { useDraggableModal } from '@/hooks/ui/useDraggableModal'
 import { useIsDesktop } from '@/hooks/ui/useIsDesktop'
 import { createPortal } from 'react-dom'
-import { NonAdminUserRole } from '@/schemas/enums/role.schema'
+import { NonAdminUserRole } from '@/schemas/enums.schema'
 import { ApplicationChatHeader } from './ApplicationChatHeader'
 import { ApplicationChatMessageInput } from './ApplicationChatMessageInput'
 import { Vacancy } from '@/schemas/vacancy/vacancy.schema'
@@ -13,6 +13,7 @@ import { VacancyApplication } from '@/schemas/vacancy/application/application.sc
 import { ApplicationChatPreview } from '@/schemas/vacancy/application/chat/applicationChat.schema'
 import { ApplicationChatMessages } from './ApplicationChatMessages'
 import { ApplicationChatStatusBar } from './ApplicationChatStatusBar'
+import { User } from '@/schemas/user/user.schema'
 
 type ApplicationChatModalProps = {
     vacancy: {
@@ -24,13 +25,7 @@ type ApplicationChatModalProps = {
         id: ApplicationChatPreview['id']
         status: ApplicationChatPreview['status']
     }
-    user: {
-        publicId: string
-        role: NonAdminUserRole
-        name: string,
-        userName: string
-        profilePhoto: string
-    }
+    user: Omit<User, 'id'>
     isOpen: boolean
     onClose: () => void
     isModal: boolean
@@ -55,7 +50,7 @@ export const ApplicationChatModal = ({ user, vacancy, applicationId, chat, isOpe
             <div className="flex lg:items-center lg:justify-center w-full h-full">
 
                 {isDesktop ? (
-                    <div className={`relative max-w-2xl w-full rounded-lg shadow-lg bg-white transition-all duration-300 ease-out origin-center
+                    <div className={`relative max-w-3xl w-full rounded-lg shadow-lg bg-white transition-all duration-300 ease-out origin-center
                         ${isOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 translate-y-2 pointer-events-none"}`}
 
                         onClick={(e) => e.stopPropagation()}

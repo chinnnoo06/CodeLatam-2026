@@ -17,13 +17,13 @@ export const SearchUsersBar = ({ searchTerm, setSearchTerm }: SearchUsersBarProp
                 onChange={(e) => setSearchTerm(e.target.value)}
                 className={inputSearchBar}
             />
-            <MagnifyingGlassIcon className="absolute left-3 top-3 w-4 h-4 lg:w-4.5 lg:h-4.5 text-[#262626]/75" />
+            <MagnifyingGlassIcon className="absolute left-3 top-3 w-4 h-4 lg:w-4.5 lg:h-4.5 stroke-2 text-[#262626]/75" />
             {searchTerm && (
                 <button
                     onClick={() => setSearchTerm("")}
-                    className="absolute right-3 top-3 text-[#262626]/75 hover:text-[#262626]"
+                    className="absolute right-3 top-3 text-[#262626]/75 hover:text-[#262626] transition-colors duration-300 cursor-pointer"
                 >
-                    <XMarkIcon className="w-4 h-4 lg:w-4.5 lg:h-4.5" />
+                    <XMarkIcon className="w-4 h-4 lg:w-4.5 lg:h-4.5 stroke-2" />
                 </button>
             )}
         </div>

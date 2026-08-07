@@ -1,4 +1,4 @@
-import { PublicationForm as TPublicationForm } from "@/schemas/publication/publicacion.form.schema"
+import { PublicationForm as TPublicationForm } from "@/schemas/publication/publication.form.schema"
 import { input } from "@/utils/styles/form"
 import { FieldErrors, UseFormRegister } from "react-hook-form"
 
@@ -24,7 +24,7 @@ export const PublicationForm = ({ register, errors }: PublicationFormProps) => {
 
             <div className="border-t border-[#262626]/25" />
 
-            <div className="flex flex-col gap-4">
+            <div className="flex flex-col gap-5">
                 <h3 className="font-semibold text-base lg:text-lg text-[#262626]">
                     Configuración avanzada
                 </h3>
@@ -40,10 +40,10 @@ export const PublicationForm = ({ register, errors }: PublicationFormProps) => {
                                 className="sr-only peer"
                             />
                             <div className="w-11 h-5 bg-gray-300 rounded-full peer-checked:bg-[#262626] 
-                                group-hover:bg-[#262626] transition-colors duration-200">
+                                group-hover:bg-[#262626] transition-colors duration-300">
                             </div>
                             <div className="absolute left-1 top-1 w-3 h-3 bg-white rounded-full 
-                        transition-transform duration-200 
+                        transition-transform duration-300 
                         peer-checked:translate-x-5">
                             </div>
                         </label>
@@ -66,10 +66,10 @@ export const PublicationForm = ({ register, errors }: PublicationFormProps) => {
                                 className="sr-only peer"
                             />
                             <div className="w-11 h-5 bg-gray-300 rounded-full peer-checked:bg-[#262626] 
-                            group-hover:bg-[#262626] transition-colors duration-200">
+                            group-hover:bg-[#262626] transition-colors duration-300">
                             </div>
                             <div className="absolute left-1 top-1 w-3 h-3 bg-white rounded-full 
-                        transition-transform duration-200 
+                        transition-transform duration-300 
                         peer-checked:translate-x-5">
                             </div>
                         </label>

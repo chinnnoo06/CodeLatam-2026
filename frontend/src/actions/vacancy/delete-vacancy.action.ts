@@ -6,7 +6,7 @@ import { Vacancy } from "@/schemas/vacancy/vacancy.schema"
 import { getToken } from "@/services/server/auth/token"
 
 export const deleteVacancy = async (publicId: Vacancy['publicId']) : Promise<ActionState> => {
-    const url = `${process.env.API_URL}/vacancy/${publicId}`
+    const url = `${process.env.API_URL}/vacancies/${publicId}`
 
     const token = await getToken()
 

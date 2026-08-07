@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef } from "react"
 import { ParentCommentItem } from "./ParentCommentItem"
 import { useGetParentComments } from "@/hooks/publication/comments/useGetParrentComments"
 import { Publication } from "@/schemas/publication/publication.schema"
+import { ReplyTo } from "@/schemas/publication/comments/comment.schema"
 
 type PublicationComentsProps = {
     publication: {
@@ -10,11 +11,7 @@ type PublicationComentsProps = {
         isAuthor: Publication['isAuthor']
         hideComments: Publication['hideComments']
     }
-    onReply: React.Dispatch<React.SetStateAction<{
-        parentId: number
-        replyToId: number
-        username: string
-    } | null>>
+    onReply: (replyTo: ReplyTo) => void
     isDesktopDetails?: boolean
     isModal?: boolean
     onCloseModal?: () => void
@@ -62,10 +59,10 @@ export const PublicationComents = ({
         <div
             ref={internalScrollRef}
             onScroll={handleScroll}
-            className={`flex-1 overflow-y-auto min-h-0 h-full p-4 ${isDesktopDetails && ' border-b border-[#262626]/25'}`}
+            className={`flex-1 overflow-y-auto min-h-0 h-full p-5 ${isDesktopDetails && ' border-b border-[#262626]/25'}`}
         >
             {publication.hideComments ? (
-                <div className="h-full flex justify-center items-center text-[#262626]/75 text-xs lg:text-sm py-4">
+                <div className="h-full flex justify-center items-center text-[#262626]/75 text-xs lg:text-sm py-5">
                     Los comentarios están desactivados
                 </div>
             ) : (
@@ -73,7 +70,7 @@ export const PublicationComents = ({
                     {isLoading ? <Spinner dotSize="w-2.5 h-2.5 lg:w-3 lg:h-3" /> : (
                         <>
                             {parentComments.length ? (
-                                <div className="flex flex-col gap-4">
+                                <div className="flex flex-col gap-5">
                                     {parentComments.map(parentComment => (
                                         <ParentCommentItem
                                             key={parentComment.id}
@@ -86,11 +83,11 @@ export const PublicationComents = ({
                                         />
                                     ))}
                                     {isFetchingNextPage && (
-                                        <Spinner dotSize="w-2 h-2" />
+                                        <Spinner dotSize="w-1.5 h-1.5 lg:w-2 lg:h-2" />
                                     )}
                                 </div>
                             ) : (
-                                <div className="h-full flex justify-center items-center text-[#262626]/75 text-xs lg:text-sm py-4">
+                                <div className="h-full flex justify-center items-center text-[#262626]/75 text-xs lg:text-sm py-5">
                                     No hay comentarios
                                 </div>
                             )}

@@ -9,9 +9,9 @@ export const buildUserSearchCondition = (normalized: string, userAlias: string):
         LOWER(
             CASE 
                 WHEN "${userAlias}"."role" = 'candidate' 
-                THEN "${userAlias}->Candidate"."name" || ' ' || "${userAlias}->Candidate"."surname"
+                THEN "${userAlias}->candidate"."name" || ' ' || "${userAlias}->candidate"."surname"
                 WHEN "${userAlias}"."role" = 'company'
-                THEN "${userAlias}->Company"."name"
+                THEN "${userAlias}->company"."name"
             END
         )
     `);

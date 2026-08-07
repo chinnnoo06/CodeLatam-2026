@@ -32,7 +32,7 @@ export const StepOneForm = ({ states, workingMethods, workdayTypes }: StepOneFor
         <label htmlFor="workingMethodId" className={label}>Modalidad de trabajo requerida <span className="font-light text-red-500 text-xs lg:text-sm">*</span></label>
         <div className="relative">
 
-          <select name="workingMethodId" id="workingMethodId" value={draftVacancy.workingMethodId ?? ""} className={select} onChange={(e) => { setFieldVacancy("workingMethodId", e.target.value) }}>
+          <select name="workingMethodId" id="workingMethodId" value={draftVacancy.workingMethodId ?? ""} className={select} onChange={(e) => { setFieldVacancy("workingMethodId", Number(e.target.value)) }}>
             <option value="">Seleccione</option>
 
             {workingMethods.map((workingMethod) => (
@@ -54,7 +54,7 @@ export const StepOneForm = ({ states, workingMethods, workdayTypes }: StepOneFor
         <label htmlFor="workdayTypeId" className={label}>Tipo de jornada laboral requerida <span className="font-light text-red-500 text-xs lg:text-sm">*</span></label>
         <div className="relative">
 
-          <select name="workdayTypeId" id="workdayTypeId" value={draftVacancy.workdayTypeId ?? ""} className={select} onChange={(e) => { setFieldVacancy("workdayTypeId", e.target.value) }}>
+          <select name="workdayTypeId" id="workdayTypeId" value={draftVacancy.workdayTypeId ?? ""} className={select} onChange={(e) => { setFieldVacancy("workdayTypeId", Number(e.target.value)) }}>
             <option value="">Seleccione</option>
 
             {workdayTypes.map((workdayType) => (
@@ -76,7 +76,7 @@ export const StepOneForm = ({ states, workingMethods, workdayTypes }: StepOneFor
         <label htmlFor="stateId" className={label}>Estado <span className="font-light text-red-500 text-xs lg:text-sm">*</span></label>
         <div className="relative">
 
-          <select name="stateId" id="stateId" value={draftVacancy.stateId ?? ""} className={select} onChange={(e) => { setFieldVacancy("stateId", e.target.value) }}>
+          <select name="stateId" id="stateId" value={draftVacancy.stateId ?? ""} className={select} onChange={(e) => { setFieldVacancy("stateId", Number(e.target.value)) }}>
             <option value="">Seleccione</option>
 
             {states.map((state) => (

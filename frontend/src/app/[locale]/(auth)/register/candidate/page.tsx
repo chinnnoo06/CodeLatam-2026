@@ -8,10 +8,14 @@ export default async function CreateCandidateAccountPage() {
   return (
     <div className="flex justify-center items-center max-w-4xl mx-auto">
       <div className='flex flex-col w-full'>
-        <div className="text-center">
-          <h2 className="text-[#262626] font-bold leading-tight text-[2.5rem] lg:text-[3rem] mb-6 relative inline-block">
+        <div className="flex flex-col gap-2 text-center mb-5">
+          <h2 className="text-[#262626] font-bold leading-tight text-[2.5rem] lg:text-[3rem] relative inline-block">
             Diseña tu perfil de Candidato
           </h2>
+
+          <p className="text-sm lg:text-base text-[#262626]/75">
+            Completa los siguientes pasos para mostrar tu talento y postularte a vacantes.
+          </p>
         </div>
 
         <HandleCreateCandidateAccount catalogForm={catalogForm}/>

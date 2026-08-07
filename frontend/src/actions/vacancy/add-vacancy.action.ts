@@ -28,7 +28,7 @@ export const addVacancy = async (draftVacancy: Partial<DraftVacancy>): Promise<A
         }
     }
 
-    const url = `${process.env.API_URL}/vacancy`
+    const url = `${process.env.API_URL}/vacancies`
 
     const token = await getToken()
 

@@ -3,10 +3,11 @@
 import { ErrorResponseSchema, SuccessResponseSchema } from "@/schemas/common/common.response.schema"
 import { ActionState } from "@/schemas/common/common.schema"
 import { getToken } from "@/services/server/auth/token"
+import { revalidatePath } from "next/cache"
 
 export const verificationUpdateEmail = async (tokenToSend: string): Promise<ActionState> => {
 
-    const url = `${process.env.API_URL}/user/confirm-update-email`
+    const url = `${process.env.API_URL}/users/confirm-update-email`
 
     const token = await getToken()
     
@@ -33,6 +34,8 @@ export const verificationUpdateEmail = async (tokenToSend: string): Promise<Acti
     }
 
     const success = SuccessResponseSchema.parse(json)
+
+    revalidatePath("/settings/email")
 
     return {
         error: '',

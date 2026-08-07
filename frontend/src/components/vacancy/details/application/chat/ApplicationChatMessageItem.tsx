@@ -1,10 +1,10 @@
 import { ApplicationChatMessage, ApplicationChatPreview } from '@/schemas/vacancy/application/chat/applicationChat.schema'
 import { CheckIcon, EllipsisHorizontalIcon } from '@heroicons/react/24/outline'
 import { formatTimeHHMM } from '@/utils/format'
-import { MessageOptionsModal } from './MessageOptionsModal'
 import { ModalTrigger } from '@/components/ui/ModalTrigger'
 import { Vacancy } from '@/schemas/vacancy/vacancy.schema'
 import { VacancyApplication } from '@/schemas/vacancy/application/application.schema'
+import { ApplicationMessageOptionsModal } from './ApplicationMessageOptionsModal'
 
 type ApplicationChatMessageItemProps = {
     message: ApplicationChatMessage
@@ -28,7 +28,7 @@ export const ApplicationChatMessageItem = ({ message, isGrouped, vacancyPublicId
                             renderTrigger={(onOpen) => (
                                 <div className={`w-4 lg:w-4.5 shrink-0 ${message.isAuthor ? 'order-first' : 'order-last'}`}>
                                     <button onClick={onOpen}
-                                        className="hidden group-hover:block text-[#262626]/75 hover:text-[#F2A922] transition-colors duration-200 cursor-pointer"
+                                        className="hidden group-hover:block text-[#262626]/75 hover:text-[#F2A922] transition-colors duration-300 cursor-pointer"
                                     >
                                         <EllipsisHorizontalIcon className="w-4 h-4 lg:w-4.5 lg:h-4.5" />
                                     </button>
@@ -36,7 +36,7 @@ export const ApplicationChatMessageItem = ({ message, isGrouped, vacancyPublicId
                             )}
                         >
                             {(onClose, isOpen) => (
-                                <MessageOptionsModal message={{
+                                <ApplicationMessageOptionsModal message={{
                                     id: message.id,
                                     isAuthor: message.isAuthor,
                                     content: message.content

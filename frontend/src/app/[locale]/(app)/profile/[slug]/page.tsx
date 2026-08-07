@@ -15,6 +15,8 @@ export default async function UserProfilePage({ params }: UserProfilePageProps) 
   const session = await verifySession()
   const { slug } = await params;
 
+  if (session.role === "admin") redirect("/admin")
+
   const parts = slug.split("--");
 
   if (parts.length !== 2) {
@@ -27,7 +29,7 @@ export default async function UserProfilePage({ params }: UserProfilePageProps) 
   let profileInfo: ProfileResponse;
 
   try {
-    profileInfo = await getProfileInfoService(publicId);
+    profileInfo = await getProfileInfoService(publicId!);
   } catch (error) {
     notFound()
   }
@@ -51,39 +53,37 @@ export default async function UserProfilePage({ params }: UserProfilePageProps) 
   }
 
   return (
-    <div className="my-5 lg:my-10 px-4">
+    <div className="my-5 px-5">
       {profileInfo.type === "candidate" && (
-        <>
-          <CandidateProfileHeader
-            profile={profileInfo.candidate}
-            isOwner={false}
-            stats={profileInfo.stats}
-            followStatus={profileInfo.followStatus}
-          />
-
-          <CandidateProfileContent
-            profile={profileInfo.candidate}
-            isOwner={false}
-            workExperiences={profileInfo.workExperiences}
-            technologiesSkills={profileInfo.technologiesSkills}
-          />
-        </>
+        <CandidateProfileContent
+          profile={profileInfo.candidate}
+          isOwner={false}
+          workExperiences={profileInfo.workExperiences}
+          technologiesSkills={profileInfo.technologiesSkills}
+          header={
+            <CandidateProfileHeader
+              profile={profileInfo.candidate}
+              isOwner={false}
+              stats={profileInfo.stats}
+              followStatus={profileInfo.followStatus}
+            />
+          }
+        />
       )}
 
       {profileInfo.type === "company" && (
-        <>
-          <CompanyProfileHeader
-            profile={profileInfo.company}
-            isOwner={false}
-            stats={profileInfo.stats}
-            followStatus={profileInfo.followStatus}
-          />
-
-          <CompanyProfileContent
-            profile={profileInfo.company}
-            isOwner={false}
-          />
-        </>
+        <CompanyProfileContent
+          profile={profileInfo.company}
+          isOwner={false}
+          header={
+            <CompanyProfileHeader
+              profile={profileInfo.company}
+              isOwner={false}
+              stats={profileInfo.stats}
+              followStatus={profileInfo.followStatus}
+            />
+          }
+        />
       )}
     </div>
   )

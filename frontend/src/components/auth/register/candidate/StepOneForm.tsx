@@ -89,7 +89,7 @@ export const StepOneForm = ({ sexes, states }: StepOneFormProps) => {
         <label htmlFor="stateId" className={label}>Estado <span className="font-light text-red-500 text-xs lg:text-sm">*</span></label>
         <div className="relative">
 
-          <select name="stateId" id="stateId" value={draftCandidate.stateId ?? ""} className={select} onChange={(e) => { setFieldCandidate("stateId", e.target.value) }}>
+          <select name="stateId" id="stateId" value={draftCandidate.stateId ?? ""} className={select} onChange={(e) => { setFieldCandidate("stateId", Number(e.target.value)) }}>
             <option value="">Seleccione</option>
 
             {states.map((state) => (
@@ -116,7 +116,7 @@ export const StepOneForm = ({ sexes, states }: StepOneFormProps) => {
       <div className="form-group">
         <label htmlFor="sexId" className={label}>Sexo <span className="font-light text-red-500 text-xs lg:text-sm">*</span></label>
         <div className="relative">
-          <select name="sexId" id="sexId" value={draftCandidate.sexId ?? ""} className={select} onChange={(e) => { setFieldCandidate("sexId", e.target.value) }}>
+          <select name="sexId" id="sexId" value={draftCandidate.sexId ?? ""} className={select} onChange={(e) => { setFieldCandidate("sexId", Number(e.target.value)) }}>
             <option value="">Seleccione</option>
 
             {sexes.map((sex) => (
@@ -149,7 +149,7 @@ export const StepOneForm = ({ sexes, states }: StepOneFormProps) => {
         <label htmlFor="profilePhoto" className={label}>Foto de perfil</label>
         <input name="profilePhoto" type="file" id="profilePhoto" accept=".jpg, .jpeg, .webp"
           onChange={e => {
-            const file = e.target.files?.[0] ?? null
+            const file = e.target.files?.[0]
             setFieldCandidate("profilePhoto", file)
           }}
           className={input}

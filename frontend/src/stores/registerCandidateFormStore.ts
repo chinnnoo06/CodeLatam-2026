@@ -8,7 +8,7 @@ export type RegisterCandidateFormStore = {
     draftCandidate: Partial<DraftCandidate>
     errorsCandidate: Errors
 
-    setFieldCandidate: (name: keyof DraftCandidate, value: any) => void
+    setFieldCandidate: <K extends keyof DraftCandidate>(name: K, value: DraftCandidate[K] | undefined) => void
     setErrorsCandidate: (errorsCandidate: Errors) => void
     clearErrorsCandidate: () => void
 

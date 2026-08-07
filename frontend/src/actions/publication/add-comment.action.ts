@@ -15,7 +15,7 @@ export const addComment = async (publicationPublicId: Publication['publicId'], d
         }
     }
 
-    const url = `${process.env.API_URL}/publication/${publicationPublicId}/comments`
+    const url = `${process.env.API_URL}/publications/${publicationPublicId}/comments`
 
     const token = await getToken()
 

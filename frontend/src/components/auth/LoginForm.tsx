@@ -8,7 +8,7 @@ import { primaryButton } from "@/utils/styles/button"
 import { input, label } from "@/utils/styles/form"
 import { EyeIcon, EyeSlashIcon } from "@heroicons/react/24/outline"
 import { zodResolver } from "@hookform/resolvers/zod"
-import Link from "next/link"
+import { Link } from "@/lib/I18n/navigation"
 import { useForm } from "react-hook-form"
 import { toast } from "react-toastify"
 
@@ -29,7 +29,7 @@ export const LoginForm = () => {
     }
 
     return (
-        <div className="flex flex-col">
+        <div className="flex flex-col ">
             <form className='space-y-5' noValidate onSubmit={handleSubmit(onSubmit)}>
                 <div className="space-y-5">
                     <div className="form-group">

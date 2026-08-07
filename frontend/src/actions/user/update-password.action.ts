@@ -14,7 +14,7 @@ export const updatePassword = async (data: UpdatePasswordForm): Promise<ActionSt
         }
     }
 
-    const url = `${process.env.API_URL}/user/update-password`
+    const url = `${process.env.API_URL}/users/update-password`
 
     const token = await getToken()
     

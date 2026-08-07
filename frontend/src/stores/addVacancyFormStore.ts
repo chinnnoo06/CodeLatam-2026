@@ -8,7 +8,7 @@ export type AddVacancyFormStore = {
     draftVacancy: Partial<DraftVacancy>
     errorsVacancy: Errors
 
-    setFieldVacancy: (name: keyof DraftVacancy, value: any) => void
+    setFieldVacancy: <K extends keyof DraftVacancy>(name: K, value: DraftVacancy[K]) => void
     setErrorsVacancy: (errorsVacancy: Errors) => void
     clearErrorsVacancy: () => void
 

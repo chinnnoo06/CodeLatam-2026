@@ -6,9 +6,9 @@ import { deletePublication } from "@/actions/publication/delete-publication.acti
 import { updatePublication } from "@/actions/publication/update-publication.action";
 import { useProfileStatsStore } from "../../stores/profileStatsStore";
 import { usePublicationInteractionStore } from "../../stores/publicationInteractionStore";
-import { Candidate } from "@/schemas/candidate/candidate.schema";
-import { Company } from "@/schemas/company/company.schema";
-import { PublicationForm } from "@/schemas/publication/publicacion.form.schema";
+import { Candidate } from "@/schemas/user/candidate/candidate.schema";
+import { Company } from "@/schemas/user/company/company.schema";
+import { PublicationForm } from "@/schemas/publication/publication.form.schema";
 import { Publication } from "@/schemas/publication/publication.schema";
 
 export const usePublication = ({ publicId }: { publicId: Candidate['user']['publicId'] | Company['user']['publicId'] }) => {
@@ -16,14 +16,14 @@ export const usePublication = ({ publicId }: { publicId: Candidate['user']['publ
 
     const queryClient = useQueryClient()
     const addStatus = useFormStatus()
-    const editStatus = useFormStatus()
+    const updateStatus = useFormStatus()
     const deleteStatus = useFormStatus()
 
     const [errorAdd, setErrorAdd] = useState<string | null>(null)
     const [successAdd, setSuccessAdd] = useState<string | null>(null)
 
-    const [errorEdit, setErrorEdit] = useState<string | null>(null)
-    const [successEdit, setSuccessEdit] = useState<string | null>(null)
+    const [errorUpdate, setErrorUpdate] = useState<string | null>(null)
+    const [successUpdate, setSuccessUpdate] = useState<string | null>(null)
 
     const [errorDelete, setErrorDelete] = useState<string | null>(null)
     const [successDelete, setSuccessDelete] = useState<string | null>(null)
@@ -35,6 +35,8 @@ export const usePublication = ({ publicId }: { publicId: Candidate['user']['publ
     }
 
     const handleAddPublication = async (data: PublicationForm, files: File[]) => {
+        if (addStatus.loading) return
+
         setErrorAdd(null)
         setSuccessAdd(null)
 
@@ -52,26 +54,30 @@ export const usePublication = ({ publicId }: { publicId: Candidate['user']['publ
         await resetAndRefresh()
     }
 
-    const handleEditPublication = async (publicationPublicId: Publication['publicId'], data: PublicationForm) => {
-        setErrorEdit(null)
-        setSuccessEdit(null)
+    const handleUpdatePublication = async (publicationPublicId: Publication['publicId'], data: PublicationForm) => {
+        if (updateStatus.loading) return
 
-        editStatus.startLoading()
+        setErrorUpdate(null)
+        setSuccessUpdate(null)
+
+        updateStatus.startLoading()
 
         const res = await updatePublication(publicationPublicId, data)
 
-        editStatus.stopLoading()
+        updateStatus.stopLoading()
 
-        if (res.error) return setErrorEdit(res.error)
+        if (res.error) return setErrorUpdate(res.error)
 
         await queryClient.invalidateQueries({
             queryKey: ['publication', publicationPublicId]
         })
 
-        if (res.success) setSuccessEdit(res.success)
+        if (res.success) setSuccessUpdate(res.success)
     }
 
     const handleDeletePublication = async (publicationPublicId: Publication['publicId']) => {
+        if (deleteStatus.loading) return
+
         setErrorDelete(null)
         setSuccessDelete(null)
 
@@ -110,11 +116,11 @@ export const usePublication = ({ publicId }: { publicId: Candidate['user']['publ
             success: successAdd
         },
 
-        editPublication: {
-            handleEditPublication,
-            loading: editStatus.loading,
-            error: errorEdit,
-            success: successEdit
+        updatePublication: {
+            handleUpdatePublication,
+            loading: updateStatus.loading,
+            error: errorUpdate,
+            success: successUpdate
         },
 
         deletePublication: {

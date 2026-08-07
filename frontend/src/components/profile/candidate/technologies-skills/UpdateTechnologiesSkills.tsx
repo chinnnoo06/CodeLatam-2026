@@ -1,15 +1,13 @@
 "use client"
 
-import { updateTechnologiesSkills } from "@/actions/candidate/update-technologies-skills.action"
-import { useFormStatus } from "@/hooks/form/useFormStatus"
 import { primaryButton, secondaryButton } from "@/utils/styles/button"
 import { ArrowLeftCircleIcon } from "@heroicons/react/24/outline"
-import { useRouter } from "next/navigation"
 import { useEffect, useState } from "react"
 import { toast } from "react-toastify"
 import { TechnologiesSelector } from "../../../ui/TechnologiesSelector"
 import { useGetTechnologies } from "@/hooks/common/useGetTechnologies"
 import { Technology } from "@/schemas/catalog/catalog.schema"
+import { useUpdateTechnologiesSkills } from "@/hooks/user/candidate/useUpdateTechnologiesSkills"
 
 type UpdateTechnologiesSkillsProps = {
   onClose: () => void,
@@ -17,19 +15,29 @@ type UpdateTechnologiesSkillsProps = {
 }
 
 export const UpdateTechnologiesSkills = ({ onClose, technologiesSkills }: UpdateTechnologiesSkillsProps) => {
-  const router = useRouter()
   const { data: technologies = [] } = useGetTechnologies()
   const [selectedTechnologies, setSelectedTechnologies] = useState<Technology[]>(technologiesSkills)
 
   const [expandedCategories, setExpandedCategories] = useState<Set<string>>(new Set())
 
-  const { loading, startLoading, stopLoading } = useFormStatus()
+  const { handleUpdateTechnologiesSkills, loading, error, success } = useUpdateTechnologiesSkills()
 
   useEffect(() => {
     if (technologies.length) {
       setExpandedCategories(new Set(technologies.map(t => t.category)))
     }
   }, [technologies])
+
+  useEffect(() => {
+    if (error) toast.error(error)
+  }, [error])
+
+  useEffect(() => {
+    if (success) {
+      toast.success(success, { className: "toast-success" })
+      onClose()
+    }
+  }, [success, onClose])
 
   // TOGGLE TECHNOLOGY
   const handleToggleTechnology = (tech: Technology) => {
@@ -85,24 +93,13 @@ export const UpdateTechnologiesSkills = ({ onClose, technologiesSkills }: Update
     )
   }
 
-  const onSubmit = async () => {
-    startLoading()
+  const onSubmit = () => {
     const idsToSend = selectedTechnologies.map(ts => ts.id)
-
-    const res = await updateTechnologiesSkills(idsToSend)
-    stopLoading()
-
-    if (res.error) toast.error(res.error)
-
-    if (res.success) {
-      toast.success(res.success, { className: "toast-success" })
-      router.refresh()
-      onClose()
-    }
+    handleUpdateTechnologiesSkills(idsToSend)
   }
 
   return (
-    <div className="p-4 rounded-lg border border-[#262626]/10 hover:border-[#262626]/20 transition-all space-y-5">
+    <div className="p-5 rounded-lg border border-[#262626]/10 hover:border-[#262626]/20 transition-all space-y-5">
 
       <div className="flex flex-col sm:flex-row justify-between gap-2">
         <p className="text-sm lg:text-base text-[#262626]/75">

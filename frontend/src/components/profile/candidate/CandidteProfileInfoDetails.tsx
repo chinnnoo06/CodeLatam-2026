@@ -1,27 +1,28 @@
 import { CandidateProfileProps } from './types/candidate.type'
+import { surface } from '@/utils/styles/surface'
 import { CalendarIcon, MapPinIcon, AcademicCapIcon, ClockIcon, UserIcon, BriefcaseIcon, ClipboardDocumentListIcon, EnvelopeIcon, LockClosedIcon } from '@heroicons/react/24/outline'
 
 export const CandidateProfileInfoDetails = ({ profile }: CandidateProfileProps) => {
   return (
-    <div className="flex flex-col h-full w-full">
-      <div className="flex items-center gap-2 mb-6 pb-2 border-b border-[#262626]/25">
+    <div className={`flex flex-col h-full w-full p-5 ${surface}`}>
+      <div className="flex items-center gap-2 mb-5 pb-2 border-b border-[#262626]/25">
         <div className="w-1 h-5 bg-[#262626]/75 rounded-full"></div>
         <h3 className="text-[#262626] font-semibold text-base lg:text-lg uppercase tracking-wider">
           Información adicional
         </h3>
       </div>
 
-      <div className="flex gap-1  items-center mb-6 text-[10px] lg:text-xs font-semibold px-3 py-1.5 bg-[#262626]/5 text-[#262626]/75 rounded-lg border border-[#262626]/8 tracking-wide">
+      <div className="flex gap-1  items-center mb-5 text-[10px] lg:text-xs font-semibold px-3 py-1.5 bg-[#262626]/5 text-[#262626]/75 rounded-lg border border-[#262626]/8 tracking-wide">
         <LockClosedIcon className="w-3 h-3 text-[#262626]/75 shrink-0" />
         <span className="text-[10px] lg:text-xs font-medium">
           Solo visible para ti y para empresas
         </span>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5 rounded-lg p-4 border border-[#262626]/25 hover:border-[#262626]/30">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-5">
 
         {profile.dateOfBirth && (
-          <div className="group flex items-center gap-4 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
+          <div className="group flex items-center gap-5 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
             <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-[#262626]/5 group-hover:bg-[#262626]/10 transition-colors">
               <CalendarIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
             </div>
@@ -35,7 +36,7 @@ export const CandidateProfileInfoDetails = ({ profile }: CandidateProfileProps) 
         )}
 
         {(profile.address || profile.state) && (
-          <div className="group flex items-center gap-4 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
+          <div className="group flex items-center gap-5 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
             <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-[#262626]/5 group-hover:bg-[#262626]/10 transition-colors">
               <MapPinIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
             </div>
@@ -51,7 +52,7 @@ export const CandidateProfileInfoDetails = ({ profile }: CandidateProfileProps) 
         )}
 
         {profile.sex && (
-          <div className="group flex items-center gap-4 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
+          <div className="group flex items-center gap-5 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
             <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-[#262626]/5 group-hover:bg-[#262626]/10 transition-colors">
               <UserIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
             </div>
@@ -63,7 +64,7 @@ export const CandidateProfileInfoDetails = ({ profile }: CandidateProfileProps) 
         )}
 
         {profile.workingMethod && (
-          <div className="group flex items-center gap-4 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
+          <div className="group flex items-center gap-5 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
             <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-[#262626]/5 group-hover:bg-[#262626]/10 transition-colors">
               <BriefcaseIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
             </div>
@@ -75,7 +76,7 @@ export const CandidateProfileInfoDetails = ({ profile }: CandidateProfileProps) 
         )}
 
         {profile.workdayType && (
-          <div className="group flex items-center gap-4 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
+          <div className="group flex items-center gap-5 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
             <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-[#262626]/5 group-hover:bg-[#262626]/10 transition-colors">
               <ClockIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
             </div>
@@ -87,7 +88,7 @@ export const CandidateProfileInfoDetails = ({ profile }: CandidateProfileProps) 
         )}
 
         {profile.university && (
-          <div className="group flex items-center gap-4 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
+          <div className="group flex items-center gap-5 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
             <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-[#262626]/5 group-hover:bg-[#262626]/10 transition-colors">
               <AcademicCapIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
             </div>
@@ -99,7 +100,7 @@ export const CandidateProfileInfoDetails = ({ profile }: CandidateProfileProps) 
         )}
 
         {profile.timeToCompleteStudies && (
-          <div className="group flex items-center gap-4 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
+          <div className="group flex items-center gap-5 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
             <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-[#262626]/5 group-hover:bg-[#262626]/10 transition-colors">
               <ClipboardDocumentListIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
             </div>
@@ -111,7 +112,7 @@ export const CandidateProfileInfoDetails = ({ profile }: CandidateProfileProps) 
         )}
 
         {profile.user.email && (
-          <div className="group flex items-center gap-4 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
+          <div className="group flex items-center gap-5 p-3 -m-3 rounded-lg hover:bg-[#262626]/5 transition-colors">
             <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-[#262626]/5 group-hover:bg-[#262626]/10 transition-colors">
               <EnvelopeIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
             </div>

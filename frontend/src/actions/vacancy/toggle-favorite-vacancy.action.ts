@@ -6,7 +6,7 @@ import { Vacancy } from "@/schemas/vacancy/vacancy.schema"
 import { getToken } from "@/services/server/auth/token"
 
 export const toggleFavoriteVacancy = async (publicId: Vacancy['publicId'], action: boolean): Promise<ActionState> => {
-    const url = `${process.env.API_URL}/vacancy/${publicId}/favorites`
+    const url = `${process.env.API_URL}/vacancies/${publicId}/favorites`
 
     const token = await getToken()
 

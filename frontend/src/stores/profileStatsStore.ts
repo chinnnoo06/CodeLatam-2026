@@ -7,7 +7,6 @@ export type ProfileStatsStore = {
 
   setProfileStats: (stats: ProfileStasts) => void
   setIsFollowing: (publicId: string, value: boolean) => void
-  getIsFollowing: (publicId: string) => boolean | undefined
 
   updateFollowing: (value: boolean) => void
   updateFollowers: (value: boolean) => void
@@ -35,10 +34,6 @@ export const useProfileStatsStore = create<ProfileStatsStore>()((set, get) => ({
         [publicId]: value,
       },
     })),
-
-  getIsFollowing: (publicId) => {
-    return get().followingMap[publicId]
-  },
 
   updateFollowers: (value) =>
     set((state) => ({

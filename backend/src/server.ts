@@ -11,26 +11,39 @@ import db from './config/db';
 import { corsOptions } from './config/cors'
 import { errorHandler } from './middlewares/error'
 import { startCleanExpiredTokensJob } from "./jobs/cleanTokens.job"
+import { startBuildSuggestionsJob } from "./jobs/buildCandidateSuggestions.job"
+import { startBuildTopCompaniesJob } from "./jobs/buildTopCompanies.job"
+import { startSendNotificationEmailsJob } from "./jobs/sendNotificationEmails.job"
+import { startCleanOldNotificationsJob } from "./jobs/cleanOldNotifications.job"
 
 import authRouter from './routes/Auth.routes'
 import catalogRouter from './routes/Catalog.routes'
-import userRouter from './routes/User.routes'
-import candidateRouter from './routes/Candidate.routes'
-import companyRouter from './routes/Company.routes'
-import adminRouter from './routes/Admin.routes'
-import followRouter from './routes/Follow.routes'
+import userRouter from './routes/user/User.routes'
+import candidateRouter from './routes/user/Candidate.routes'
+import companyRouter from './routes/user/Company.routes'
+import adminRouter from './routes/user/Admin.routes'
+import followRouter from './routes/social/Follow.routes'
 import publicationRouter from './routes/Publication.routes'
 import vacancyRouter from './routes/Vacancy.routes'
+import socialChatRouter from './routes/social/SocialChat.routes'
+import suggestionsRouter from './routes/social/Suggestions.routes'
+import notificationRouter from './routes/social/Notification.routes'
+import { IS_PROD } from './config/env'
 
 export const connectDB = async () => {
     try {
         await db.authenticate()
-        db.sync()
+        await db.sync({ alter: !IS_PROD })
         console.log(colors.magenta.bold("Conexión exitosa a la BD"))
 
-        startCleanExpiredTokensJob();
+        startCleanExpiredTokensJob()
+        startBuildSuggestionsJob()
+        startBuildTopCompaniesJob()
+        startSendNotificationEmailsJob()
+        startCleanOldNotificationsJob()
     } catch (error) {
         console.log(colors.red.bold("Hubo un error al conectar a la BD"))
+        console.error(error)
     }
 }
 
@@ -52,13 +65,16 @@ server.use(
 
 server.use('/api/auth', authRouter)
 server.use('/api/catalog', catalogRouter)
-server.use('/api/user', userRouter)
-server.use('/api/candidate', candidateRouter)
-server.use('/api/company', companyRouter)
+server.use('/api/users', userRouter)
+server.use('/api/candidates', candidateRouter)
+server.use('/api/companies', companyRouter)
 server.use('/api/admin', adminRouter)
-server.use('/api/follow', followRouter)
-server.use('/api/publication', publicationRouter)
-server.use('/api/vacancy', vacancyRouter)
+server.use('/api/follows', followRouter)
+server.use('/api/publications', publicationRouter)
+server.use('/api/vacancies', vacancyRouter)
+server.use('/api/social-chats', socialChatRouter)
+server.use('/api/suggestions', suggestionsRouter)
+server.use('/api/notifications', notificationRouter)
 
 server.use(errorHandler);
 

@@ -23,7 +23,7 @@ export const ApplicationChatStatusBar = ({ vacancyPublicId, applicationId, chat 
     }, [handleStatus.error])
 
     return (
-        <div className="flex items-center justify-between px-4 py-2 border-b border-[#262626]/25 bg-[#262626]/5">
+        <div className="flex items-center justify-between px-5 py-2 border-b border-[#262626]/25 bg-[#262626]/5">
             <div className="flex items-center gap-2">
                 <span className={`w-2 h-2 rounded-full ${chat.status === 'active' ? 'bg-green-500' : 'bg-red-400'}`} />
                 <span className="text-[10px] lg:text-xs text-[#262626]/75">

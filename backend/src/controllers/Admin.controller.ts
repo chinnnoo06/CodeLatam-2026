@@ -1,12 +1,12 @@
 import type { NextFunction, Request, Response } from "express"
 import { AdminService } from "../services/Admin.service";
-import { companyIdParams } from "../types/company/company.dto";
+import { companyIdParams } from "../types/user/company/company.dto";
 
 export class AdminController {
 
   static getUnverifiedRfcCompanies = async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const companies = await AdminService.getUnverifiedRfcCompaniesService()
+      const companies = await AdminService.getUnverifiedRfcCompanies()
 
       return res.status(201).json(companies);
     } catch (error) {
@@ -18,7 +18,7 @@ export class AdminController {
     const companyId = req.params.companyId
 
     try {
-      await AdminService.verifyCompanyRfcService(+companyId)
+      await AdminService.verifyCompanyRfc(+companyId)
 
       return res.status(201).json({ message: "Cuenta creada correctamente" });
     } catch (error) {
@@ -30,7 +30,7 @@ export class AdminController {
     const companyId = req.params.companyId
 
     try {
-      await AdminService.rejectCompanyRfcService(+companyId)
+      await AdminService.rejectCompanyRfc(+companyId)
 
       return res.status(201).json({ message: "Acción realizada correctamente" });
     } catch (error) {
@@ -38,4 +38,4 @@ export class AdminController {
     }
   }
 
-}
+}

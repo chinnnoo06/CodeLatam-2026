@@ -1,5 +1,5 @@
 import cron from "node-cron";
-import User from "../models/User";
+import User from "../models/user/User";
 import { Op } from "sequelize";
 
 export const startCleanExpiredTokensJob = () => {

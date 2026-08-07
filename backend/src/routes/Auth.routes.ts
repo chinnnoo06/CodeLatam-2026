@@ -19,7 +19,8 @@ router.post('/create-account/admin',
     validateProfilePhotoFormat,
     body('name').notEmpty().withMessage('El nombre es obligatorio').isLength({ max: 100 }).withMessage('Máximo 100 caracteres'),
     body('surname').notEmpty().withMessage('El Apellido es obligatorio').isLength({ max: 100 }).withMessage('Máximo 100 caracteres'),
-    body('userName').notEmpty().withMessage('El nombre de usuario es obligatorio').isLength({ max: 25 }).withMessage('Máximo 25 caracteres').matches(/^\S+$/).withMessage('No se permiten espacios'),
+    body('userName').notEmpty().withMessage('El nombre de usuario es obligatorio').isLength({ max: 25 }).withMessage('Máximo 25 caracteres')
+        .matches(/^[a-zA-Z0-9_.]+$/).withMessage('Solo se permiten letras (sin acentos), números, guion bajo y punto'),
     body('password').notEmpty().withMessage('La contraseña es obligatoria').isLength({ min: 8, max: 100 }).withMessage('Entre 8 y 100 caracteres'),
     body('confirmPassword')
         .notEmpty().withMessage('La confirmación de contraseña es obligatoria')
@@ -47,7 +48,8 @@ router.post('/create-account/candidate',
     parseArrayField('technologiesSkills'),
     body('name').notEmpty().withMessage('El nombre es obligatorio').isLength({ max: 100 }).withMessage('Máximo 100 caracteres'),
     body('surname').notEmpty().withMessage('El Apellido es obligatorio').isLength({ max: 100 }).withMessage('Máximo 100 caracteres'),
-    body('userName').notEmpty().withMessage('El nombre de usuario es obligatorio').isLength({ max: 25 }).withMessage('Máximo 25 caracteres').matches(/^\S+$/).withMessage('No se permiten espacios'),
+    body('userName').notEmpty().withMessage('El nombre de usuario es obligatorio').isLength({ max: 25 }).withMessage('Máximo 25 caracteres')
+        .matches(/^[a-zA-Z0-9_.]+$/).withMessage('Solo se permiten letras (sin acentos), números, guion bajo y punto'),
     body('aboutMe').trim().notEmpty().withMessage('La bibliográfia es obligatoria').isLength({ max: 500 }).withMessage('Máximo 500 caracteres'),
     body('password').notEmpty().withMessage('La contraseña es obligatoria').isLength({ min: 8, max: 100 }).withMessage('Entre 8 y 100 caracteres'),
     body('confirmPassword')
@@ -91,7 +93,7 @@ router.post('/create-account/candidate',
             return true
         }),
     body('address').notEmpty().withMessage('La dirección es obligatoria').isLength({ max: 150 }).withMessage('Máximo 150 caracteres'),
-    body('githubUrl').optional().isURL().withMessage('La URL de github debe ser una URL válida').isLength({ max: 255 }).withMessage('Máximo 255 caracteres'),
+    body('githubUrl').optional().isURL().withMessage('La URL de github debe ser una URL válida').isLength({ max: 255 }).withMessage('Máximo 255 caracteres').matches(/^https:\/\/github\.com\/.+/).withMessage('Debe ser una URL de GitHub (https://github.com/...)'),
     body('portfolioUrl').optional().isURL().withMessage('La URL del portafolio debe ser una URL válida').isLength({ max: 255 }).withMessage('Máximo 255 caracteres'),
     body('sexId').isInt().withMessage('Debe ser un número válido').toInt().withMessage('El sexo es obligatorio'),
     body('stateId').isInt().withMessage('Debe ser un número válido').toInt().withMessage('El estado es obligatorio'),
@@ -122,7 +124,8 @@ router.post('/create-account/company',
     validateProfilePhotoFormat,
     validateCompanyTaxFormat,
     body('name').notEmpty().withMessage('El nombre es obligatorio').isLength({ max: 100 }).withMessage('Máximo 100 caracteres'),
-    body('userName').notEmpty().withMessage('El nombre de usuario es obligatorio').isLength({ max: 25 }).withMessage('Máximo 25 caracteres').matches(/^\S+$/).withMessage('No se permiten espacios'),
+    body('userName').notEmpty().withMessage('El nombre de usuario es obligatorio').isLength({ max: 25 }).withMessage('Máximo 25 caracteres')
+        .matches(/^[a-zA-Z0-9_.]+$/).withMessage('Solo se permiten letras (sin acentos), números, guion bajo y punto'),
     body('description').trim().notEmpty().withMessage('La descripción es obligatoria').isLength({ max: 500 }).withMessage('Máximo 500 caracteres'),
     body('password').notEmpty().withMessage('La contraseña es obligatoria').isLength({ min: 8, max: 100 }).withMessage('Entre 8 y 100 caracteres'),
     body('confirmPassword')

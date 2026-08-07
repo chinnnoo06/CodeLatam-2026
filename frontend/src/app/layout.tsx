@@ -14,7 +14,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es">
-      <body className={`${poppins.className} bg-white text-[#262626]`}>
+      <body className={`${poppins.className} bg-[#f2f2f2] text-[#262626] overflow-x-hidden`}>
         {children}
       </body>
     </html>

@@ -21,6 +21,8 @@ export const usePublicationReaction = ({ publicId }: usePublicationReactionParam
     const queryClient = useQueryClient()
 
     const handleClick = async () => {
+        if (loading) return 
+        setError(null)
         startLoading()
 
         const nextState = !isLiked

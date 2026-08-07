@@ -12,14 +12,14 @@ type VacancyAddPageWrapperProps = {
 }
 
 export const VacancyAddPageWrapper = ({ catalogForm, variant = "modal" }: VacancyAddPageWrapperProps) => {
-    const company = useAuthStore(store => store.company)
+    const user = useAuthStore(store => store.user)
 
     const router = useRouter()
     const isModal = variant === "modal"
 
-    if (!company) return null
+    if (!user) return
 
-    let currentUserPublicId = company.user.publicId
+    const currentUserPublicId = user.publicId
 
     const handleCloseModal = () => {
         router.back()
@@ -37,8 +37,8 @@ export const VacancyAddPageWrapper = ({ catalogForm, variant = "modal" }: Vacanc
     }
 
     return (
-        <div className="flex flex-col rounded-lg my-5 lg:my-10 px-4">
-            <div className="flex flex-col gap-2 mb-6">
+        <div className="flex flex-col rounded-lg my-5 px-5">
+            <div className="flex flex-col gap-2 mb-5">
                 <h2 className="text-[#262626] font-bold leading-tight text-3xl lg:text-4xl relative inline-block">
                     Crear Vacante
                 </h2>

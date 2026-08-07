@@ -1,9 +1,9 @@
-import { companyRepository } from "../repositories/Company.repository"
+import { companyRepository } from "../repositories/user/Company.repository"
 import { RFCVerificationStatus } from "../types/enums/company.enum"
 import { HttpError } from "../utils/error"
 
 export class AdminService {
-    static getUnverifiedRfcCompaniesService = async () => {
+    static getUnverifiedRfcCompanies = async () => {
         const companies = await companyRepository.getUnverifiedRfcCompanies()
 
         return {
@@ -11,7 +11,7 @@ export class AdminService {
         }
     }
 
-    static verifyCompanyRfcService = async (companyId: number) => {
+    static verifyCompanyRfc = async (companyId: number) => {
         const company = await companyRepository.findById(companyId)
 
         if(!company) throw new HttpError(404, 'No existe el usuario')
@@ -21,7 +21,7 @@ export class AdminService {
         await company.save()
     }
 
-    static rejectCompanyRfcService = async (companyId: number) => {
+    static rejectCompanyRfc = async (companyId: number) => {
         const company = await companyRepository.findById(companyId)
 
         if(!company) throw new HttpError(404, 'No existe el usuario')
@@ -30,4 +30,4 @@ export class AdminService {
 
         await company.save()
     }
-}
+}

@@ -19,7 +19,7 @@ export const VacancyFavoriteButton = ({ publicId }: { publicId: string }) => {
 
             handleAnimatedFavorite()
         }} disabled={loading}>
-            <BookmarkIcon className={`w-5 h-5 lg:w-6 lg:h-6 transition-all duration-200
+            <BookmarkIcon className={`w-5 h-5 lg:w-6 lg:h-6 transition-all duration-300
                     ${!loading ? "hover:scale-105" : ""}
                     ${isFavorite ? "fill-black" : ""}
                     ${animateFavorite ? "scale-125" : "scale-100"}`}

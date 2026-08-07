@@ -1,6 +1,6 @@
 import { PublicationEditPageWrapper } from "@/components/publication/edit/PublicationEditPageWrapper";
 import { Publication } from "@/schemas/publication/publication.schema";
-import { getPublicationService } from "@/services/client/publication.service";
+import { getPublicationService } from "@/services/server/publication.service";
 import { notFound, redirect } from "next/navigation";
 
 type EditPublicationPageProps = {

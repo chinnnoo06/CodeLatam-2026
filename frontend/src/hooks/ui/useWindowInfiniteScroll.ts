@@ -4,16 +4,25 @@ type useWindowInfiniteScrollProps = {
     fetchNextPage: () => Promise<any>
     hasNextPage: boolean
     isFetchingNextPage: boolean
+    itemsLength: number
     rootMargin?: number
 }
 
 
-export const useWindowInfiniteScroll = ({ fetchNextPage, hasNextPage, isFetchingNextPage, rootMargin = 300 }: useWindowInfiniteScrollProps) => {
+export const useWindowInfiniteScroll = ({ fetchNextPage, hasNextPage, isFetchingNextPage, itemsLength, rootMargin = 300 }: useWindowInfiniteScrollProps) => {
     const isFetchingRef = useRef(false)
 
     useEffect(() => {
         isFetchingRef.current = isFetchingNextPage
     }, [isFetchingNextPage])
+
+     useEffect(() => {
+        if (!hasNextPage || isFetchingNextPage) return
+
+        const hasScroll = document.documentElement.scrollHeight > window.innerHeight
+
+        if (!hasScroll) fetchNextPage()
+    }, [itemsLength, hasNextPage, isFetchingNextPage, fetchNextPage])
 
     useEffect(() => {
         const handleScroll = async () => {

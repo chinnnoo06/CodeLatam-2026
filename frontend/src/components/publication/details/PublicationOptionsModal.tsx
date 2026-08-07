@@ -2,13 +2,13 @@ import { ConfirmationModal } from "@/components/ui/ConfirmationModal"
 import { useLockBodyScroll } from "@/hooks/ui/useLockBodyScroll"
 import { usePublication } from "@/hooks/publication/usePublication"
 import { modalOptionsButton } from "@/utils/styles/button"
-import { useRouter } from "next/navigation"
+import { useRouter } from "@/lib/I18n/navigation"
 import { useEffect, useState } from "react"
 import { toast } from "react-toastify"
 import { createPortal } from "react-dom"
 import { Publication } from "@/schemas/publication/publication.schema"
-import { Candidate } from "@/schemas/candidate/candidate.schema"
-import { Company } from "@/schemas/company/company.schema"
+import { Candidate } from "@/schemas/user/candidate/candidate.schema"
+import { Company } from "@/schemas/user/company/company.schema"
 
 type PublicationOptionsModalProps = {
     isAuthor: Publication['isAuthor']
@@ -67,11 +67,11 @@ export const PublicationOptionsModal = ({ isAuthor, userPublicId, publicationPub
     const modalContent = (
         <>
             {view === "options" && (
-                <div className={`fixed inset-0 z-50 flex items-center justify-center px-4 backdrop-blur-sm transition-opacity duration-300 
+                <div className={`fixed inset-0 z-50 flex items-center justify-center px-5 backdrop-blur-sm transition-opacity duration-300 
                         ${isModal ? 'bg-black/10' : 'bg-black/40'} ${isOpen ? 'opacity-100' : 'opacity-0'}`}
                     onClick={onClose}
                 >
-                    <div className={`relative max-w-lg w-full bg-white rounded-lg shadow-lg flex flex-col transition-all duration-300 ease-out origin-center
+                    <div className={`relative max-w-lg w-full bg-white rounded-lg shadow-2xl flex flex-col transition-all duration-300 ease-out origin-center
                             ${isOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 translate-y-2 pointer-events-none"}`}
                         onClick={(e) => e.stopPropagation()}
                     >

@@ -2,9 +2,11 @@
 import multer from "multer"
 import fs from "fs"
 import path from "path"
+
 import { UPLOADS_PATH } from "../config/env"
-import { RequestWithUser } from "../types/express/request";
+
 import { UserRole } from "../types/user/user.type";
+import { RequestWithUser } from "../types/express/user/user";
 
 export const profileUploads = (context: UserRole) => {
     return multer({

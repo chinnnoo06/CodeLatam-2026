@@ -53,7 +53,7 @@ export const PublicationContent = ({ publication }: PublicationContentProps) => 
                 {isLong && (
                     <button
                         onClick={() => setExpanded(!expanded)}
-                        className="ml-1 font-medium hover:underline decoration-2 underline-offset-2 cursor-pointer"
+                        className="font-medium hover:underline decoration-2 underline-offset-2 cursor-pointer"
                     >
                         {expanded ? "Ver menos" : "Ver más"}
                     </button>

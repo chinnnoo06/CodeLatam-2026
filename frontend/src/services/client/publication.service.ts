@@ -1,15 +1,15 @@
 import { PublicationParentCommentsResponse, PublicationReplyCommentsResponse } from "@/schemas/publication/comments/comment.response.schema";
-import { PublicationReactionsResponse, PublicationsListResponse } from "@/schemas/publication/publicacion.response.schema";
+import { PublicationReactionsResponse, PublicationsResponse, PublicationsFeedResponse } from "@/schemas/publication/publication.response.schema";
 import { Publication } from "@/schemas/publication/publication.schema";
 
-export const getProfilePublicationsService = async (publicId: string, cursor: number | null): Promise<PublicationsListResponse> => {
+export const getProfilePublicationsService = async (publicId: string, cursor: number | null): Promise<PublicationsResponse> => {
     const queryParams = new URLSearchParams()
 
     if (cursor !== null) {
         queryParams.set("cursor", String(cursor))
     }
 
-    const url = `/api/publication/by-user/${publicId}?${queryParams.toString()}`;
+    const url = `/api/publications/by-user/${publicId}?${queryParams.toString()}`;
 
     const req = await fetch(url, {
         method: "GET",
@@ -18,14 +18,14 @@ export const getProfilePublicationsService = async (publicId: string, cursor: nu
     return req.json()
 }
 
-export const getProfileFavoritePublicationsService = async (cursor: number | null): Promise<PublicationsListResponse> => {
+export const getProfileFavoritePublicationsService = async (cursor: number | null): Promise<PublicationsResponse> => {
     const queryParams = new URLSearchParams()
 
     if (cursor !== null) {
         queryParams.set("cursor", String(cursor))
     }
 
-    const url = `/api/publication/favorites?${queryParams.toString()}`;
+    const url = `/api/publications/favorites?${queryParams.toString()}`;
 
     const req = await fetch(url, {
         method: "GET",
@@ -33,9 +33,35 @@ export const getProfileFavoritePublicationsService = async (cursor: number | nul
 
     return req.json()
 }
+
+
+export const getublicationsFeedService = async (followingCursorId: number | null, followingCursorBucket: number | null,
+    notFollowingCursorId: number | null, notFollowingCursorBucket: number | null
+): Promise<PublicationsFeedResponse> => {
+    const queryParams = new URLSearchParams()
+
+    if (followingCursorId !== null && followingCursorBucket !== null) {
+        queryParams.set("followingCursorId", String(followingCursorId))
+        queryParams.set("followingCursorBucket", String(followingCursorBucket))
+    }
+
+    if (notFollowingCursorId !== null && notFollowingCursorBucket !== null) {
+        queryParams.set("notFollowingCursorId", String(notFollowingCursorId))
+        queryParams.set("notFollowingCursorBucket", String(notFollowingCursorBucket))
+    }
+
+    const url = `/api/publications/feed?${queryParams.toString()}`;
+
+    const req = await fetch(url, {
+        method: "GET",
+    });
+
+    return req.json()
+}
+
 
 export const getPublicationService = async (publicId: string): Promise<Publication> => {
-    const url = `/api/publication/${publicId}`;
+    const url = `/api/publications/${publicId}`;
 
     const req = await fetch(url, {
         method: "GET",
@@ -55,7 +81,7 @@ export const getPublicationReactionsService = async (publicId: string, cursor: n
         queryParams.set("search", search);
     }
 
-    const url = `/api/publication/${publicId}/reactions?${queryParams.toString()}`;
+    const url = `/api/publications/${publicId}/reactions?${queryParams.toString()}`;
 
     const req = await fetch(url, {
         method: "GET",
@@ -72,7 +98,7 @@ export const getPublicationParentCommentsService = async (publicId: string, curs
         queryParams.set("cursorScore", String(cursor.relevanceScore))
     }
 
-    const url = `/api/publication/${publicId}/comments?${queryParams.toString()}`;
+    const url = `/api/publications/${publicId}/comments?${queryParams.toString()}`;
 
     const req = await fetch(url, {
         method: "GET",
@@ -88,7 +114,7 @@ export const getPublicationReplyCommentsService = async (publicId: string, comme
         queryParams.set("cursor", String(cursor))
     }
 
-    const url = `/api/publication/${publicId}/comments/${commentId}?${queryParams.toString()}`;
+    const url = `/api/publications/${publicId}/comments/${commentId}?${queryParams.toString()}`;
 
     const req = await fetch(url, {
         method: "GET",

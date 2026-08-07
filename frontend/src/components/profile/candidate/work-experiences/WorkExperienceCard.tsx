@@ -1,16 +1,14 @@
-import { deleteWorkExperience } from '@/actions/candidate/delete-work-experience.action'
 import { ConfirmationModal } from '@/components/ui/ConfirmationModal'
 import { ModalTrigger } from '@/components/ui/ModalTrigger'
-import { useFormStatus } from '@/hooks/form/useFormStatus'
 import { BriefcaseIcon, CalendarIcon, PencilIcon, PlusIcon, TrashIcon } from '@heroicons/react/24/outline'
-import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { toast } from 'react-toastify'
-import { ExperienceProjectsCard } from './ExperienceProjectsCard'
+import { ExperienceProjectCard } from './ExperienceProjectCard'
 import { AddExperienceProject } from './AddExperienceProject'
 import { UpdateExperienceProject } from './UpdateExperienceProject'
 import { deleteButton, editButton } from '@/utils/styles/button'
-import { ExperienceProject, WorkExperience } from '@/schemas/candidate/workExperience/workExperience.schema'
+import { ExperienceProject, WorkExperience } from '@/schemas/user/candidate/workExperience/workExperience.schema'
+import { useWorkExperience } from '@/hooks/user/candidate/useWorkExperiences'
 
 type WorkExperienceCardProps = {
     isOwner?: boolean
@@ -19,31 +17,27 @@ type WorkExperienceCardProps = {
 }
 
 export const WorkExperienceCard = ({ workExperience, onEdit, isOwner = false }: WorkExperienceCardProps) => {
-    const router = useRouter()
     const [addProject, setAddProject] = useState(false)
     const [editProject, setEditProject] = useState<ExperienceProject | null>(null)
 
-    const { loading, startLoading, stopLoading } = useFormStatus()
+    const { deleteWorkExperience } = useWorkExperience()
 
-    const deleteWorkExperienceWithId = deleteWorkExperience.bind(null, workExperience.id)
+    useEffect(() => {
+        if (deleteWorkExperience.error) toast.error(deleteWorkExperience.error)
+    }, [deleteWorkExperience.error])
 
-    const handleDelete = async () => {
-        startLoading()
-        const res = await deleteWorkExperienceWithId()
-        stopLoading()
-
-        if (res.error) toast.error(res.error)
-
-        if (res.success) {
-            toast.success(res.success, { className: "toast-success" })
-            router.refresh()
+    useEffect(() => {
+        if (deleteWorkExperience.success) {
+            toast.success(deleteWorkExperience.success, { className: "toast-success" })
         }
-    }
+    }, [deleteWorkExperience.success])
+
+    const handleDelete = () => deleteWorkExperience.handleDeleteWorkExperience(workExperience.id)
 
     return (
-        <div className="p-4 rounded-lg border border-[#262626]/25 hover:border-[#262626]/30 transition-all">
-            <div className="flex flex-wrap justify-between items-start gap-4 ">
-                <div className="flex items-center gap-4">
+        <div className="p-5 rounded-lg border border-[#262626]/25 hover:border-[#F2A922]/80 transition-colors duration-300">
+            <div className="flex flex-wrap justify-between items-start gap-5 ">
+                <div className="flex items-center gap-5">
                     <div className="flex shrink-0 items-center justify-center w-10 h-10 rounded-full bg-[#262626]/5">
                         <BriefcaseIcon className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
                     </div>
@@ -81,7 +75,7 @@ export const WorkExperienceCard = ({ workExperience, onEdit, isOwner = false }: 
                                         handleDelete()
                                         onClose()
                                     }}
-                                    loading={loading}
+                                    loading={deleteWorkExperience.loading}
                                 />
                             )}
                         </ModalTrigger>
@@ -111,7 +105,7 @@ export const WorkExperienceCard = ({ workExperience, onEdit, isOwner = false }: 
                     </div>
                 </div>
 
-                {!addProject && !editProject ? <ExperienceProjectsCard
+                {!addProject && !editProject ? <ExperienceProjectCard
                     isOwner={isOwner}
                     workExperience={workExperience}
                     onEdit={(project) => setEditProject(project)}
@@ -131,7 +125,7 @@ export const WorkExperienceCard = ({ workExperience, onEdit, isOwner = false }: 
 
             {/* Botón agregar proyecto */}
             {isOwner && !addProject && !editProject && (
-                <div className="mt-4">
+                <div className="mt-5">
                     <button
                         onClick={() => setAddProject(true)}
                         className="flex items-center gap-2 py-1.5 px-5 text-xs lg:text-sm font-medium rounded-lg border border-dashed border-[#262626]/50 hover:border-[#262626]/75 hover:bg-[#262626]/5 transition-all  cursor-pointer">

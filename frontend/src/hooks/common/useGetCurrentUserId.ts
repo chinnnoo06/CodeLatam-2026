@@ -1,16 +1,11 @@
 import { useAuthStore } from "@/stores/authStore"
 
 export const useGetCurrentUserId = () => {
-    const candidate = useAuthStore(store => store.candidate)
-    const company = useAuthStore(store => store.company)
+    const user = useAuthStore(store => store.user)
 
-    const currentUserId =
-        candidate?.user.id ??
-        company?.user.id
-
-    if (!currentUserId) {
+    if (!user) {
         throw new Error("No authenticated user found")
     }
 
-    return currentUserId
+    return user.id
 }

@@ -36,14 +36,14 @@ export const SelectPublicationPhotos = ({ publicationImages, setPulicationImages
     }
 
     return (
-        <div className="flex flex-col items-center justify-center gap-4 w-full px-4">
+        <div className="flex flex-col items-center justify-center gap-5 w-full px-5">
             <div onClick={handleOpenInput}
                 className="flex flex-col items-center justify-center gap-3 w-full h-80  max-w-xl border-2 border-dashed border-[#262626]/20
-                                    rounded-lg cursor-pointer transition-all duration-200hover:border-[#262626]hover:bg-[#262626]/5
+                                    rounded-lg cursor-pointer transition-all duration-300hover:border-[#262626]hover:bg-[#262626]/5
                                     active:scale-[0.98] group "
             >
                 <CameraIcon
-                    className=" w-10 h-10 lg:w-14 lg:h-14 text-[#262626]/60 transition-all duration-200group-hover:text-[#262626]
+                    className=" w-10 h-10 lg:w-14 lg:h-14 text-[#262626]/60 transition-all duration-300group-hover:text-[#262626]
                                 group-hover:scale-110 "
                 />
 

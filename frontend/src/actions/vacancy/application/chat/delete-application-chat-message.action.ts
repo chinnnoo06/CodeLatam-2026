@@ -1,6 +1,6 @@
 "use server"
 
-import { ErrorResponseSchema } from "@/schemas/common/common.response.schema"
+import { ErrorResponseSchema, SuccessResponseSchema } from "@/schemas/common/common.response.schema"
 import { ActionState } from "@/schemas/common/common.schema"
 import { VacancyApplication } from "@/schemas/vacancy/application/application.schema"
 import { ApplicationChatMessage, ApplicationChatPreview } from "@/schemas/vacancy/application/chat/applicationChat.schema"
@@ -10,7 +10,7 @@ import { getToken } from "@/services/server/auth/token"
 export const deleteApplicationChatMessage = async (vacancyPublicId: Vacancy['publicId'], applicationId: VacancyApplication['id'],
     chatId: ApplicationChatPreview['id'], messageId: ApplicationChatMessage['id']): Promise<ActionState> => {
 
-    const url = `${process.env.API_URL}/vacancy/${vacancyPublicId}/applications/${applicationId}/chat/${chatId}/messages/${messageId}`
+    const url = `${process.env.API_URL}/vacancies/${vacancyPublicId}/applications/${applicationId}/chat/${chatId}/messages/${messageId}`
 
     const token = await getToken()
 
@@ -34,7 +34,10 @@ export const deleteApplicationChatMessage = async (vacancyPublicId: Vacancy['pub
         }
     }
 
+    const success = SuccessResponseSchema.parse(json)
+
     return {
-        error: '',
+        error: "",
+        success: success.message
     }
 }

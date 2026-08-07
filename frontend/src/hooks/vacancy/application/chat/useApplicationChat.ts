@@ -1,15 +1,13 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { deleteVacancy } from "@/actions/vacancy/delete-vacancy.action";
-import { Company } from "@/schemas/company/company.schema";
-import { Vacancy } from "@/schemas/vacancy/vacancy.schema";
+import { Company } from "@/schemas/user/company/company.schema";
 import { useFormStatus } from "@/hooks/form/useFormStatus";
 import { VacancyApplication } from "@/schemas/vacancy/application/application.schema";
 import { ApplicationChatMessage, ApplicationChatPreview } from "@/schemas/vacancy/application/chat/applicationChat.schema";
-import { ApplicationChatMessageForm } from "@/schemas/vacancy/application/chat/applicationChat.form.schema";
 import { addApplicationChatMessage } from "@/actions/vacancy/application/chat/add-application-chat-message.action";
 import { deleteApplicationChatMessage } from "@/actions/vacancy/application/chat/delete-application-chat-message.action";
 import { toggleApplicationChatStatus } from "@/actions/vacancy/application/chat/toggle-application-chat-status.action";
+import { ChatMessageForm } from "@/schemas/common/common.schema";
 
 type useApplicationChatParams = {
     vacancyPublicId: Company['user']['publicId'],
@@ -25,7 +23,10 @@ export const useApplicationChat = ({ vacancyPublicId, applicationId, chatId }: u
     const handleChatStatusLoadingState = useFormStatus()
 
     const [errorAddMessage, setErrorAddMessage] = useState<string | null>(null)
+
+    const [successDeleteMessage, setSuccessDeleteMessage] = useState<string | null>(null)
     const [errorDeleteMessage, setErrorDeleteMessage] = useState<string | null>(null)
+
     const [errorHandleChatStatus, setErrorHandleChatStatus] = useState<string | null>(null)
 
     const resetAndRefresh = async () => {
@@ -34,7 +35,9 @@ export const useApplicationChat = ({ vacancyPublicId, applicationId, chatId }: u
         })
     }
 
-    const handleAddMessage = async (data: ApplicationChatMessageForm) => {
+    const handleAddMessage = async (data: ChatMessageForm) => {
+        if (addMessageLoadingState.loading) return
+
         setErrorAddMessage(null)
 
         addMessageLoadingState.startLoading()
@@ -52,7 +55,10 @@ export const useApplicationChat = ({ vacancyPublicId, applicationId, chatId }: u
     }
 
     const handleDeleteMessage = async (messageId: ApplicationChatMessage['id']) => {
+        if (deleteMessageLoadingState.loading) return
+
         setErrorDeleteMessage(null)
+        setSuccessDeleteMessage(null)
 
         deleteMessageLoadingState.startLoading()
 
@@ -62,10 +68,14 @@ export const useApplicationChat = ({ vacancyPublicId, applicationId, chatId }: u
 
         if (res.error) return setErrorDeleteMessage(res.error)
 
+        if (res.success) setSuccessDeleteMessage(res.success)
+
         await resetAndRefresh()
     }
 
     const handleChatStatus = async (currentStatus: ApplicationChatPreview['status']) => {
+        if (handleChatStatusLoadingState.loading) return
+
         setErrorHandleChatStatus(null)
 
         handleChatStatusLoadingState.startLoading()
@@ -103,6 +113,7 @@ export const useApplicationChat = ({ vacancyPublicId, applicationId, chatId }: u
             handleDeleteMessage,
             loading: deleteMessageLoadingState.loading,
             error: errorDeleteMessage,
+            success: successDeleteMessage
         },
 
         handleStatus: {

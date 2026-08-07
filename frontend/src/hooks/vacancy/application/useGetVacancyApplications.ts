@@ -1,4 +1,4 @@
-import { ApplicationStatus } from "@/schemas/enums/status.schema"
+import { ApplicationStatus } from "@/schemas/enums.schema"
 import { VacancyApplication } from "@/schemas/vacancy/application/application.schema"
 import { Vacancy } from "@/schemas/vacancy/vacancy.schema"
 import { getVacancyApplicationsService } from "@/services/client/vacancy.service"

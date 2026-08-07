@@ -14,7 +14,7 @@ export const StepTwoForm = () => {
                     Por motivos de seguridad y para garantizar la veracidad de la información en la plataforma, se requiere un RFC válido para verificar la autenticidad de la empresa registrada. Este RFC será utilizado únicamente para comprobar que existe y coincide con los datos proporcionados de la empresa. La verificación se realizará manualmente a través de la plataforma del SAT.
                     Puede consultar más detalles en el siguiente enlace:&nbsp;
                     <a
-                        className='font-semibold hover:text-[#F2A922] transition-colors duration-200'
+                        className='font-semibold hover:text-[#F2A922] transition-colors duration-300'
                         href="https://www.sat.gob.mx/aplicacion/operacion/29073/verifica-si-estas-registrado-en-el-rfc"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -34,7 +34,7 @@ export const StepTwoForm = () => {
                 <label htmlFor="proofOfTaxStatus" className={label}>Constancia de situación fiscal <span className="font-light text-red-500 text-xs lg:text-sm">*</span></label>
                 <input name="proofOfTaxStatus" type="file" id="proofOfTaxStatus" accept=".pdf"
                     onChange={e => {
-                        const file = e.target.files?.[0] ?? null
+                        const file = e.target.files?.[0]
                         setFieldCompany("proofOfTaxStatus", file)
                     }}
                     className={input}

@@ -82,7 +82,7 @@ export const VacancyClientPageWrapper = ({ titleFromUrl, publicId, variant = "mo
         return (
             <>
                 {isDesktop ? (
-                    <div className="my-5 lg:my-10 px-4">
+                    <div className="my-5 px-5">
                         {loadingContent}
                     </div>
                 ) : (
@@ -125,23 +125,22 @@ export const VacancyClientPageWrapper = ({ titleFromUrl, publicId, variant = "mo
     }} />
 
     return (
-        <div className='my-5 lg:my-10'>
+        <div className='mb-5 lg:my-5'>
             {isDesktop ? (
-                <div className="px-4">
+                <div className="px-5">
                     {BreadcrumbContent}
 
                     {content}
                 </div>
             ) : (
                 <>
-                    <div className="px-4">
-                        {BreadcrumbContent}
-                    </div>
-                    
-                    <div className="border-y border-[#262626]/25 ">
+                    <div className="border-b border-[#262626]/25 ">
                         {content}
                     </div>
 
+                    <div className="pt-5 lg:hidden px-5">
+                        {BreadcrumbContent}
+                    </div>
                 </>
             )}
         </div>

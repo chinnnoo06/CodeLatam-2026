@@ -7,7 +7,7 @@ import { toast } from "react-toastify"
 import { useVacancy } from "@/hooks/vacancy/useVacancy"
 import { createPortal } from "react-dom"
 import { Vacancy } from "@/schemas/vacancy/vacancy.schema"
-import { Company } from "@/schemas/company/company.schema"
+import { Company } from "@/schemas/user/company/company.schema"
 
 type VacancyOptionModalProps = {
     vacancy: {
@@ -57,11 +57,11 @@ export const VacancyOptionModal = ({ vacancy, isModal = false, isOpen, onClose, 
     const modalContent = (
         <>
             {view === "options" && (
-                <div className={`fixed inset-0 z-50 flex items-center justify-center px-4 backdrop-blur-sm transition-opacity duration-300 
+                <div className={`fixed inset-0 z-50 flex items-center justify-center px-5 backdrop-blur-sm transition-opacity duration-300 
                         ${isModal ? 'bg-black/10' : 'bg-black/40'} ${isOpen ? 'opacity-100' : 'opacity-0'}`}
                     onClick={onClose}
                 >
-                    <div className={`relative max-w-lg w-full bg-white rounded-lg shadow-lg flex flex-col transition-all duration-300 ease-out origin-center
+                    <div className={`relative max-w-lg w-full bg-white rounded-lg shadow-2xl flex flex-col transition-all duration-300 ease-out origin-center
                             ${isOpen ? "opacity-100 scale-100 translate-y-0" : "opacity-0 scale-95 translate-y-2 pointer-events-none"}`}
                         onClick={(e) => e.stopPropagation()}
                     >

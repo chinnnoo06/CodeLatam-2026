@@ -8,20 +8,32 @@ export type EmailDto = {
     email: string
 }
 
-export type CursorPaginationQuery = {
+export type CursorPaginationQueryParams = {
   cursor?: string
 }
 
-export type CompositeCursorQuery = {
+export type CompositeCursorQueryParams = {
   cursorId?: string
   cursorScore?: string
 }
 
-export type CursorPaginationQWithSearchQuery = {
+export type CursorPaginationQWithSearchQueryParams = {
   cursor?: string
+  search?: string
+}
+
+export type OffsetPaginationQueryParams = {
+  page?: string
+}
+
+export type SearchQueryParams = {
   search?: string
 }
 
 export type UpdateSimpleStatusDto = {
   status: SimpleStatus
+}
+
+export type MessageDto = {
+  content: string
 }

@@ -6,7 +6,7 @@ import Image from "next/image"
 import { useEffect, useRef, useState } from "react"
 import CountUp from "react-countup"
 import { motion } from "framer-motion"
-import { slideInBottomInView } from "@/utils/motion"
+import { hoverLift, slideInBottomScaleInView, slideInLeftInView, slideInRightInView, staggerContainer, staggerItemScale } from "@/utils/motion"
 
 const stats = [
   {
@@ -44,8 +44,8 @@ export const OurAchievements = () => {
 
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
+      ([entry]) => {
+        if (entry?.isIntersecting) {
           setKey((k) => k + 1)
         }
       },
@@ -60,13 +60,10 @@ export const OurAchievements = () => {
 
   return (
     <section ref={sectionRef} className="relative">
-      <div className="max-w-6xl mx-auto px-4 lg:px-8">
+      <div className="max-w-7xl mx-auto px-5 lg:px-8">
 
-        <motion.div
-          {...slideInBottomInView}
-          className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12 pb-12 border-b border-[#262626]/25"
-        >
-          <div className="space-y-4">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-10 pb-10 border-b border-[#262626]/25">
+          <motion.div {...slideInLeftInView} className="space-y-5">
             <div className="flex items-center gap-3">
               <div className="h-px w-8 bg-[#F2A922]" />
               <span className="text-[10px] lg:text-xs font-bold tracking-widest uppercase text-[#262626]/75">
@@ -76,17 +73,18 @@ export const OurAchievements = () => {
             <h2 className="text-[2.5rem] lg:text-[3rem] font-bold leading-none tracking-tight text-[#262626]">
               Nuestros Logros
             </h2>
-          </div>
-          <p className="text-sm lg:text-base text-[#262626]/75 max-w-sm leading-relaxed lg:text-right">
+          </motion.div>
+          <motion.p {...slideInRightInView} className="text-sm lg:text-base text-[#262626]/75 max-w-sm leading-relaxed lg:text-right">
             Números que demuestran el impacto real de CODE LATAM en la comunidad tech de Latinoamérica.
-          </p>
-        </motion.div>
+          </motion.p>
+        </div>
 
-        <motion.div  {...slideInBottomInView} className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-5">
+        <motion.div {...staggerContainer} className="flex flex-col lg:flex-row gap-5">
           {stats.map((stat) => (
-            <div
+            <motion.div
               key={stat.number}
-              className="group relative flex flex-col gap-5 p-8 cursor-default border border-[#262626]/25 hover:border-[#F2A922]/25 transition-colors duration-200 rounded-lg"
+              variants={staggerItemScale} {...hoverLift}
+              className="w-full lg:w-1/3 group relative rounded-lg flex flex-col gap-5 p-8 cursor-default border border-[#262626]/25 hover:border-[#F2A922]/25 hover:shadow-lg transition-[color,border-color,box-shadow] duration-300"
             >
               <div className="flex items-center justify-between">
                 <span className="text-[10px] lg:text-xs font-bold tracking-widest uppercase text-[#262626]/75">
@@ -126,26 +124,24 @@ export const OurAchievements = () => {
                 </span>
                 <p className="text-sm lg:text-base text-[#262626]/75 leading-relaxed">{stat.description}</p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </motion.div>
 
-        {/* Final CTA */}
-        <motion.div
-          {...slideInBottomInView}
-          className="mt-5 bg-[#262626] p-10 flex flex-col lg:flex-row items-center justify-between gap-8 rounded-2xl"
+        <motion.div {...slideInBottomScaleInView} {...hoverLift}
+          className="mt-5 bg-[#262626] p-8 flex flex-col lg:flex-row items-center justify-between gap-5 rounded-lg border border-white/25 hover:border-[#F2A922]/25 hover:shadow-lg transition-[color,border-color,box-shadow] duration-300"
         >
           <div className="space-y-2 text-center lg:text-left">
             <div className="flex items-center gap-3 justify-center lg:justify-start">
               <div className="h-px w-8 bg-[#F2A922]" />
-              <span className="text-[10px] lg:text-xs font-bold tracking-widest uppercase text-white/70">
+              <span className="text-[10px] lg:text-xs font-bold tracking-widest uppercase text-white/75">
                 Empieza Hoy
               </span>
             </div>
             <h3 className="text-[2rem] lg:text-[2.5rem] font-bold leading-none tracking-tight text-white">
               ¿Listo para unirte<br className="hidden lg:block" /> a la comunidad?
             </h3>
-            <p className="text-white/70 text-sm lg:text-base">Crea tu cuenta gratis y empieza hoy mismo.</p>
+            <p className="text-white/75 text-sm lg:text-base">Crea tu cuenta gratis y empieza hoy mismo.</p>
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">

@@ -7,17 +7,19 @@ type useGetApplicationChatPreviewParams = {
     vacancyPublicId: string,
     applicationId: VacancyApplicationPreview['id'],
     isChatOpen: boolean
-    chatStatus: ApplicationChatPreview['status'] 
+    chatStatus: ApplicationChatPreview['status']
+    initialPreview: {
+        hasUnreadMessages: ApplicationChatPreview['hasUnreadMessages']
+        status: ApplicationChatPreview['status']
+    }
 }
 
-export const useGetApplicationChatPreview = ({ vacancyPublicId, applicationId, isChatOpen, chatStatus }: useGetApplicationChatPreviewParams) => {
+export const useGetApplicationChatPreview = ({ vacancyPublicId, applicationId, isChatOpen, chatStatus, initialPreview }: useGetApplicationChatPreviewParams) => {
     const query = useQuery({
         queryKey: ['chatPreview', vacancyPublicId, applicationId],
-        queryFn: async () => {
-            const data = await getApplicationChatPreviewService(vacancyPublicId, applicationId)
-
-            return data
-        },
+        queryFn: () => getApplicationChatPreviewService(vacancyPublicId, applicationId),
+        initialData: initialPreview,
+        initialDataUpdatedAt: Date.now(),
         staleTime: 30 * 1000,
         gcTime: 30 * 1000,
         refetchInterval: () => {
@@ -32,7 +34,7 @@ export const useGetApplicationChatPreview = ({ vacancyPublicId, applicationId, i
 
     return {
         ...query,
-        unreadFromServer: query.data?.hasUnreadMessages,
-        chatStatusFromServer: query.data?.status,
+        hasUnreadMessages: query.data.hasUnreadMessages,
+        chatStatus: query.data.status,
     }
 }

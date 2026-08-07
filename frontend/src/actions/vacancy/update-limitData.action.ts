@@ -16,7 +16,7 @@ export const updateLimitDate = async (publicId: Vacancy['publicId'], data: Updat
         }
     }
 
-    const url = `${process.env.API_URL}/vacancy/${publicId}/limit-date`
+    const url = `${process.env.API_URL}/vacancies/${publicId}/limit-date`
 
     const token = await getToken()
 

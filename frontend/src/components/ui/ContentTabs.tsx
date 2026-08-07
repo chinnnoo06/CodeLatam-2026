@@ -3,6 +3,8 @@
 import { useEffect, useMemo, useState, ReactNode, useRef } from "react"
 import { useSearchParams } from "next/navigation"
 import { Link, usePathname, useRouter } from "@/lib/I18n/navigation"
+import { useLocale } from "next-intl"
+import { surface } from "@/utils/styles/surface"
 
 type ContentTab = {
   key: string
@@ -17,13 +19,17 @@ type ContentTabsProps = {
   defaultTab: string
   queryKey: string
   navigateMode?: "client" | "server"
+  // Contenido que va pegado encima de la barra, dentro de la misma superficie
+  // blanca (ej: la cabecera del perfil). Sin él la barra va suelta.
+  header?: ReactNode
 }
 
-export const ContentTabs = ({ tabs, defaultTab, queryKey, navigateMode = "server" }: ContentTabsProps) => {
+export const ContentTabs = ({ tabs, defaultTab, queryKey, navigateMode = "server", header }: ContentTabsProps) => {
   const router = useRouter()
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const previousPathname = useRef(pathname)
+  const locale = useLocale()
 
   const [activeTab, setActiveTab] = useState<string | null>(null)
 
@@ -68,7 +74,7 @@ export const ContentTabs = ({ tabs, defaultTab, queryKey, navigateMode = "server
     setActiveTab(tab.key)
 
     if (tab.href) {
-      router.push(tab.href)
+      router.push(tab.href, { scroll: false })
       return
     }
 
@@ -80,13 +86,15 @@ export const ContentTabs = ({ tabs, defaultTab, queryKey, navigateMode = "server
       params.set(queryKey, tab.key)
     }
 
-    const url = `${pathname}?${params.toString()}`
+    const query = params.toString()
 
     if (navigateMode === "client") {
-      window.history.replaceState(null, "", url)
+      const localizedUrl = `/${locale}${pathname}${query ? `?${query}` : ""}`
+      window.history.replaceState(null, "", localizedUrl)
       return
     }
 
+    const url = `${pathname}${query ? `?${query}` : ""}`
     router.replace(url)
   }
 
@@ -96,17 +104,19 @@ export const ContentTabs = ({ tabs, defaultTab, queryKey, navigateMode = "server
     return null
   }
 
-  return (
-    <>
-      <div className="sticky top-20 z-20 bg-white border-t border-[#262626]/25">
+  // bg-white obligatorio: al ser sticky, sin fondo el contenido se vería por
+  // detrás al hacer scroll. El redondeo de abajo solo aplica cuando la barra
+  // cierra la superficie que comparte con el header.
+  const tabsBar = (
+      <div className={`sticky top-20 z-20 bg-white border-t border-[#262626]/25 ${header ? 'rounded-b-lg' : ''}`}>
         <div className="flex justify-center">
           {tabs.map(tab => {
             const isActive = tab.key === activeTab
 
-            const commonClassName = `group relative flex items-center gap-2 px-6 py-4 text-sm lg:text-base transition
+            const commonClassName = `group relative flex items-center gap-2 px-6 py-5 text-sm transition
               ${isActive
                 ? "font-medium text-[#262626] border-b-2 border-[#262626]"
-                : "text-[#262626]/60 hover:text-[#262626] transition-colors duration-200"
+                : "text-[#262626]/60 hover:text-[#262626] transition-colors duration-300"
               }
             `
 
@@ -115,6 +125,7 @@ export const ContentTabs = ({ tabs, defaultTab, queryKey, navigateMode = "server
                 <Link
                   key={tab.key}
                   href={tab.href}
+                  scroll={false}
                   className={commonClassName}
                 >
                   {tab.icon}
@@ -124,9 +135,9 @@ export const ContentTabs = ({ tabs, defaultTab, queryKey, navigateMode = "server
                   </span>
 
                   <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-xl
-                      bg-[#2f2f2f] px-3 py-2 text-xs text-white shadow-lg opacity-0 scale-95 transition-all duration-150
+                      bg-[#262626] px-3 py-2 text-xs text-white shadow-lg opacity-0 scale-95 transition-all duration-150
                       group-active:opacity-100 group-active:scale-100 lg:hidden">
-                    <span className="absolute left-1/2 -top-1 h-2 w-2 -translate-x-1/2 rotate-45 bg-[#2f2f2f]" />
+                    <span className="absolute left-1/2 -top-1 h-2 w-2 -translate-x-1/2 rotate-45 bg-[#262626]" />
 
                     {tab.label}
                   </span>
@@ -147,10 +158,10 @@ export const ContentTabs = ({ tabs, defaultTab, queryKey, navigateMode = "server
                 </span>
 
                 <span className="pointer-events-none absolute left-1/2 top-full mt-2 -translate-x-1/2 whitespace-nowrap rounded-xl
-                      bg-[#2f2f2f] px-3 py-2 text-xs text-white shadow-lg opacity-0 scale-95 transition-all duration-150
+                      bg-[#262626] px-3 py-2 text-xs text-white shadow-lg opacity-0 scale-95 transition-all duration-150
                       group-active:opacity-100 group-active:scale-100 lg:hidden">
 
-                  <span className="absolute left-1/2 -top-1 h-2 w-2 -translate-x-1/2 rotate-45 bg-[#2f2f2f]" />
+                  <span className="absolute left-1/2 -top-1 h-2 w-2 -translate-x-1/2 rotate-45 bg-[#262626]" />
 
                   {tab.label}
                 </span>
@@ -159,6 +170,16 @@ export const ContentTabs = ({ tabs, defaultTab, queryKey, navigateMode = "server
           })}
         </div>
       </div>
+  )
+
+  return (
+    <>
+      {header ? (
+        <div className={surface}>
+          {header}
+          {tabsBar}
+        </div>
+      ) : tabsBar}
 
       <div>
         {activeContent}

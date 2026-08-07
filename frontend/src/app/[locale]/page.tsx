@@ -1,6 +1,6 @@
 import { Footer } from "@/components/ui/Footer";
-import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import ToastNotification from "@/components/ui/ToastNotificaction";
+import { WelcomeHeader } from "@/components/ui/headers/welcome/WelcomeHeader";
 import { BackgroundHero } from "@/components/welcome/BackgroundHero/BackgroundHero";
 import { BenefitsOfUse } from "@/components/welcome/BenefitsOfUse";
 import { Community } from "@/components/welcome/Community";
@@ -11,31 +11,32 @@ import { WhoWeAre } from "@/components/welcome/WhoWeAre";
 export default async function HomePage() {
   return (
     <>
-      <ScrollToTop />
+
+      <WelcomeHeader />
 
       <BackgroundHero />
 
-      <div className="pt-16 lg:pt-20">
+      <div id="nosotros" className="py-15 lg:py-20">
         <WhoWeAre />
       </div>
 
-      <div className="pt-16 lg:pt-20">
+      <div id="beneficios" className="py-15 lg:py-20 bg-[#262626]">
         <BenefitsOfUse />
       </div>
 
-      <div className="pt-16 lg:pt-20">
+      <div id="comunidad" className="py-15 lg:py-20">
         <Community />
       </div>
 
-      <div className="pt-16 lg:pt-20">
+      <div id="empresas" className="py-15 lg:py-20 bg-[#262626]">
         <ForCompanies />
       </div>
 
-      <div className="pt-16 lg:pt-20 pb-10">
+      <div id="logros" className="py-15 lg:py-20">
         <OurAchievements />
       </div>
 
-      <Footer />
+      <Footer isAuth={false}/>
 
       <ToastNotification />
     </>

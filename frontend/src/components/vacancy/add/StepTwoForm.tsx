@@ -55,7 +55,7 @@ export const StepTwoForm = () => {
         </h2>
 
         <p className="text-sm lg:text-base text-[#262626]/75">
-          Selecciona las tecnologías en las que tienes experiencia
+          Selecciona las tecnologías requeridas para esta vacante
         </p>
       </div>
 
